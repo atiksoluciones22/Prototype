@@ -201,7 +201,7 @@ export default function SeguimientoPostulacion({
 
       {detallesOferta && (
         <Card className="p-6">
-          {/* Título con fondo */}
+          {/* Título con fondo y botón compartir en layout flexible */}
           <div className="mb-4">
             <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg w-full">
               <h2 className="text-2xl font-bold">{detallesOferta.vacante}</h2>
@@ -221,10 +221,10 @@ export default function SeguimientoPostulacion({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {/* Columna izquierda: Detalles de la empresa y Descripción del puesto */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+            {/* Columna izquierda: Detalles de la empresa */}
             <div className="md:col-span-2">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <h3 className="text-lg font-semibold mb-2 flex items-center">
                     <Building2 className="h-5 w-5 mr-2 text-gray-500" />
@@ -263,64 +263,11 @@ export default function SeguimientoPostulacion({
                   </div>
                 </div>
               </div>
-
-              {/* Descripción del puesto - Movida arriba */}
-              <div className="space-y-4">
-                <div>
-                  <h3 className="text-lg font-semibold mb-2 flex items-center">
-                    <FileText className="h-5 w-5 mr-2 text-gray-500" />
-                    Descripción del puesto
-                  </h3>
-                  <p className="text-gray-700 ml-7">{detallesOferta.descripcion}</p>
-                </div>
-
-                {detallesOferta.requisitos && (
-                  <div>
-                    <h3 className="text-lg font-semibold mb-2 flex items-center">
-                      <CheckSquare className="h-5 w-5 mr-2 text-gray-500" />
-                      Requisitos
-                    </h3>
-                    <ul className="list-disc pl-12 space-y-1 text-gray-700">
-                      {detallesOferta.requisitos.map((requisito, index) => (
-                        <li key={index}>{requisito}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                {detallesOferta.responsabilidades && (
-                  <div>
-                    <h3 className="text-lg font-semibold mb-2 flex items-center">
-                      <ClipboardList className="h-5 w-5 mr-2 text-gray-500" />
-                      Responsabilidades
-                    </h3>
-                    <ul className="list-disc pl-12 space-y-1 text-gray-700">
-                      {detallesOferta.responsabilidades.map((responsabilidad, index) => (
-                        <li key={index}>{responsabilidad}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                {detallesOferta.beneficios && (
-                  <div>
-                    <h3 className="text-lg font-semibold mb-2 flex items-center">
-                      <Gift className="h-5 w-5 mr-2 text-gray-500" />
-                      Beneficios
-                    </h3>
-                    <ul className="list-disc pl-12 space-y-1 text-gray-700">
-                      {detallesOferta.beneficios.map((beneficio, index) => (
-                        <li key={index}>{beneficio}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </div>
             </div>
 
             {/* Columna derecha: Información de la empresa */}
             <div className="md:col-span-1">
-              <div className="bg-gray-50 dark:bg-gray-800/50 p-6 rounded-lg h-full sticky top-4">
+              <div className="bg-gray-50 dark:bg-gray-800/50 p-6 rounded-lg h-full">
                 <h3 className="text-lg font-bold mb-2">Información de la empresa</h3>
                 <div className="flex flex-col items-center mb-4">
                   <div className="bg-gray-200 dark:bg-gray-700 h-16 w-16 flex-shrink-0 rounded mb-2"></div>
@@ -339,6 +286,58 @@ export default function SeguimientoPostulacion({
                 </div>
               </div>
             </div>
+          </div>
+
+          <div className="space-y-4">
+            <div>
+              <h3 className="text-lg font-semibold mb-2 flex items-center">
+                <FileText className="h-5 w-5 mr-2 text-gray-500" />
+                Descripción del puesto
+              </h3>
+              <p className="text-gray-700 ml-7">{detallesOferta.descripcion}</p>
+            </div>
+
+            {detallesOferta.requisitos && (
+              <div>
+                <h3 className="text-lg font-semibold mb-2 flex items-center">
+                  <CheckSquare className="h-5 w-5 mr-2 text-gray-500" />
+                  Requisitos
+                </h3>
+                <ul className="list-disc pl-12 space-y-1 text-gray-700">
+                  {detallesOferta.requisitos.map((requisito, index) => (
+                    <li key={index}>{requisito}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {detallesOferta.responsabilidades && (
+              <div>
+                <h3 className="text-lg font-semibold mb-2 flex items-center">
+                  <ClipboardList className="h-5 w-5 mr-2 text-gray-500" />
+                  Responsabilidades
+                </h3>
+                <ul className="list-disc pl-12 space-y-1 text-gray-700">
+                  {detallesOferta.responsabilidades.map((responsabilidad, index) => (
+                    <li key={index}>{responsabilidad}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {detallesOferta.beneficios && (
+              <div>
+                <h3 className="text-lg font-semibold mb-2 flex items-center">
+                  <Gift className="h-5 w-5 mr-2 text-gray-500" />
+                  Beneficios
+                </h3>
+                <ul className="list-disc pl-12 space-y-1 text-gray-700">
+                  {detallesOferta.beneficios.map((beneficio, index) => (
+                    <li key={index}>{beneficio}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
         </Card>
       )}

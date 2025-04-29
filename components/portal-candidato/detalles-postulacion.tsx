@@ -49,17 +49,6 @@ interface Postulacion {
   fechaResultado?: string
   comentarios?: string
   etapas?: Etapa[]
-  puesto?: string
-  tipoContrato?: string
-  salario?: string
-  experiencia?: string
-  educacion?: string
-  habilidades?: string[]
-  logoEmpresa?: string
-  descripcionEmpresa?: string
-  ultimaActualizacion?: string
-  fechaEntrevista?: string
-  estado?: string
 }
 
 interface DetallesPostulacionProps {
@@ -228,8 +217,8 @@ export default function DetallesPostulacion({ postulacion }: DetallesPostulacion
                 </div>
               </div>
 
-              {/* Contenedor para el botón compartir (oculto) */}
-              <div className="md:w-64 flex-shrink-0 hidden">
+              {/* Contenedor para el botón compartir */}
+              <div className="md:w-64 flex-shrink-0">
                 <Button variant="outline" className="w-full flex justify-center items-center gap-2">
                   <Share2 className="h-4 w-4" />
                   Compartir
@@ -514,6 +503,8 @@ export default function DetallesPostulacion({ postulacion }: DetallesPostulacion
                       <div className="text-center">
                         <h3 className="text-base font-semibold">{etapa.nombre}</h3>
                         <span className="text-sm text-gray-500 block mb-2">Fecha: {etapa.fecha}</span>
+
+                        {/* Se han eliminado las descripciones y botones "Ver más" */}
                       </div>
                     </div>
                   ))}
