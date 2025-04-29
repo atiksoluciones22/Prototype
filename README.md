@@ -1,4 +1,4 @@
-# MOD. Solicitudes (Portal Web)
+# Portales Web VIPs (Ho-Tech)
 
 *Automatically synced with your [v0.dev](https://v0.dev) deployments*
 
