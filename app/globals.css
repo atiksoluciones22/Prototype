@@ -1,0 +1,667 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 33% 98%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 47.4% 11.2%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 47.4% 11.2%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 47.4% 11.2%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  h1 {
+    @apply text-xl font-semibold tracking-tight;
+  }
+
+  h2 {
+    @apply text-lg font-semibold tracking-tight;
+  }
+
+  .text-subtitle {
+    @apply text-sm text-muted-foreground;
+  }
+
+  .card-title {
+    @apply text-base font-medium;
+  }
+
+  .stat-number {
+    @apply text-2xl font-semibold;
+  }
+
+  .stat-label {
+    @apply text-sm text-muted-foreground;
+  }
+}
+
+/* Estilos específicos para modo oscuro */
+.dark .bg-white {
+  background-color: #111827; /* bg-gray-900 */
+}
+
+.dark .bg-gray-50 {
+  background-color: #1f2937; /* bg-gray-800 */
+}
+
+.dark .bg-gray-100 {
+  background-color: #374151; /* bg-gray-700 */
+}
+
+.dark .border {
+  border-color: #374151; /* border-gray-700 */
+}
+
+.dark .text-gray-500 {
+  color: #9ca3af; /* text-gray-400 */
+}
+
+.dark .text-gray-700 {
+  color: #d1d5db; /* text-gray-300 */
+}
+
+.dark .text-gray-900 {
+  color: #f3f4f6; /* text-gray-100 */
+}
+
+/* Asegurar que los badges sean legibles en modo oscuro */
+.dark .bg-amber-50 {
+  background-color: rgba(120, 53, 15, 0.3); /* bg-amber-900/30 */
+  color: #fde68a; /* text-amber-200 */
+  border-color: #92400e; /* border-amber-800 */
+}
+
+.dark .bg-green-50 {
+  background-color: rgba(6, 78, 59, 0.3); /* bg-green-900/30 */
+  color: #a7f3d0; /* text-green-200 */
+  border-color: #065f46; /* border-green-800 */
+}
+
+.dark .bg-blue-50 {
+  background-color: rgba(30, 58, 138, 0.3); /* bg-blue-900/30 */
+  color: #bfdbfe; /* text-blue-200 */
+  border-color: #1e40af; /* border-blue-800 */
+}
+
+.dark .bg-red-50 {
+  background-color: rgba(127, 29, 29, 0.3); /* bg-red-900/30 */
+  color: #fecaca; /* text-red-200 */
+  border-color: #991b1b; /* border-red-800 */
+}
+
+/* Mejorar contraste en tablas */
+.dark tbody tr:hover {
+  background-color: #1f2937; /* bg-gray-800 */
+}
+
+.dark thead {
+  background-color: #1f2937; /* bg-gray-800 */
+}
+
+.dark table {
+  border-color: #374151; /* border-gray-700 */
+}
+
+.dark tr {
+  border-color: #374151; /* border-gray-700 */
+}
+
+.dark th {
+  color: #e5e7eb; /* text-gray-200 */
+  background-color: #1f2937; /* bg-gray-800 */
+}
+
+.dark td {
+  color: #d1d5db; /* text-gray-300 */
+}
+
+/* Mejorar contraste en botones */
+.dark .btn-ghost:hover {
+  background-color: #1f2937; /* bg-gray-800 */
+}
+
+.dark button[variant="ghost"]:hover {
+  background-color: #1f2937; /* bg-gray-800 */
+}
+
+.dark button[variant="outline"] {
+  border-color: #4b5563; /* border-gray-600 */
+  color: #e5e7eb; /* text-gray-200 */
+}
+
+.dark button[variant="outline"]:hover {
+  background-color: #1f2937; /* bg-gray-800 */
+  border-color: #6b7280; /* border-gray-500 */
+}
+
+/* Asegurar que los tooltips sean legibles */
+.dark [data-radix-popper-content-wrapper] {
+  color: #f3f4f6; /* text-gray-100 */
+  background-color: #1f2937; /* bg-gray-800 */
+  border-color: #374151; /* border-gray-700 */
+}
+
+/* Estilos para formularios en modo oscuro */
+.dark input,
+.dark textarea,
+.dark select {
+  background-color: #1f2937; /* bg-gray-800 */
+  border-color: #374151; /* border-gray-700 */
+  color: #e5e7eb; /* text-gray-200 */
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #6b7280; /* text-gray-500 */
+}
+
+.dark .hover\:bg-gray-50:hover {
+  background-color: #1f2937; /* hover:bg-gray-800 */
+}
+
+/* Asegurar que las cards tengan buen contraste */
+.dark .card {
+  background-color: #111827; /* bg-gray-900 */
+  border-color: #374151; /* border-gray-700 */
+}
+
+.dark .card-header {
+  border-color: #374151; /* border-gray-700 */
+}
+
+.dark .card-footer {
+  border-color: #374151; /* border-gray-700 */
+}
+
+/* Estilos para el sidebar en modo oscuro */
+.dark .bg-gradient-to-b.from-blue-600.to-blue-700 {
+  --tw-gradient-from: #1e40af; /* from-blue-800 */
+  --tw-gradient-to: #1e3a8a; /* to-blue-900 */
+}
+
+.dark .bg-blue-800\/50 {
+  background-color: rgba(30, 58, 138, 0.5); /* bg-blue-900/50 */
+}
+
+.dark .hover\:bg-blue-800\/30:hover {
+  background-color: rgba(30, 58, 138, 0.3); /* hover:bg-blue-900/30 */
+}
+
+.dark .border-blue-500\/30 {
+  border-color: rgba(29, 78, 216, 0.3); /* border-blue-700/30 */
+}
+
+/* Estilos para el header en modo oscuro */
+.dark header {
+  background-color: #111827; /* bg-gray-900 */
+  border-color: #374151; /* border-gray-700 */
+}
+
+/* Estilos para los filtros en modo oscuro */
+.dark .space-y-4.bg-white {
+  background-color: #111827; /* bg-gray-900 */
+}
+
+/* Estilos para los selects y dropdowns */
+.dark [data-radix-select-content] {
+  background-color: #1f2937; /* bg-gray-800 */
+  border-color: #374151; /* border-gray-700 */
+  color: #e5e7eb; /* text-gray-200 */
+}
+
+.dark [data-radix-select-item] {
+  color: #e5e7eb; /* text-gray-200 */
+}
+
+.dark [data-radix-select-item]:hover {
+  background-color: #374151; /* bg-gray-700 */
+}
+
+.dark [data-radix-dropdown-content] {
+  background-color: #1f2937; /* bg-gray-800 */
+  border-color: #374151; /* border-gray-700 */
+  color: #e5e7eb; /* text-gray-200 */
+}
+
+.dark [data-radix-dropdown-item] {
+  color: #e5e7eb; /* text-gray-200 */
+}
+
+.dark [data-radix-dropdown-item]:hover {
+  background-color: #374151; /* bg-gray-700 */
+}
+
+/* Estilos para los diálogos y modales */
+.dark [data-radix-dialog-content] {
+  background-color: #111827; /* bg-gray-900 */
+  border-color: #374151; /* border-gray-700 */
+}
+
+.dark [data-radix-dialog-title] {
+  color: #f3f4f6; /* text-gray-100 */
+}
+
+.dark [data-radix-dialog-description] {
+  color: #9ca3af; /* text-gray-400 */
+}
+
+/* Estilos para los popover y calendarios */
+.dark [data-radix-popover-content] {
+  background-color: #1f2937; /* bg-gray-800 */
+  border-color: #374151; /* border-gray-700 */
+}
+
+.dark .rdp {
+  background-color: #1f2937; /* bg-gray-800 */
+  color: #e5e7eb; /* text-gray-200 */
+}
+
+.dark .rdp-day {
+  color: #e5e7eb; /* text-gray-200 */
+}
+
+.dark .rdp-day_selected {
+  background-color: #2563eb; /* bg-blue-600 */
+  color: #ffffff; /* text-white */
+}
+
+.dark .rdp-day_today {
+  border-color: #3b82f6; /* border-blue-500 */
+}
+
+/* Estilos para los checkboxes y radios */
+.dark [data-state="checked"] {
+  background-color: #2563eb; /* bg-blue-600 */
+  color: #ffffff; /* text-white */
+  border-color: #2563eb; /* border-blue-600 */
+}
+
+.dark [data-state="unchecked"] {
+  border-color: #4b5563; /* border-gray-600 */
+}
+
+/* Estilos para las badges */
+.dark .badge {
+  background-color: #1f2937; /* bg-gray-800 */
+  color: #e5e7eb; /* text-gray-200 */
+  border-color: #374151; /* border-gray-700 */
+}
+
+/* Estilos para los iconos */
+.dark svg:not([class*="text-"]) {
+  color: #d1d5db; /* text-gray-300 */
+}
+
+/* Estilos para los fondos de página */
+.dark .bg-\[#F8F9FC\] {
+  background-color: #111827; /* bg-gray-900 */
+}
+
+/* Transiciones suaves entre temas */
+html.transitioning * {
+  transition-duration: 200ms;
+  transition-property: background-color, border-color, color, fill, stroke;
+}
+
+/* Estilos específicos para el sidebar */ \
+.bg-\[#1a4bbd\] {
+  background-color: #1a4bbd;
+}
+
+/* Estilos para el modo oscuro */
+.dark .bg-\[#1a4bbd\] {
+  background-color: #1a4bbd;
+}
+
+/* Estilos para los breadcrumbs */
+.breadcrumb-item:not(:last-child)::after {
+  content: ">";
+  margin: 0 0.5rem;
+  color: var(--muted-foreground);
+}
+
+/* Estilos para los botones en el sidebar */
+.sidebar-button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.375rem;
+  transition: background-color 0.2s;
+}
+
+.sidebar-button:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-button.active {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.sidebar-button .icon {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.sidebar-button:hover .icon,
+.sidebar-button.active .icon {
+  color: white;
+}
+
+.sidebar-button .text {
+  color: white;
+  font-size: 0.875rem;
+}
+
+@layer components {
+  .calendar-container .rdp-months {
+    width: 100%;
+  }
+
+  .calendar-container .rdp-month {
+    width: 100%;
+  }
+
+  .calendar-container .rdp-table {
+    width: 100%;
+  }
+
+  .calendar-container .rdp-head_cell,
+  .calendar-container .rdp-day {
+    width: auto;
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  @media (max-width: 640px) {
+    .calendar-container {
+      max-width: 300px;
+    }
+
+    .calendar-container .rdp-head_cell {
+      font-size: 0.7rem;
+    }
+  }
+}
+
+/* Estilos personalizados para la barra de desplazamiento */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.03);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.3);
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.5);
+}
+
+/* Estilos específicos para modales y diálogos */
+.max-h-\[90vh\].overflow-y-auto::-webkit-scrollbar {
+  width: 6px;
+}
+
+.max-h-\[90vh\].overflow-y-auto::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.02);
+  margin: 4px 0;
+}
+
+.max-h-\[90vh\].overflow-y-auto::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.25);
+  border-radius: 3px;
+}
+
+.max-h-\[90vh\].overflow-y-auto::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.4);
+}
+
+/* Estilos para Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(59, 130, 246, 0.3) rgba(0, 0, 0, 0.03);
+}
+
+/* Estilos para modo oscuro */
+.dark::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.dark::-webkit-scrollbar-thumb {
+  background: rgba(96, 165, 250, 0.3);
+}
+
+.dark::-webkit-scrollbar-thumb:hover {
+  background: rgba(96, 165, 250, 0.5);
+}
+
+.dark {
+  scrollbar-color: rgba(96, 165, 250, 0.3) rgba(255, 255, 255, 0.05);
+}
+
+/* Responsive table styles */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.table-container table {
+  width: 100%;
+  min-width: max-content;
+}
+
+/* Ensure content doesn't overflow and cause horizontal scrolling */
+.content-wrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Responsive card grid */
+.responsive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+  width: 100%;
+}
+
+/* Ensure tables don't cause horizontal overflow */
+@media (max-width: 1024px) {
+  .table-responsive {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .table-responsive table {
+    width: 100%;
+    min-width: 800px;
+  }
+}
+
+/* Fix for excessive whitespace */
+.no-whitespace {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Ensure all content containers have proper overflow handling */
+.overflow-container {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Ensure all pages have consistent padding */
+.page-container {
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Ensure all tables have consistent styling */
+.data-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.data-table th,
+.data-table td {
+  white-space: nowrap;
+  padding: 0.75rem 1rem;
+}
+
+/* Ensure all form elements are responsive */
+.form-container {
+  width: 100%;
+  max-width: 100%;
+}
+
+.form-container input,
+.form-container select,
+.form-container textarea {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Ensure all buttons have consistent styling */
+.action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Ensure all cards have consistent styling */
+.stat-card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Ensure all filters have consistent styling */
+.filters-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 768px) {
+  .filters-container {
+    flex-direction: column;
+  }
+
+  .filters-container > * {
+    width: 100%;
+  }
+}
+
+/* Ensure all modals have consistent styling */
+.modal-content {
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+/* Fix for horizontal scrolling on mobile */
+@media (max-width: 640px) {
+  .mobile-scroll-fix {
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  .mobile-scroll-fix > * {
+    max-width: 100%;
+  }
+}
+
+/* Añadir estilos para el editor TipTap */
+.ProseMirror {
+  min-height: 100px;
+  outline: none;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  color: #adb5bd;
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}

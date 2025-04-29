@@ -1,0 +1,42 @@
+.bg-gray-100 {
+  background-color: #f3f4f6;
+}
+
+.tabs[data-orientation="horizontal"] {
+  width: auto;
+}
+
+.tabs[data-orientation="vertical"] {
+  width: 400px;
+}
+
+.tabs-list {
+  display: flex;
+  border-bottom: 1px solid #d1d5db;
+}
+
+.tabs-trigger {
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  color: #6b7280;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  border-bottom: 2px solid transparent;
+}
+
+.tabs-trigger:hover {
+  color: #374151;
+}
+
+.tabs-trigger[data-state="active"] {
+  color: #374151;
+  border-bottom-color: #2563eb;
+}
+
+.tabs-content {
+  margin-top: 1rem;
+}
