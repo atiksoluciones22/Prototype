@@ -206,7 +206,7 @@ export default function SolicitudesPage() {
             </Link>
           </Button>
           <div>
-            <h1 className="text-lg sm:text-xl font-semibold">Solicitudes nuevo cambio</h1>
+            <h1 className="text-lg sm:text-xl font-semibold">Solicitudes</h1>
             <p className="text-subtitle text-sm mt-0.5 sm:mt-1">Gestiona todas tus solicitudes desde aquí</p>
           </div>
         </div>

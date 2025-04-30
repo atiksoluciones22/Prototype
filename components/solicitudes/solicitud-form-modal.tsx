@@ -22,6 +22,7 @@ import { format } from "date-fns"
 import { es } from "date-fns/locale"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { toast } from "sonner"
+import { useUserRole } from "../sidebar"
 
 interface SolicitudFormModalProps {
   open: boolean
@@ -139,9 +140,9 @@ export default function SolicitudFormModal({ open, onClose, tipo }: SolicitudFor
   const [employeeSearchOpen, setEmployeeSearchOpen] = useState<boolean>(false)
   const [searchQuery, setSearchQuery] = useState("")
   const [filteredEmployees, setFilteredEmployees] = useState<Employee[]>(mockEmployees)
-
+  const { isAdmin } = useUserRole()
   // Estado para simular si el usuario es administrador
-  const [isAdmin, setIsAdmin] = useState(true) // Simulación: true para mostrar el selector
+  const [isAdmini, setIsAdmini] = useState(true) // Simulación: true para mostrar el selector
 
   // Tipos de solicitudes que requieren fechas de inicio y fin
   const tiposConFechas = ["vacaciones", "permiso", "licencia", "suspension"]
@@ -268,7 +269,7 @@ export default function SolicitudFormModal({ open, onClose, tipo }: SolicitudFor
     }
 
     // Validar selección de empleado para administradores
-    if ((field === "employee" || !field) && isAdmin) {
+    if ((field === "employee" || !field) && isAdmini) {
       if (!selectedEmployee) {
         newErrors.employee = "Debe seleccionar un empleado"
       } else {
@@ -496,7 +497,7 @@ export default function SolicitudFormModal({ open, onClose, tipo }: SolicitudFor
             className="space-y-4 mt-4 [&_input]:bg-white [&_textarea]:bg-white [&_button.popover-trigger]:bg-white [&_.select-trigger]:bg-white"
           >
             {/* Selector de empleado (solo para administradores) */}
-            {isAdmin && (
+            {isAdmini && (
               <div className="space-y-2">
                 <Label htmlFor="employee" className="flex items-center">
                   Seleccionar Empleado <span className="text-red-500 ml-1">*</span>
@@ -607,6 +608,7 @@ export default function SolicitudFormModal({ open, onClose, tipo }: SolicitudFor
 
             {/* Selector de tipo de salida (solo para solicitudes de salida) */}
             {tipo === "actualizacion" && (
+              selectedEmployee ?
               <div className="space-y-2">
                 <Label htmlFor="tipoSalida" className="flex items-center">
                   Tipo de salida <span className="text-red-500 ml-1">*</span>
@@ -630,17 +632,23 @@ export default function SolicitudFormModal({ open, onClose, tipo }: SolicitudFor
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="renuncia">Renuncia</SelectItem>
-                    <SelectItem value="desahucio">Desahucio</SelectItem>
-                    <SelectItem value="terminacion">Terminación de contrato</SelectItem>
-                    <SelectItem value="despido">Despido</SelectItem>
+                    {isAdmin ?
+                      <>
+                      <SelectItem value="desahucio">Desahucio</SelectItem>
+                      <SelectItem value="terminacion">Terminación de contrato</SelectItem>
+                      <SelectItem value="despido">Despido</SelectItem>
+                      </> : <></>
+                    }
+                    
                   </SelectContent>
                 </Select>
                 {errors.tipoSalida && <p className="text-red-500 text-sm mt-1">{errors.tipoSalida}</p>}
-              </div>
+              </div> : <></>
             )}
 
             {/* Campo de fecha para solicitudes de salida */}
             {tipo === "actualizacion" && (
+              selectedEmployee ?
               <div className="space-y-2">
                 <Label htmlFor="fechaSalida" className="flex items-center">
                   Fecha de salida <span className="text-red-500 ml-1">*</span>
@@ -683,13 +691,15 @@ export default function SolicitudFormModal({ open, onClose, tipo }: SolicitudFor
                   </PopoverContent>
                 </Popover>
                 {errors.startDate && <p className="text-red-500 text-sm mt-1">{errors.startDate}</p>}
-              </div>
+              </div> : <></>
             )}
 
             {/* Campos de fechas en una sola fila */}
             {requiereFechas && (
+              selectedEmployee ?
               <div className="space-y-2">
                 <div className="flex flex-row items-end gap-4">
+                  
                   <div className="flex-[1.5]">
                     <Label htmlFor="startDate" className="flex items-center mb-2 text-[14px]">
                       {tiposSoloFechaInicio.includes(tipo.toLowerCase()) || tipo.toLowerCase() === "actualizacion"
@@ -807,10 +817,12 @@ export default function SolicitudFormModal({ open, onClose, tipo }: SolicitudFor
                   La fecha de fin se calcula automáticamente basada en la fecha de inicio y la cantidad de días.
                 </p>
               </div>
+              : <></>
             )}
 
             {/* Campos específicos para cartas */}
             {tipo === "cartas" && (
+              selectedEmployee ?
               <>
                 <div className="space-y-2">
                   <Label htmlFor="tipoCarta" className="flex items-center">
@@ -869,11 +881,12 @@ export default function SolicitudFormModal({ open, onClose, tipo }: SolicitudFor
                   />
                   {errors.destinatario && <p className="text-red-500 text-sm mt-1">{errors.destinatario}</p>}
                 </div>
-              </>
+              </> : <></>
             )}
 
             {/* Campo de fecha de inicio para tipos que solo requieren esta fecha */}
             {requiereSoloFechaInicio && !requiereFechas && (
+              selectedEmployee ?
               <div className="space-y-2">
                 <Label htmlFor="startDate" className="flex items-center">
                   {tiposSoloFechaInicio.includes(tipo.toLowerCase()) || tipo.toLowerCase() === "actualizacion"
@@ -902,11 +915,12 @@ export default function SolicitudFormModal({ open, onClose, tipo }: SolicitudFor
                   </PopoverContent>
                 </Popover>
                 {errors.startDate && <p className="text-red-500 text-sm mt-1">{errors.startDate}</p>}
-              </div>
+              </div> : <></>
             )}
 
             {/* Campos específicos para licencia */}
             {tipo === "licencia" && (
+              selectedEmployee ?
               <>
                 <div className="space-y-2">
                   <Label htmlFor="tipoLicencia" className="flex items-center">
@@ -1012,11 +1026,12 @@ export default function SolicitudFormModal({ open, onClose, tipo }: SolicitudFor
                     </div>
                   )}
                 </div>
-              </>
+              </> : <></>
             )}
 
             {/* Campos para otros tipos de solicitud */}
             {tipo !== "licencia" && (
+              selectedEmployee ? 
               <>
                 <div className="space-y-2">
                   <Label htmlFor="motivo" className="flex items-center">
@@ -1090,6 +1105,7 @@ export default function SolicitudFormModal({ open, onClose, tipo }: SolicitudFor
                   )}
                 </div>
               </>
+              : <></>
             )}
 
             <div

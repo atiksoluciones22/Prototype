@@ -16,6 +16,10 @@ export interface SolicitudesFilters {
   searchTerm: string
   tipoSeleccionado: string[]
   estadoSeleccionado: string[]
+  fechaRango?: {
+    from: Date | undefined
+    to: Date | undefined
+  }
 }
 
 // Agregar la prop onFiltersChange para comunicar los cambios de filtros

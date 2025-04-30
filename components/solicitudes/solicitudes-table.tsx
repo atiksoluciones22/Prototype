@@ -65,6 +65,7 @@ import { getSolicitudIcon } from "@/utils/solicitud-icons"
 
 // Importa el hook useMobile:
 import { useMobile } from "@/hooks/use-mobile"
+import { useUserRole } from "../sidebar"
 
 // Datos de ejemplo
 const solicitudesData = [
@@ -274,6 +275,22 @@ const solicitudesData = [
   },
 ]
 
+const solicitudesEmpleado = [
+  {
+    id: "1",
+    tipo: "Vacaciones",
+    icon: Calendar,
+    empleado: "María Rodríguez",
+    departamento: "Recepción",
+    fecha: "15/03/2025",
+    periodo: "01/04/2025 - 15/04/2025",
+    empresa: "Grupo Puntacana",
+    sucursal: "Puntacana Resort & Club",
+    estado: "Pendiente",
+  },
+]
+
+
 // Modificar la interfaz de props para incluir los filtros
 interface SolicitudesTableProps {
   activeTab: string
@@ -302,6 +319,7 @@ export default function SolicitudesTable({
     empleado: string
     tipo: string
   } | null>(null)
+  const { isAdmin } = useUserRole()
   const [comentario, setComentario] = useState("")
   const [isProcessing, setIsProcessing] = useState(false)
 
@@ -345,7 +363,7 @@ export default function SolicitudesTable({
   }
 
   // Modificar la función de filtrado para incluir los nuevos filtros
-  const filteredSolicitudes = solicitudesData.filter((solicitud) => {
+  const filteredSolicitudes = (isAdmin ? solicitudesData : solicitudesEmpleado).filter((solicitud) => {
     // Filtro por pestaña activa
     const tabMatch =
       activeTab === "todas"
@@ -793,11 +811,15 @@ export default function SolicitudesTable({
                         <DropdownMenuContent align="end" onCloseAutoFocus={(e) => e.preventDefault()}>
                           {solicitud.estado === "Pendiente" ? (
                             <>
-                              <EditSolicitudAction
-                                solicitudId={solicitud.id}
-                                tipo={solicitud.tipo.toLowerCase()}
-                                status={solicitud.estado}
-                              />
+                              {
+                                isAdmin ?
+                                <></> :
+                                <EditSolicitudAction
+                                  solicitudId={solicitud.id}
+                                  tipo={solicitud.tipo.toLowerCase()}
+                                  status={solicitud.estado}
+                                />
+                              }
                               <DropdownMenuItem
                                 onClick={() => {
                                   // Simulación de descarga
@@ -818,20 +840,25 @@ export default function SolicitudesTable({
                                 Descargar PDF
                               </DropdownMenuItem>
                               <DropdownMenuSeparator />
-                              <DropdownMenuItem
-                                onClick={() => handleAction("aprobar", solicitud)}
-                                className="text-green-600 flex items-center cursor-pointer"
-                              >
-                                <CheckCircle size={16} className="mr-2" />
-                                Aprobar solicitud
-                              </DropdownMenuItem>
-                              <DropdownMenuItem
-                                onClick={() => handleAction("rechazar", solicitud)}
-                                className="text-red-600 flex items-center cursor-pointer"
-                              >
-                                <XCircle size={16} className="mr-2" />
-                                Rechazar solicitud
-                              </DropdownMenuItem>
+                              {
+                               isAdmin ? 
+                                <>
+                                  <DropdownMenuItem
+                                    onClick={() => handleAction("aprobar", solicitud)}
+                                    className="text-green-600 flex items-center cursor-pointer"
+                                  >
+                                    <CheckCircle size={16} className="mr-2" />
+                                    Aprobar solicitud
+                                  </DropdownMenuItem>
+                                  <DropdownMenuItem
+                                    onClick={() => handleAction("rechazar", solicitud)}
+                                    className="text-red-600 flex items-center cursor-pointer"
+                                  >
+                                    <XCircle size={16} className="mr-2" />
+                                    Rechazar solicitud
+                                  </DropdownMenuItem>
+                                </> : <></>
+                              }
                             </>
                           ) : (
                             <DropdownMenuItem
