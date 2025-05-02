@@ -26,6 +26,7 @@ import {
   DialogFooter,
 } from "@/components/ui/dialog"
 import SolicitudFormModal from "@/components/solicitudes/solicitud-form-modal"
+import { useUserRole } from "../sidebar"
 
 interface SolicitudDetalleProps {
   id: string
@@ -51,7 +52,7 @@ export default function SolicitudDetalle({ id }: SolicitudDetalleProps) {
 
   const [comentario, setComentario] = useState("")
   const [showEditModal, setShowEditModal] = useState(false)
-
+  const { isAdmin } = useUserRole()
   const handleApproveConfirm = (comentario: string) => {
     setComentario(comentario)
     setShowApproveModal(false)
@@ -604,13 +605,13 @@ export default function SolicitudDetalle({ id }: SolicitudDetalleProps) {
                 <div>
                   <h3 className="text-sm font-medium text-gray-500 mb-1">Tiempo de Atención</h3>
                   <p className="text-sm">
-                    2 días <span className="text-gray-500">(promedio: 3 días)</span>
+                    {isAdmin ? '2 días' : ''} <span className="text-gray-500">(promedio: 3 días)</span>
                   </p>
                 </div>
                 <div>
                   <h3 className="text-sm font-medium text-gray-500 mb-1">Cantidad de Solicitudes</h3>
                   <p className="text-sm">
-                    4 en el último mes <span className="text-gray-500">(promedio: 2)</span>
+                    4 en el último mes <span className="text-gray-500">{isAdmin ? '(promedio: 2)' : ''}</span>
                   </p>
                 </div>
               </div>

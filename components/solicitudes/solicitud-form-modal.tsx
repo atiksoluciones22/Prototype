@@ -486,7 +486,7 @@ export default function SolicitudFormModal({ open, onClose, tipo }: SolicitudFor
         onInteractOutside={(e) => e.preventDefault()}
         onEscapeKeyDown={(e) => e.preventDefault()}
       >
-        <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto">
+        <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto" onInteractOutside={(e) => e.preventDefault()}>
           <DialogHeader>
             <DialogTitle>{getTipoSolicitudTitle()}</DialogTitle>
             <DialogDescription>Complete los detalles de su solicitud</DialogDescription>
@@ -1137,7 +1137,7 @@ export default function SolicitudFormModal({ open, onClose, tipo }: SolicitudFor
         onInteractOutside={(e) => e.preventDefault()}
         onEscapeKeyDown={(e) => e.preventDefault()}
       >
-        <DialogContent className="sm:max-w-[425px]">
+        <DialogContent className="sm:max-w-[425px]" onInteractOutside={(e) => e.preventDefault()}>
           <DialogHeader>
             <DialogTitle>Confirmar envío</DialogTitle>
             <DialogDescription>
@@ -1175,7 +1175,7 @@ export default function SolicitudFormModal({ open, onClose, tipo }: SolicitudFor
         onInteractOutside={(e) => e.preventDefault()}
         onEscapeKeyDown={(e) => e.preventDefault()}
       >
-        <DialogContent className="sm:max-w-[425px]">
+        <DialogContent className="sm:max-w-[425px]" onInteractOutside={(e) => e.preventDefault()}>
           <DialogHeader>
             <DialogTitle></DialogTitle>
           </DialogHeader>
@@ -1202,7 +1202,7 @@ export default function SolicitudFormModal({ open, onClose, tipo }: SolicitudFor
         onInteractOutside={(e) => e.preventDefault()}
         onEscapeKeyDown={(e) => e.preventDefault()}
       >
-        <DialogContent className="sm:max-w-[425px]">
+        <DialogContent className="sm:max-w-[425px]" onInteractOutside={(e) => e.preventDefault()}>
           <DialogHeader>
             <DialogTitle>¿Está seguro?</DialogTitle>
             <DialogDescription>
