@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { useToast } from "@/hooks/use-toast"
 import jsPDF from "jspdf"
+import { useUserRole } from "../sidebar"
 
 // Datos de trabajadores consistentes
 const trabajadores = [
@@ -22,36 +23,11 @@ const trabajadores = [
   { id: "10", nombre: "Carmen Ruiz", puesto: "Ama de Llaves", departamento: "Limpieza" },
 ]
 
-// Generar 60 comprobantes quincenales para Carlos Rodríguez, comenzando desde marzo 2025
-const carlosRodriguez = trabajadores[0] // Carlos Rodríguez es el primer trabajador
+const trabajador = [
+  { id: "1", nombre: "Carlos Rodríguez", puesto: "Recepcionista", departamento: "Recepción" },
+  { id: "2", nombre: "Carlos Rodríguez", puesto: "Recepcionista", departamento: "Recepción" },
+]
 
-const comprobantesData = Array.from({ length: 60 }, (_, i) => {
-  // Calcular fecha: comenzando desde marzo 2025 hacia atrás
-  const quincenaIndex = i % 2 // 0 para primera quincena, 1 para segunda quincena
-  const monthsAgo = Math.floor(i / 2)
-  const date = new Date(2025, 2 - monthsAgo, quincenaIndex === 0 ? 15 : 28) // Marzo es mes 2 en JavaScript (0-indexed)
-
-  // Determinar el rango de días para la quincena
-  const mes = date.toLocaleString("es", { month: "long" })
-  const año = date.getFullYear()
-  const periodoTexto =
-    quincenaIndex === 0
-      ? `01 al 15 mes ${mes} ${año}`
-      : `16 al ${new Date(año, date.getMonth() + 1, 0).getDate()} mes ${mes} ${año}`
-
-  return {
-    id: (i + 1).toString(),
-    nombre: carlosRodriguez.nombre,
-    puesto: carlosRodriguez.puesto,
-    departamento: carlosRodriguez.departamento,
-    periodo: periodoTexto,
-    fechaEmision: date.toLocaleDateString("es"),
-    monto: 10000, // Monto ajustado a 10,000 por quincena (la mitad del monto mensual anterior)
-    empresa: "Grupo Barceló",
-    sucursal: "Barceló Bávaro Palace",
-    trabajadorId: carlosRodriguez.id,
-  }
-})
 
 interface ComprobantesTableProps {
   searchTerm: string
@@ -65,6 +41,30 @@ export default function ComprobantesTable({ searchTerm, periodo, year, month }: 
   const [itemsPerPage, setItemsPerPage] = useState(10)
   const [selectedRows, setSelectedRows] = useState<string[]>([])
   const { toast } = useToast()
+  const { isAdmin } = useUserRole()
+
+  const comprobantesData = (isAdmin ? trabajadores : trabajador).map((trabajador, index) => {
+    const monthsAgo = index // Carlos tendrá marzo, María febrero, etc.
+    const date = new Date(2025, 2 - monthsAgo, 28) // 28 de mes correspondiente
+  
+    const mes = date.toLocaleString("es", { month: "long" })
+    const año = date.getFullYear()
+    const diaFinal = new Date(año, date.getMonth() + 1, 0).getDate()
+    const periodoTexto = `16 al ${diaFinal} mes ${mes} ${año}`
+  
+    return {
+      id: (index + 1).toString(),
+      nombre: trabajador.nombre,
+      puesto: trabajador.puesto,
+      departamento: trabajador.departamento,
+      periodo: periodoTexto,
+      fechaEmision: date.toLocaleDateString("es"),
+      monto: 10000,
+      empresa: "Grupo Barceló",
+      sucursal: "Barceló Bávaro Palace",
+      trabajadorId: trabajador.id,
+    }
+  })
 
   // Filtrar comprobantes
   const filteredComprobantes = comprobantesData.filter((comprobante) => {

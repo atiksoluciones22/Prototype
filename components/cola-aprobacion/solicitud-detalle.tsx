@@ -331,8 +331,8 @@ export default function SolicitudDetalle({ id }: SolicitudDetalleProps) {
         </Card>
 
         {/* Seguimiento de la Solicitud */}
-        <Card className="p-6 [&_p]:text-[14px]">
-          <div className="flex items-center justify-between mb-4">
+        <Card className="p-6 [&_p]:text-[14px] max-w-full overflow-x-auto">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 gap-2">
             <div className="flex items-center gap-2">
               <Clock className="h-5 w-5 text-blue-600" />
               <h2 className="text-lg font-semibold">Seguimiento de la Solicitud</h2>
@@ -345,8 +345,8 @@ export default function SolicitudDetalle({ id }: SolicitudDetalleProps) {
             <div className="bg-blue-600 h-2 rounded-full" style={{ width: `20%` }}></div>
           </div>
 
-          {/* Timeline de aprobación en dos columnas */}
-          <div className="grid grid-cols-2 gap-6">
+          {/* Timeline de aprobación adaptado a móviles */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Columna izquierda */}
             <div className="space-y-6">
               {/* Solicitud Creada */}
@@ -451,6 +451,7 @@ export default function SolicitudDetalle({ id }: SolicitudDetalleProps) {
             </div>
           </div>
         </Card>
+
 
         {/* Comentarios */}
         <Card className="p-6 [&_p]:text-[14px]">
