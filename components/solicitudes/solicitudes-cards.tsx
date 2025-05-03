@@ -551,7 +551,8 @@ export default function SolicitudesCards({
                     {solicitud.estado === "Pendiente" ? (
                       <>
                         {
-                          isAdmin! ?? 
+                          isAdmin ?
+                          <></>: 
                           <EditSolicitudAction
                             solicitudId={solicitud.id}
                             tipo={solicitud.tipo.toLowerCase()}
