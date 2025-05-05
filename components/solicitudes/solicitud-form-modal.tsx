@@ -497,7 +497,7 @@ export default function SolicitudFormModal({ open, onClose, tipo }: SolicitudFor
             className="space-y-4 mt-4 [&_input]:bg-white [&_textarea]:bg-white [&_button.popover-trigger]:bg-white [&_.select-trigger]:bg-white"
           >
             {/* Selector de empleado (solo para administradores) */}
-            {isAdmini && (
+            {isAdmin && (
               <div className="space-y-2">
                 <Label htmlFor="employee" className="flex items-center">
                   Seleccionar Empleado <span className="text-red-500 ml-1">*</span>
@@ -608,7 +608,7 @@ export default function SolicitudFormModal({ open, onClose, tipo }: SolicitudFor
 
             {/* Selector de tipo de salida (solo para solicitudes de salida) */}
             {tipo === "actualizacion" && (
-              selectedEmployee ?
+              (selectedEmployee || !isAdmin)  ?
               <div className="space-y-2">
                 <Label htmlFor="tipoSalida" className="flex items-center">
                   Tipo de salida <span className="text-red-500 ml-1">*</span>
@@ -696,7 +696,7 @@ export default function SolicitudFormModal({ open, onClose, tipo }: SolicitudFor
 
             {/* Campos de fechas en una sola fila */}
             {requiereFechas && (
-              selectedEmployee ?
+              (selectedEmployee || !isAdmin) ?
               <div className="space-y-2">
                 <div className="flex flex-row items-end gap-4">
                   
@@ -822,7 +822,7 @@ export default function SolicitudFormModal({ open, onClose, tipo }: SolicitudFor
 
             {/* Campos específicos para cartas */}
             {tipo === "cartas" && (
-              selectedEmployee ?
+              (selectedEmployee || !isAdmin) ?
               <>
                 <div className="space-y-2">
                   <Label htmlFor="tipoCarta" className="flex items-center">
@@ -886,7 +886,7 @@ export default function SolicitudFormModal({ open, onClose, tipo }: SolicitudFor
 
             {/* Campo de fecha de inicio para tipos que solo requieren esta fecha */}
             {requiereSoloFechaInicio && !requiereFechas && (
-              selectedEmployee ?
+              (selectedEmployee  || !isAdmin) ?
               <div className="space-y-2">
                 <Label htmlFor="startDate" className="flex items-center">
                   {tiposSoloFechaInicio.includes(tipo.toLowerCase()) || tipo.toLowerCase() === "actualizacion"
@@ -920,7 +920,7 @@ export default function SolicitudFormModal({ open, onClose, tipo }: SolicitudFor
 
             {/* Campos específicos para licencia */}
             {tipo === "licencia" && (
-              selectedEmployee ?
+              (selectedEmployee || !isAdmin) ?
               <>
                 <div className="space-y-2">
                   <Label htmlFor="tipoLicencia" className="flex items-center">
@@ -1031,7 +1031,7 @@ export default function SolicitudFormModal({ open, onClose, tipo }: SolicitudFor
 
             {/* Campos para otros tipos de solicitud */}
             {tipo !== "licencia" && (
-              selectedEmployee ? 
+              (selectedEmployee  || !isAdmin) ? 
               <>
                 <div className="space-y-2">
                   <Label htmlFor="motivo" className="flex items-center">
