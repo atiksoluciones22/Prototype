@@ -92,67 +92,73 @@ export default function SolicitudesTabs({
           </TabsList>
         </Tabs>
       </div>
+    
+      <div className="flex w-full gap-2 justify-between sm:justify-end flex-wrap sm:flex-nowrap">
+        {/* Botón Filtrar por fecha: en 100% hasta 439px, auto desde 440px */}
+        <div className="w-full min-[650px]:w-auto">
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button
+                variant="outline"
+                className="flex gap-2 justify-start bg-white border-gray-200 hover:bg-gray-50 h-9 px-3 text-xs sm:text-sm w-full"
+              >
+                <Calendar size={16} />
+                <span className="truncate">{formatDateRange()}</span>
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-auto p-0" align="end">
+              <CalendarComponent
+                mode="range"
+                selected={dateRange}
+                onSelect={setDateRange}
+                locale={es}
+                numberOfMonths={isMobile ? 1 : 2}
+              />
+            </PopoverContent>
+          </Popover>
+        </div>
 
-      <div className="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
-        <Popover>
-          <PopoverTrigger asChild>
+        {/* Botones Descargar + Vista botones */}
+        <div className="flex gap-2 items-center w-full sm:w-auto">
+          <Button
+            variant="outline"
+            className="bg-white border-gray-200 hover:bg-gray-50 h-9 px-3 text-xs sm:text-sm w-full sm:w-auto"
+            onClick={() => setShowExportDialog(true)}
+          >
+            <Download className="h-4 w-4 mr-2" />
+            <span className="truncate">Descargar</span>
+          </Button>
+
+          <div className="flex gap-1 sm:gap-2">
             <Button
               variant="outline"
-              className="flex gap-2 justify-start bg-white border-gray-200 hover:bg-gray-50 h-9 px-3 text-xs sm:text-sm flex-1 sm:flex-auto"
+              size="icon"
+              className={
+                viewMode === "list"
+                  ? "bg-blue-600 text-white hover:bg-blue-700 hover:text-white border-blue-600"
+                  : "bg-white hover:bg-blue-600 hover:text-white"
+              }
+              onClick={() => handleViewChange("list")}
+              aria-label="Ver como lista"
+              title="Ver como lista"
             >
-              <Calendar size={16} />
-              <span className="truncate">Filtrar por fecha</span>
+              <List size={18} />
             </Button>
-          </PopoverTrigger>
-          <PopoverContent className="w-auto p-0" align="end">
-            <CalendarComponent
-              mode="range"
-              selected={dateRange}
-              onSelect={setDateRange}
-              locale={es}
-              numberOfMonths={isMobile ? 1 : 2}
-            />
-          </PopoverContent>
-        </Popover>
-
-        <Button
-          variant="outline"
-          className="bg-white border-gray-200 hover:bg-gray-50 h-9 px-3 text-xs sm:text-sm flex-1 sm:flex-auto"
-          onClick={() => setShowExportDialog(true)}
-        >
-          <Download className="h-4 w-4 mr-2" />
-          <span className="truncate">Descargar</span>
-        </Button>
-
-        <div className="flex gap-1 sm:gap-2 ml-1">
-          <Button
-            variant="outline"
-            size="icon"
-            className={
-              viewMode === "list"
-                ? "bg-blue-600 text-white hover:bg-blue-700 hover:text-white border-blue-600"
-                : "bg-white hover:bg-blue-600 hover:text-white"
-            }
-            onClick={() => handleViewChange("list")}
-            aria-label="Ver como lista"
-            title="Ver como lista"
-          >
-            <List size={18} />
-          </Button>
-          <Button
-            variant="outline"
-            size="icon"
-            className={
-              viewMode === "grid"
-                ? "bg-blue-600 text-white hover:bg-blue-700 hover:text-white border-blue-600"
-                : "bg-white hover:bg-blue-600 hover:text-white"
-            }
-            onClick={() => handleViewChange("grid")}
-            aria-label="Ver como tarjetas"
-            title="Ver como tarjetas"
-          >
-            <LayoutGrid size={18} />
-          </Button>
+            <Button
+              variant="outline"
+              size="icon"
+              className={
+                viewMode === "grid"
+                  ? "bg-blue-600 text-white hover:bg-blue-700 hover:text-white border-blue-600"
+                  : "bg-white hover:bg-blue-600 hover:text-white"
+              }
+              onClick={() => handleViewChange("grid")}
+              aria-label="Ver como tarjetas"
+              title="Ver como tarjetas"
+            >
+              <LayoutGrid size={18} />
+            </Button>
+          </div>
         </div>
       </div>
     </div>
