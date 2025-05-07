@@ -303,7 +303,7 @@ export default function SolicitudesPage() {
       <div className="mt-6">
         <SolicitudesStats />
       </div>
-      <div className="mt-6 bg-white rounded-sm shadow-sm border p-4 sm:p-6">
+      <div className="mt-6 bg-white rounded-lg rounded-sm shadow-sm border p-4 sm:p-6">
         <h2 className="text-xl font-semibold mb-4">Listado de Solicitudes</h2>
         <SolicitudesTabs
           onViewChange={handleViewChange}

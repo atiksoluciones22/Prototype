@@ -23,8 +23,9 @@ export function CursosFilters({
   setStatusFilter,
 }: CursosFiltersProps) {
   return (
-    <div className="flex items-center gap-3 flex-1 w-full">
-      <div className="relative w-1/2">
+    <div className="w-full grid grid-cols-1 sm:grid-cols-4 gap-3">
+      {/* Buscador: en móvil ocupa toda la fila, en escritorio sigue en una columna */}
+      <div className="relative sm:col-span-2">
         <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-gray-500" />
         <Input
           type="search"
@@ -35,7 +36,8 @@ export function CursosFilters({
         />
       </div>
 
-      <div className="w-1/4">
+      {/* Filtros: en móvil se colocan en la fila siguiente, en escritorio se dividen en 2 columnas */}
+      <div className="sm:col-span-1">
         <Select value={dateFilter} onValueChange={setDateFilter}>
           <SelectTrigger className="w-full bg-white">
             <SelectValue placeholder="Filtrar por Fecha" />
@@ -51,7 +53,7 @@ export function CursosFilters({
         </Select>
       </div>
 
-      <div className="w-1/4">
+      <div className="sm:col-span-1 flex items-center gap-2">
         <Select value={statusFilter} onValueChange={setStatusFilter}>
           <SelectTrigger className="w-full bg-white">
             <SelectValue placeholder="Filtro Estado" />
@@ -66,5 +68,7 @@ export function CursosFilters({
         </Select>
       </div>
     </div>
+
+
   )
 }

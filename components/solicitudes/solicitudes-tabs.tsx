@@ -64,7 +64,7 @@ export default function SolicitudesTabs({
     <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
       <div className="w-full overflow-x-auto pb-2 sm:pb-0">
         <Tabs defaultValue="todas" value={activeTab} onValueChange={handleTabChange} className="w-full sm:w-auto">
-          <TabsList className="bg-gray-50 rounded-lg p-1 border w-full sm:w-auto">
+          <TabsList className="bg-gray-50 rounded-lg p-1 border min-w-max flex whitespace-nowrap">
             <TabsTrigger
               value="todas"
               className="text-xs sm:text-sm rounded-md data-[state=active]:bg-white data-[state=active]:shadow-sm"
@@ -92,6 +92,7 @@ export default function SolicitudesTabs({
           </TabsList>
         </Tabs>
       </div>
+
     
       <div className="flex w-full gap-2 justify-between sm:justify-end flex-wrap sm:flex-nowrap">
         {/* Botón Filtrar por fecha: en 100% hasta 439px, auto desde 440px */}

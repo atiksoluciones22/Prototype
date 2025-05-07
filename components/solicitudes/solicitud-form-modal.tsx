@@ -486,16 +486,23 @@ export default function SolicitudFormModal({ open, onClose, tipo }: SolicitudFor
         onInteractOutside={(e) => e.preventDefault()}
         onEscapeKeyDown={(e) => e.preventDefault()}
       >
-        <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto" onInteractOutside={(e) => e.preventDefault()}>
-          <DialogHeader>
-            <DialogTitle>{getTipoSolicitudTitle()}</DialogTitle>
-            <DialogDescription>Complete los detalles de su solicitud</DialogDescription>
-          </DialogHeader>
+        <DialogContent
+          className="sm:max-w-[600px] w-[95vw] max-h-[90vh] overflow-y-auto px-4 sm:px-6"
+          onInteractOutside={(e) => e.preventDefault()}
+        >
+                  <DialogHeader>
+                    <DialogTitle>{getTipoSolicitudTitle()}</DialogTitle>
+                    <DialogDescription>Complete los detalles de su solicitud</DialogDescription>
+                  </DialogHeader>
 
-          <form
-            onSubmit={handleSubmit}
-            className="space-y-4 mt-4 [&_input]:bg-white [&_textarea]:bg-white [&_button.popover-trigger]:bg-white [&_.select-trigger]:bg-white"
-          >
+            <form
+              onSubmit={handleSubmit}
+              className="space-y-4 mt-4 w-full max-w-full overflow-x-hidden 
+                [&_input]:bg-white 
+                [&_textarea]:bg-white 
+                [&_button.popover-trigger]:bg-white 
+                [&_.select-trigger]:bg-white"
+            >
             {/* Selector de empleado (solo para administradores) */}
             {isAdmin && (
               <div className="space-y-2">
@@ -698,9 +705,9 @@ export default function SolicitudFormModal({ open, onClose, tipo }: SolicitudFor
             {requiereFechas && (
               (selectedEmployee || !isAdmin) ?
               <div className="space-y-2">
-                <div className="flex flex-row items-end gap-4">
+                <div className="flex flex-wrap sm:flex-nowrap items-end gap-4">
                   
-                  <div className="flex-[1.5]">
+                  <div className="w-full sm:w-auto sm:flex-[1.5]">
                     <Label htmlFor="startDate" className="flex items-center mb-2 text-[14px]">
                       {tiposSoloFechaInicio.includes(tipo.toLowerCase()) || tipo.toLowerCase() === "actualizacion"
                         ? "Fecha de efectividad"
@@ -757,7 +764,7 @@ export default function SolicitudFormModal({ open, onClose, tipo }: SolicitudFor
                     {errors.startDate && <p className="text-red-500 text-sm mt-1">{errors.startDate}</p>}
                   </div>
 
-                  <div className="flex-[0.8]">
+                  <div className=" flex-[0.8]">
                     <Label htmlFor="cantidadDias" className="flex items-center mb-2 text-[14px]">
                       Cant. días <span className="text-red-500 ml-1">*</span>
                     </Label>
@@ -1209,10 +1216,10 @@ export default function SolicitudFormModal({ open, onClose, tipo }: SolicitudFor
               Tiene cambios sin guardar. Si cierra el formulario, perderá todos los datos ingresados.
             </DialogDescription>
           </DialogHeader>
-          <DialogFooter className="mt-4">
+          <DialogFooter className="mt-4 flex flex-col gap-2 sm:flex-row sm:justify-end">
             <Button
               type="button"
-              className="bg-blue-600 text-white hover:bg-blue-700"
+              className="w-full sm:w-auto bg-blue-600 text-white hover:bg-blue-700"
               onClick={() => setShowCloseConfirmModal(false)}
             >
               Continuar editando
@@ -1223,11 +1230,12 @@ export default function SolicitudFormModal({ open, onClose, tipo }: SolicitudFor
                 setShowCloseConfirmModal(false)
                 onClose()
               }}
-              className="bg-white text-black border border-gray-300 hover:bg-red-500 hover:text-white transition-colors"
+              className="w-full sm:w-auto bg-white text-black border border-gray-300 hover:bg-red-500 hover:text-white transition-colors"
             >
               Salir sin guardar
             </Button>
           </DialogFooter>
+
         </DialogContent>
       </Dialog>
     </>

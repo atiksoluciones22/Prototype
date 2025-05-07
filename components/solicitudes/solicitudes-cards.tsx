@@ -501,9 +501,11 @@ export default function SolicitudesCards({
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
                     <span className="text-gray-500">Empleado:</span>
-                    <span className="font-medium">
-                      {solicitud.empleado}{" "}
-                      <span className="text-gray-400 text-xs ml-1">(Código {solicitud.codigoEmpleado || "N/A"})</span>
+                    <span className="font-medium w-full sm:w-auto text-right sm:text-left block">
+                      <span className="block sm:inline">{solicitud.empleado}</span>
+                      <span className="block sm:inline text-gray-400 text-xs sm:ml-1">
+                        (Código {solicitud.codigoEmpleado || "N/A"})
+                      </span>
                     </span>
                   </div>
                   <div className="flex justify-between">
