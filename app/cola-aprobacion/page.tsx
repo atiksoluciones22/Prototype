@@ -85,7 +85,7 @@ export default function ColaAprobacionPage() {
       <div className="mt-6">
         <ColaStats />
       </div>
-      <div className="mt-6 bg-white rounded-lg shadow-sm border p-6">
+      <div className="mt-6 bg-white rounded-lg shadow-sm border p-4 sm:p-6">
         <h2 className="text-xl font-semibold mb-4">Cola de Aprobación</h2>
         <ColaTabs
           activeTab={activeTab}
@@ -99,7 +99,7 @@ export default function ColaAprobacionPage() {
           onDateRangeChange={handleDateRangeChange}
           filters={filters}
         />
-        <div className="mt-4">
+        <div className="mt-4 w-full overflow-x-auto">
           {viewMode === "list" ? (
             <ColaTable
               activeTab={activeTab}

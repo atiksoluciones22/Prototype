@@ -39,7 +39,7 @@ export function RechazoModal({ open, onOpenChange, onConfirm, tipoSolicitud, emp
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg">
+      <DialogContent className="sm:max-w-[600px] w-[95vw] max-h-[90vh] overflow-y-auto px-4 sm:px-6">
         <DialogHeader>
           <DialogTitle>Rechazar solicitud</DialogTitle>
           <DialogDescription>
@@ -62,7 +62,7 @@ export function RechazoModal({ open, onOpenChange, onConfirm, tipoSolicitud, emp
           </div>
         </div>
 
-        <DialogFooter>
+        <DialogFooter className="flex flex-col sm:flex-row gap-4 sm:gap-2">
           <Button variant="outline" onClick={() => onOpenChange(false)}>
             Cancelar
           </Button>

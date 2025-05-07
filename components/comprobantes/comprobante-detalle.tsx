@@ -412,146 +412,141 @@ export default function ComprobanteDetalle({ id }: ComprobanteDetalleProps) {
         </Button>
       </div>
 
-      <Card className="overflow-hidden">
-        {/* Encabezado */}
-        <div className="flex border-b">
-          {/* Información de la empresa */}
-          <div className="w-3/5 p-6 border-r bg-white">
-            <div className="flex items-center gap-4">
-              <div className="h-12 w-12 rounded-lg bg-black flex items-center justify-center text-white font-bold text-xl">
-                PC
-              </div>
-              <div>
-                <h3 className="text-lg font-semibold text-black">{comprobante.empresa}</h3>
-                <p className="text-sm">Teléfono: {comprobante.telefono}</p>
-                <p className="text-sm">Correo: {comprobante.correo}</p>
-                <p className="text-sm">Dirección: {comprobante.direccion}</p>
-              </div>
-            </div>
-          </div>
-
-          {/* Información del comprobante */}
-          <div className="w-2/5 p-6 bg-white">
-            <h3 className="text-xl font-bold text-center text-black mb-4">COMPROBANTE DE PAGO</h3>
-            <div className="flex justify-between mb-2">
-              <span className="font-medium">Fecha Impresión:</span>
-              <span>{comprobante.fechaImpresion}</span>
-            </div>
-            <div className="flex justify-between mb-2">
-              <span className="font-medium">Fecha Emisión:</span>
-              <span>{comprobante.fechaEmision}</span>
-            </div>
-            <div className="border rounded-md p-3 mt-4 text-center bg-gray-50">
-              <p className="font-medium">Número</p>
-              <p>{comprobante.numero}</p>
-            </div>
-          </div>
+      <Card className="overflow-hidden text-sm sm:text-xs">
+  {/* Encabezado */}
+  <div className="flex border-b flex-wrap sm:flex-nowrap">
+    {/* Información de la empresa */}
+    <div className="w-full sm:w-3/5 p-4 sm:p-3 border-r bg-white">
+      <div className="flex items-center gap-4">
+        <div className="h-10 w-10 sm:h-8 sm:w-8 rounded-lg bg-black flex items-center justify-center text-white font-bold text-base sm:text-xs">
+          PC
         </div>
-
-        {/* Información del empleado */}
-        <div className="flex border-b bg-white">
-          <div className="w-3/5 p-4 border-r">
-            <p>
-              <span className="font-medium">Empleado:</span> {comprobante.empleado.codigo} {comprobante.empleado.nombre}
-            </p>
-            <p>
-              <span className="font-medium">Puesto:</span> {comprobante.empleado.cargo}
-            </p>
-            <p>
-              <span className="font-medium">Departamento:</span> {comprobante.empleado.departamento}
-            </p>
-          </div>
-          <div className="w-2/5 p-4 flex flex-wrap">
-            <div className="w-1/2">
-              <span className="font-medium">Cédula:</span>
-            </div>
-            <div className="w-1/2 text-right">{comprobante.empleado.cedula}</div>
-            <div className="w-1/2">
-              <span className="font-medium">Sueldo Mensual:</span>
-            </div>
-            <div className="w-1/2 text-right">
-              RD$ {comprobante.sueldoMensual.toLocaleString("es-DO", { minimumFractionDigits: 0 })}
-            </div>
-          </div>
-        </div>
-
-        {/* Tabla de conceptos */}
         <div>
-          {/* Encabezado de tabla */}
-          <div className="flex bg-gray-200 text-gray-800 font-medium">
-            <div className="w-1/12 p-3 border-r border-gray-300">Item</div>
-            <div className="w-5/12 p-3 border-r border-gray-300">Descripción</div>
-            <div className="w-2/12 p-3 border-r border-gray-300 text-right">Valor</div>
-            <div className="w-2/12 p-3 border-r border-gray-300 text-right">Ingresos</div>
-            <div className="w-2/12 p-3 text-right">Deducciones</div>
-          </div>
-
-          {/* Filas de ingresos */}
-          {comprobante.ingresos.map((ingreso, index) => (
-            <div
-              key={`ingreso-${ingreso.codigo}-${index}`}
-              className={`flex border-b hover:bg-blue-50 ${index % 2 === 0 ? "bg-white" : "bg-gray-50"}`}
-            >
-              <div className="w-1/12 p-3 border-r">{ingreso.codigo}</div>
-              <div className="w-5/12 p-3 border-r">{ingreso.descripcion}</div>
-              <div className="w-2/12 p-3 border-r text-right">{ingreso.valor}</div>
-              <div className="w-2/12 p-3 border-r text-right">
-                {ingreso.monto.toLocaleString("es-DO", { minimumFractionDigits: 0 })}
-              </div>
-              <div className="w-2/12 p-3 text-right"></div>
-            </div>
-          ))}
-
-          {/* Filas de deducciones */}
-          {comprobante.deducciones.map((deduccion, index) => (
-            <div
-              key={`deduccion-${deduccion.codigo}-${index}`}
-              className={`flex border-b hover:bg-blue-50 ${(index + comprobante.ingresos.length) % 2 === 0 ? "bg-white" : "bg-gray-50"}`}
-            >
-              <div className="w-1/12 p-3 border-r">{deduccion.codigo}</div>
-              <div className="w-5/12 p-3 border-r">{deduccion.descripcion}</div>
-              <div className="w-2/12 p-3 border-r text-right">{deduccion.valor}</div>
-              <div className="w-2/12 p-3 border-r text-right"></div>
-              <div className="w-2/12 p-3 text-right">
-                {deduccion.monto.toLocaleString("es-DO", { minimumFractionDigits: 0 })}
-              </div>
-            </div>
-          ))}
+          <h3 className="text-base sm:text-sm font-semibold text-black">{comprobante.empresa}</h3>
+          <p>Teléfono: {comprobante.telefono}</p>
+          <p>Correo: {comprobante.correo}</p>
+          <p>Dirección: {comprobante.direccion}</p>
         </div>
+      </div>
+    </div>
 
-        {/* Sección de totales */}
-        <div className="flex border-t">
-          {/* Observaciones */}
-          <div className="w-3/5 p-4 border-r bg-white">
-            <p className="font-medium">Observaciones:</p>
-            <p>{comprobante.observaciones}</p>
-          </div>
+    {/* Información del comprobante */}
+    <div className="w-full sm:w-2/5 p-4 sm:p-3 bg-white">
+      <h3 className="text-lg sm:text-sm font-bold text-center text-black mb-2">COMPROBANTE DE PAGO</h3>
+      <div className="flex justify-between mb-1">
+        <span className="font-medium">Fecha Impresión:</span>
+        <span>{comprobante.fechaImpresion}</span>
+      </div>
+      <div className="flex justify-between mb-1">
+        <span className="font-medium">Fecha Emisión:</span>
+        <span>{comprobante.fechaEmision}</span>
+      </div>
+      <div className="border rounded-md p-2 mt-2 text-center bg-gray-50">
+        <p className="font-medium">Número</p>
+        <p>{comprobante.numero}</p>
+      </div>
+    </div>
+  </div>
 
-          {/* Totales */}
-          <div className="w-2/5 bg-white">
-            <div className="flex justify-end border-b p-4 font-medium">
-              <div className="pr-4">Total:</div>
-              <div className="w-24 text-right">
-                {totalIngresos.toLocaleString("es-DO", { minimumFractionDigits: 0 })}
-              </div>
-              <div className="w-24 text-right">
-                {totalDeducciones.toLocaleString("es-DO", { minimumFractionDigits: 0 })}
-              </div>
-            </div>
-            <div className="p-4 font-bold text-lg text-gray-800 bg-gray-100 flex justify-end">
-              <span>Neto a Pagar:</span>
-              <span className="w-48 text-right">
-                RD$ {sueldoNeto.toLocaleString("es-DO", { minimumFractionDigits: 0 })}
-              </span>
-            </div>
-          </div>
+  {/* Información del empleado */}
+  <div className="flex border-b bg-white flex-wrap sm:flex-nowrap">
+    <div className="w-full sm:w-3/5 p-3 border-r">
+      <p><span className="font-medium">Empleado:</span> {comprobante.empleado.codigo} {comprobante.empleado.nombre}</p>
+      <p><span className="font-medium">Puesto:</span> {comprobante.empleado.cargo}</p>
+      <p><span className="font-medium">Departamento:</span> {comprobante.empleado.departamento}</p>
+    </div>
+    <div className="w-full sm:w-2/5 p-3 flex flex-wrap">
+      <div className="w-1/2">
+        <span className="font-medium">Cédula:</span>
+      </div>
+      <div className="w-1/2 text-right">{comprobante.empleado.cedula}</div>
+      <div className="w-1/2">
+        <span className="font-medium">Sueldo Mensual:</span>
+      </div>
+      <div className="w-1/2 text-right">
+        RD$ {comprobante.sueldoMensual.toLocaleString("es-DO", { minimumFractionDigits: 0 })}
+      </div>
+    </div>
+  </div>
+
+  {/* Tabla de conceptos */}
+  <div>
+    {/* Encabezado de tabla */}
+    <div className="flex bg-gray-200 text-gray-800 font-medium text-xs">
+      <div className="w-1/12 p-2 border-r border-gray-300">Item</div>
+      <div className="w-5/12 p-2 border-r border-gray-300">Descripción</div>
+      <div className="w-2/12 p-2 border-r border-gray-300 text-right">Valor</div>
+      <div className="w-2/12 p-2 border-r border-gray-300 text-right">Ingresos</div>
+      <div className="w-2/12 p-2 text-right">Deducciones</div>
+    </div>
+
+    {/* Filas de ingresos */}
+    {comprobante.ingresos.map((ingreso, index) => (
+      <div
+        key={`ingreso-${ingreso.codigo}-${index}`}
+        className={`flex border-b hover:bg-blue-50 ${index % 2 === 0 ? "bg-white" : "bg-gray-50"}`}
+      >
+        <div className="w-1/12 p-2 border-r">{ingreso.codigo}</div>
+        <div className="w-5/12 p-2 border-r">{ingreso.descripcion}</div>
+        <div className="w-2/12 p-2 border-r text-right">{ingreso.valor}</div>
+        <div className="w-2/12 p-2 border-r text-right">
+          {ingreso.monto.toLocaleString("es-DO", { minimumFractionDigits: 0 })}
         </div>
+        <div className="w-2/12 p-2 text-right"></div>
+      </div>
+    ))}
 
-        {/* Pie de página */}
-        <div className="flex justify-center p-4 bg-gray-100 text-gray-700 text-sm border-t text-center">
-          Hotel Technology del Caribe ©2025 - Visual Integrated Personnel System (VIPS™) - https://ho-tech.com/
+    {/* Filas de deducciones */}
+    {comprobante.deducciones.map((deduccion, index) => (
+      <div
+        key={`deduccion-${deduccion.codigo}-${index}`}
+        className={`flex border-b hover:bg-blue-50 ${(index + comprobante.ingresos.length) % 2 === 0 ? "bg-white" : "bg-gray-50"}`}
+      >
+        <div className="w-1/12 p-2 border-r">{deduccion.codigo}</div>
+        <div className="w-5/12 p-2 border-r">{deduccion.descripcion}</div>
+        <div className="w-2/12 p-2 border-r text-right">{deduccion.valor}</div>
+        <div className="w-2/12 p-2 border-r text-right"></div>
+        <div className="w-2/12 p-2 text-right">
+          {deduccion.monto.toLocaleString("es-DO", { minimumFractionDigits: 0 })}
         </div>
-      </Card>
+      </div>
+    ))}
+  </div>
+
+  {/* Sección de totales */}
+  <div className="flex border-t flex-wrap sm:flex-nowrap">
+    {/* Observaciones */}
+    <div className="w-full sm:w-3/5 p-3 border-r bg-white">
+      <p className="font-medium">Observaciones:</p>
+      <p>{comprobante.observaciones}</p>
+    </div>
+
+    {/* Totales */}
+    <div className="w-full sm:w-2/5 bg-white">
+      <div className="flex justify-end border-b p-3 font-medium">
+        <div className="pr-4">Total:</div>
+        <div className="w-24 text-right">
+          {totalIngresos.toLocaleString("es-DO", { minimumFractionDigits: 0 })}
+        </div>
+        <div className="w-24 text-right">
+          {totalDeducciones.toLocaleString("es-DO", { minimumFractionDigits: 0 })}
+        </div>
+      </div>
+      <div className="p-3 font-bold text-base sm:text-sm text-gray-800 bg-gray-100 flex justify-end">
+        <span>Neto a Pagar:</span>
+        <span className="w-48 text-right">
+          RD$ {sueldoNeto.toLocaleString("es-DO", { minimumFractionDigits: 0 })}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  {/* Pie de página */}
+  <div className="flex justify-center p-3 bg-gray-100 text-gray-700 text-xs border-t text-center">
+    Hotel Technology del Caribe ©2025 - Visual Integrated Personnel System (VIPS™) - https://ho-tech.com/
+  </div>
+</Card>
+
     </div>
   )
 }

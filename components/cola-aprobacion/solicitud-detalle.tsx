@@ -231,19 +231,20 @@ export default function SolicitudDetalle({ id }: SolicitudDetalleProps) {
       <div className="lg:col-span-2 space-y-6">
         {/* Información Principal */}
         <Card className="p-6 [&_p]:text-[14px]">
-          <div className="flex items-center justify-between mb-6">
+          {/* ENCABEZADO */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-6 gap-4">
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-lg bg-blue-50 flex items-center justify-center">
                 <Calendar className="h-6 w-6 text-blue-600" />
               </div>
               <div>
                 <h1 className="text-xl font-semibold">Solicitud de {solicitud.tipo}</h1>
-                <p className="text-gray-600">
+                <p className="text-gray-600 break-words">
                   Código 999 • {solicitud.empleado} • {solicitud.departamento}
                 </p>
               </div>
             </div>
-            <div className="flex flex-col items-end gap-1">
+            <div className="flex flex-col items-start sm:items-end gap-1">
               <Badge className="rounded-full text-xs font-semibold px-2.5 py-0.5 border border-gray-200 transition-colors bg-amber-50 text-amber-700">
                 {solicitud.estado}
               </Badge>
@@ -251,7 +252,8 @@ export default function SolicitudDetalle({ id }: SolicitudDetalleProps) {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+          {/* DETALLES */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
             <div>
               <h3 className="text-sm font-medium text-gray-500 mb-1">Fecha de Solicitud</h3>
               <p>{solicitud.fecha}</p>
@@ -270,12 +272,13 @@ export default function SolicitudDetalle({ id }: SolicitudDetalleProps) {
             </div>
           </div>
 
-          <div className="grid grid-cols-4 gap-6 mb-6">
-            <div className="col-span-4">
+          {/* MOTIVO + SELECT OCULTO */}
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-6">
+            <div className="col-span-full">
               <h3 className="text-sm font-medium text-gray-500 mb-1">Motivo</h3>
-              <p>{solicitud.motivo}</p>
+              <p className="break-words">{solicitud.motivo}</p>
             </div>
-            <div className="col-span-1" style={{ display: "none" }}>
+            <div className="hidden">
               <h3 className="text-sm font-medium text-gray-500 mb-1">Días a Aprobar</h3>
               <Select
                 value={diasAprobar}
@@ -301,48 +304,47 @@ export default function SolicitudDetalle({ id }: SolicitudDetalleProps) {
             </div>
           </div>
 
+          {/* COMENTARIOS */}
           <div className="mb-6">
             <h3 className="text-sm font-medium text-gray-500 mb-1">Comentarios</h3>
-            <p>{solicitud.comentarios}</p>
+            <p className="break-words">{solicitud.comentarios}</p>
           </div>
 
+          {/* DOCUMENTOS ADJUNTOS */}
           <div>
             <h3 className="text-sm font-medium text-gray-500 mb-3">Documentos adjuntos</h3>
             {solicitud.documentos.map((doc) => (
               <div
                 key={doc.nombre}
-                className="flex items-center justify-between p-3 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
+                className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-3 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
               >
                 <div className="flex items-center gap-3">
                   <FileText className="h-5 w-5 text-blue-600" />
-                  <span className="text-sm font-medium">{doc.nombre}</span>
+                  <span className="text-sm font-medium break-words">{doc.nombre}</span>
                 </div>
-                <div className="flex items-center gap-4">
-                  <span className="text-xs text-gray-500">
-                    {doc.tamaño} • {doc.fecha}
-                  </span>
-                  <Button variant="ghost" size="sm">
-                    Descargar
-                  </Button>
+                <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 text-sm">
+                  <span className="text-xs text-gray-500">{doc.tamaño} • {doc.fecha}</span>
+                  <Button variant="ghost" size="sm">Descargar</Button>
                 </div>
               </div>
             ))}
           </div>
         </Card>
 
+
         {/* Seguimiento de la Solicitud */}
-        <Card className="p-6 [&_p]:text-[14px] max-w-full overflow-x-auto">
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 gap-2">
+        <Card className="p-4 sm:p-6 [&_p]:text-[14px] max-w-full overflow-x-auto">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 gap-3 sm:gap-2">
             <div className="flex items-center gap-2">
               <Clock className="h-5 w-5 text-blue-600" />
               <h2 className="text-lg font-semibold">Seguimiento de la Solicitud</h2>
             </div>
-            <span className="text-blue-600 font-semibold">20%</span>
+            <span className="text-blue-600 font-semibold text-sm sm:text-base">20%</span>
           </div>
 
           {/* Barra de progreso */}
           <div className="w-full bg-gray-200 rounded-full h-2 mb-8">
-            <div className="bg-blue-600 h-2 rounded-full" style={{ width: `20%` }}></div>
+            <div className="bg-blue-600 h-2 rounded-full transition-all" style={{ width: `20%` }} />
           </div>
 
           {/* Timeline de aprobación adaptado a móviles */}
@@ -350,16 +352,14 @@ export default function SolicitudDetalle({ id }: SolicitudDetalleProps) {
             {/* Columna izquierda */}
             <div className="space-y-6">
               {/* Solicitud Creada */}
-              <div className="flex items-start gap-3">
-                <div className="mt-1">
+              <div className="flex items-start gap-4">
+                <div className="mt-1 shrink-0">
                   <div className="w-6 h-6 rounded-full flex items-center justify-center bg-green-100">
                     <CheckCircle className="h-4 w-4 text-green-600" />
                   </div>
                 </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <h3 className="font-medium">Solicitud Creada</h3>
-                  </div>
+                <div className="min-w-0">
+                  <h3 className="font-medium leading-tight">Solicitud Creada</h3>
                   <div className="flex items-center text-sm text-gray-500 mt-1">
                     <Clock className="h-3.5 w-3.5 mr-1" />
                     <span>15/03/2025 10:30</span>
@@ -368,36 +368,34 @@ export default function SolicitudDetalle({ id }: SolicitudDetalleProps) {
                     <span className="inline-flex items-center justify-center h-5 w-5 rounded-full bg-blue-100 text-xs font-medium text-blue-700 mr-2">
                       MR
                     </span>
-                    <span className="text-sm">María Rodríguez</span>
+                    <span className="text-sm text-wrap">María Rodríguez</span>
                   </div>
                 </div>
               </div>
 
               {/* En Espera de Aprobación */}
-              <div className="flex items-start gap-3">
-                <div className="mt-1">
+              <div className="flex items-start gap-4">
+                <div className="mt-1 shrink-0">
                   <div className="w-6 h-6 rounded-full flex items-center justify-center bg-amber-100">
                     <AlertCircle className="h-4 w-4 text-amber-600" />
                   </div>
                 </div>
-                <div>
-                  <div className="flex items-center gap-2">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
                     <h3 className="font-medium">En Espera de Aprobación</h3>
-                    <Badge variant="outline" className="text-xs py-0 h-5">
-                      Nivel 2
-                    </Badge>
+                    <Badge variant="outline" className="text-xs py-0 h-5">Nivel 2</Badge>
                   </div>
                 </div>
               </div>
 
               {/* Aprobado */}
-              <div className="flex items-start gap-3">
-                <div className="mt-1">
+              <div className="flex items-start gap-4">
+                <div className="mt-1 shrink-0">
                   <div className="w-6 h-6 rounded-full flex items-center justify-center bg-gray-100">
                     <Clock className="h-4 w-4 text-gray-400" />
                   </div>
                 </div>
-                <div>
+                <div className="min-w-0">
                   <h3 className="font-medium">Aprobado</h3>
                 </div>
               </div>
@@ -406,18 +404,16 @@ export default function SolicitudDetalle({ id }: SolicitudDetalleProps) {
             {/* Columna derecha */}
             <div className="space-y-6">
               {/* Corregido */}
-              <div className="flex items-start gap-3">
-                <div className="mt-1">
+              <div className="flex items-start gap-4">
+                <div className="mt-1 shrink-0">
                   <div className="w-6 h-6 rounded-full flex items-center justify-center bg-blue-100">
                     <CheckCircle className="h-4 w-4 text-blue-600" />
                   </div>
                 </div>
-                <div>
-                  <div className="flex items-center gap-2">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
                     <h3 className="font-medium">Corregido</h3>
-                    <Badge variant="outline" className="text-xs py-0 h-5">
-                      Nivel 1
-                    </Badge>
+                    <Badge variant="outline" className="text-xs py-0 h-5">Nivel 1</Badge>
                   </div>
                   <div className="flex items-center text-sm text-gray-500 mt-1">
                     <Clock className="h-3.5 w-3.5 mr-1" />
@@ -427,30 +423,29 @@ export default function SolicitudDetalle({ id }: SolicitudDetalleProps) {
                     <span className="inline-flex items-center justify-center h-5 w-5 rounded-full bg-blue-100 text-xs font-medium text-blue-700 mr-2">
                       JR
                     </span>
-                    <span className="text-sm">José Romero • Recursos Humanos</span>
+                    <span className="text-sm text-wrap">José Romero • Recursos Humanos</span>
                   </div>
                 </div>
               </div>
 
               {/* Pendiente de Firma */}
-              <div className="flex items-start gap-3">
-                <div className="mt-1">
+              <div className="flex items-start gap-4">
+                <div className="mt-1 shrink-0">
                   <div className="w-6 h-6 rounded-full flex items-center justify-center bg-gray-100">
                     <Clock className="h-4 w-4 text-gray-400" />
                   </div>
                 </div>
-                <div>
-                  <div className="flex items-center gap-2">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
                     <h3 className="font-medium">Pendiente de Firma</h3>
-                    <Badge variant="outline" className="text-xs py-0 h-5">
-                      Nivel 3
-                    </Badge>
+                    <Badge variant="outline" className="text-xs py-0 h-5">Nivel 3</Badge>
                   </div>
                 </div>
               </div>
             </div>
           </div>
         </Card>
+
 
 
         {/* Comentarios */}
@@ -640,7 +635,7 @@ export default function SolicitudDetalle({ id }: SolicitudDetalleProps) {
 
       {/* Diálogo de Rechazo */}
       <Dialog open={showCancelDialog} onOpenChange={setShowCancelDialog}>
-        <DialogContent>
+        <DialogContent className="sm:max-w-[600px] w-[95vw] max-h-[90vh] overflow-y-auto px-4 sm:px-6">
           <DialogHeader>
             <DialogTitle>Rechazar solicitud</DialogTitle>
             <DialogDescription>
@@ -662,7 +657,7 @@ export default function SolicitudDetalle({ id }: SolicitudDetalleProps) {
             />
           </div>
 
-          <DialogFooter>
+          <DialogFooter className="flex flex-col sm:flex-row gap-4 sm:gap-2">
             <Button variant="outline" onClick={() => setShowCancelDialog(false)}>
               Cancelar
             </Button>
@@ -679,7 +674,7 @@ export default function SolicitudDetalle({ id }: SolicitudDetalleProps) {
 
       {/* Diálogo de Aprobación */}
       <Dialog open={showApproveDialog} onOpenChange={setShowApproveDialog}>
-        <DialogContent>
+        <DialogContent className="sm:max-w-[600px] w-[95vw] max-h-[90vh] overflow-y-auto px-4 sm:px-6">
           <DialogHeader>
             <DialogTitle>Aprobar solicitud</DialogTitle>
             <DialogDescription>
@@ -699,7 +694,7 @@ export default function SolicitudDetalle({ id }: SolicitudDetalleProps) {
               maxCount={200}
             />
           </div>
-          <DialogFooter>
+          <DialogFooter className="flex flex-col sm:flex-row gap-4 sm:gap-2">
             <Button variant="outline" onClick={() => setShowApproveDialog(false)}>
               Cancelar
             </Button>
@@ -875,7 +870,7 @@ export default function SolicitudDetalle({ id }: SolicitudDetalleProps) {
 
       {/* Diálogo de Retorno al Nivel Anterior */}
       <Dialog open={showReturnToPreviousDialog} onOpenChange={setShowReturnToPreviousDialog}>
-        <DialogContent>
+        <DialogContent className="sm:max-w-[600px] w-[95vw] max-h-[90vh] overflow-y-auto px-4 sm:px-6">
           <DialogHeader>
             <DialogTitle>Devolver solicitud al nivel anterior</DialogTitle>
             <DialogDescription>
@@ -898,7 +893,7 @@ export default function SolicitudDetalle({ id }: SolicitudDetalleProps) {
             />
           </div>
 
-          <DialogFooter>
+          <DialogFooter className="flex flex-col sm:flex-row gap-4 sm:gap-2">
             <Button variant="outline" onClick={() => setShowReturnToPreviousDialog(false)}>
               Cancelar
             </Button>

@@ -303,7 +303,7 @@ export default function SolicitudesPage() {
       <div className="mt-6">
         <SolicitudesStats />
       </div>
-      <div className="mt-6 bg-white rounded-lg shadow-sm border p-4 sm:p-6">
+      <div className="mt-6 bg-white rounded-lg rounded-sm shadow-sm border p-4 sm:p-6">
         <h2 className="text-xl font-semibold mb-4">Listado de Solicitudes</h2>
         <SolicitudesTabs
           onViewChange={handleViewChange}
@@ -334,7 +334,11 @@ export default function SolicitudesPage() {
 
       {/* Modal de Tipos de Solicitudes */}
       <Dialog open={showTiposModal} onOpenChange={setShowTiposModal}>
-        <DialogContent className="sm:max-w-5xl w-[95vw]" onInteractOutside={(e) => e.preventDefault()}>
+        <DialogContent
+          className="sm:max-w-5xl w-[95vw] max-h-[90vh] overflow-y-auto"
+          onInteractOutside={(e) => e.preventDefault()}
+        >
+          
           <DialogHeader>
             <DialogTitle>Selecciona el tipo de solicitud</DialogTitle>
             <DialogDescription>Elige el tipo de solicitud que deseas crear</DialogDescription>
@@ -366,6 +370,7 @@ export default function SolicitudesPage() {
           </div>
         </DialogContent>
       </Dialog>
+
 
       {/* Modal de Formulario de Solicitud */}
       {showFormModal && selectedTipo && (
