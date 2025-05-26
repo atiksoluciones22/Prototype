@@ -17,8 +17,6 @@ export interface ColaFilters {
   tipoSeleccionado: string[]
   estadoSeleccionado: string[]
   prioridadSeleccionada: string[]
-  fechaInicio?: Date
-  fechaFin?: Date
 }
 
 // Agregar la prop onFiltersChange para comunicar los cambios de filtros
@@ -197,7 +195,8 @@ export default function ColaFilters({ onFiltersChange }: ColaFiltersProps) {
     setFechaInicio(undefined)
     setFechaFin(undefined)
     setFiltrosActivos(false)
-  
+
+    // Notificar cambios después de actualizar el estado
     setTimeout(() => {
       if (onFiltersChange) {
         onFiltersChange({
@@ -205,12 +204,11 @@ export default function ColaFilters({ onFiltersChange }: ColaFiltersProps) {
           tipoSeleccionado: [],
           estadoSeleccionado: [],
           prioridadSeleccionada: [],
-          fechaInicio: undefined,
-          fechaFin: undefined,
         })
       }
     }, 0)
   }
+
   const clearTypeAndStateFilters = () => {
     setTipoSeleccionado([])
     setEstadoSeleccionado([])
@@ -224,8 +222,6 @@ export default function ColaFilters({ onFiltersChange }: ColaFiltersProps) {
           tipoSeleccionado: [],
           estadoSeleccionado: [],
           prioridadSeleccionada: [],
-          fechaInicio: undefined,
-          fechaFin: undefined,
         })
       }
     }, 0)

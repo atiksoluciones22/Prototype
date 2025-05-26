@@ -6,8 +6,6 @@ import { CursosGrid } from "@/components/cursos-capacitacion/cursos-grid"
 import { AvisosTable } from "@/components/cursos-capacitacion/avisos-table"
 import { AvisosList } from "@/components/cursos-capacitacion/avisos-list"
 import { useState, useEffect } from "react"
-import { CustomButton } from "./cursos-content"
-import { LayoutGrid, List } from "lucide-react"
 
 // Datos de ejemplo para los cursos
 const cursosMock = [
@@ -101,13 +99,12 @@ const avisosMock = [
 interface CursosTabsProps {
   defaultValue: string
   viewMode: "list" | "grid"
-  setViewMode: React.Dispatch<React.SetStateAction<"list" | "grid">> // Añadido aquí
   searchTerm: string
   dateFilter: string
   statusFilter: string
 }
 
-export function CursosTabs({ defaultValue, viewMode, setViewMode, searchTerm, dateFilter, statusFilter }: CursosTabsProps) {
+export function CursosTabs({ defaultValue, viewMode, searchTerm, dateFilter, statusFilter }: CursosTabsProps) {
   const [filteredCursos, setFilteredCursos] = useState(cursosMock)
   const [filteredAvisos, setFilteredAvisos] = useState(avisosMock)
 
@@ -118,7 +115,7 @@ export function CursosTabs({ defaultValue, viewMode, setViewMode, searchTerm, da
       (curso) =>
         curso.nombre.toLowerCase().includes(searchTerm.toLowerCase()) ||
         curso.descripcion.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        curso.instructor.toLowerCase().includes(searchTerm.toLowerCase())
+        curso.instructor.toLowerCase().includes(searchTerm.toLowerCase()),
     )
 
     // Filtrar por estado
@@ -164,42 +161,27 @@ export function CursosTabs({ defaultValue, viewMode, setViewMode, searchTerm, da
     const filtered = avisosMock.filter(
       (aviso) =>
         aviso.titulo.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        aviso.descripcion.toLowerCase().includes(searchTerm.toLowerCase())
+        aviso.descripcion.toLowerCase().includes(searchTerm.toLowerCase()),
     )
     setFilteredAvisos(filtered)
   }, [searchTerm])
 
   return (
     <Tabs defaultValue={defaultValue} className="w-full">
-  <div className="flex flex-wrap justify-between items-center mb-8">
-    <TabsList className="grid grid-cols-2 sm:w-1/3 w-full mb-4 sm:mb-0">
-      <TabsTrigger value="cursos" className="data-[state=active]:bg-white">
-        Mis Cursos
-      </TabsTrigger>
-      <TabsTrigger value="avisos" className="data-[state=active]:bg-white">
-        Avisos
-      </TabsTrigger>
-    </TabsList>
-
-    <div className="flex gap-2 border-0 border-none ml-8 sm:ml-0 w-full sm:w-auto justify-end">
-      <CustomButton active={viewMode === "list"} onClick={() => setViewMode("list")}>
-        <List size={16} />
-        <span className="sr-only">Vista de lista</span>
-      </CustomButton>
-      <CustomButton active={viewMode === "grid"} onClick={() => setViewMode("grid")}>
-        <LayoutGrid size={16} />
-        <span className="sr-only">Vista de cuadrícula</span>
-      </CustomButton>
-    </div>
-  </div>
-
-  <TabsContent value="cursos">
-    {viewMode === "list" ? <CursosTable cursos={filteredCursos} /> : <CursosGrid cursos={filteredCursos} />}
-  </TabsContent>
-  <TabsContent value="avisos">
-    {viewMode === "list" ? <AvisosTable avisos={filteredAvisos} /> : <AvisosList avisos={filteredAvisos} />}
-  </TabsContent>
-</Tabs>
-
+      <TabsList className="grid w-1/3 grid-cols-2 mb-8">
+        <TabsTrigger value="cursos" className="data-[state=active]:bg-white">
+          Mis Cursos
+        </TabsTrigger>
+        <TabsTrigger value="avisos" className="data-[state=active]:bg-white">
+          Avisos
+        </TabsTrigger>
+      </TabsList>
+      <TabsContent value="cursos">
+        {viewMode === "list" ? <CursosTable cursos={filteredCursos} /> : <CursosGrid cursos={filteredCursos} />}
+      </TabsContent>
+      <TabsContent value="avisos">
+        {viewMode === "list" ? <AvisosTable avisos={filteredAvisos} /> : <AvisosList avisos={filteredAvisos} />}
+      </TabsContent>
+    </Tabs>
   )
 }

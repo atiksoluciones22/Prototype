@@ -499,7 +499,7 @@ export default function SolicitudFormWizard({ tipo, isEditing = false, solicitud
 
       {/* Diálogo de confirmación */}
       <Dialog open={showConfirmDialog} onOpenChange={setShowConfirmDialog}>
-        <DialogContent className="sm:max-w-[425px]" onInteractOutside={(e) => e.preventDefault()}>
+        <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
             <DialogTitle>Confirmar {isEditing ? "actualización" : "envío"}</DialogTitle>
             <DialogDescription>
@@ -527,7 +527,7 @@ export default function SolicitudFormWizard({ tipo, isEditing = false, solicitud
 
       {/* Diálogo de éxito */}
       <Dialog open={showSuccessDialog} onOpenChange={setShowSuccessDialog}>
-        <DialogContent className="sm:max-w-[425px]" onInteractOutside={(e) => e.preventDefault()}>
+        <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
             <DialogTitle>{isEditing ? "Actualización exitosa" : "Solicitud enviada"}</DialogTitle>
           </DialogHeader>

@@ -11,10 +11,8 @@ export function CursosHeader() {
 
   return (
     <div className="flex flex-col space-y-4">
-      {/* Fila: Volver + Título/Descripción */}
-      <div className="flex flex-wrap items-start sm:items-center justify-between gap-4">
-        {/* Volver + Título */}
-        <div className="flex flex-1 items-start sm:items-center gap-4 flex-wrap sm:flex-nowrap">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-4">
           <Button variant="outline" size="sm" className="gap-1 bg-white" asChild>
             <Link href="/cursos-capacitacion">
               <ArrowLeft size={16} />
@@ -22,21 +20,18 @@ export function CursosHeader() {
             </Link>
           </Button>
 
-          <div className="flex-1 min-w-[200px]">
-            <h1 className="text-base sm:text-xl font-semibold tracking-tight">
-              Informe de Cursos de Capacitación - Avisos
-            </h1>
+          <div>
+            <h1 className="text-xl font-semibold tracking-tight">Informe de Cursos de Capacitación - Avisos</h1>
             <p className="text-sm text-muted-foreground">
               Gestiona tus cursos de capacitación y mantente al día con los avisos importantes
             </p>
           </div>
         </div>
 
-        {/* Botón Descargar */}
-        <div className="w-full sm:w-auto">
+        <div className="flex flex-wrap gap-2">
           <Button
             variant="outline"
-            className="w-full sm:w-auto flex items-center gap-2 bg-primary text-white hover:bg-primary/90"
+            className="flex items-center gap-2 bg-white"
             onClick={() => setShowDescargarModal(true)}
           >
             <Download size={16} />
@@ -47,8 +42,5 @@ export function CursosHeader() {
 
       <DescargarInformeModal open={showDescargarModal} onOpenChange={setShowDescargarModal} />
     </div>
-
-
-
   )
 }

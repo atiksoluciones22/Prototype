@@ -87,7 +87,7 @@ const tiposSolicitud = [
 export default function TipoSolicitudModal({ open, onClose }: TipoSolicitudModalProps) {
   return (
     <Dialog {...preventOutsideClose(open, onClose)}>
-      <DialogContent onInteractOutside={(e) => e.preventDefault()} className="sm:max-w-[900px] max-h-[90vh] overflow-y-auto">
+      <DialogContent className="sm:max-w-[900px] max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Selecciona el tipo de solicitud</DialogTitle>
           <DialogDescription>Elige el tipo de solicitud que deseas crear</DialogDescription>

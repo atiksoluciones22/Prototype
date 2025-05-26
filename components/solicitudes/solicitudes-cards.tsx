@@ -19,7 +19,6 @@ import {
   ArrowRight,
   ChevronsLeft,
   ChevronsRight,
-  FileText,
 } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -47,7 +46,6 @@ import {
 // Importar el utilitario de íconos al principio del archivo
 import { getSolicitudIcon } from "@/utils/solicitud-icons"
 import { useMobile } from "@/hooks/use-mobile"
-import { useUserRole } from "../sidebar"
 
 // Modificar los datos de ejemplo para que solo usen los estados permitidos
 const solicitudesData = [
@@ -257,22 +255,6 @@ const solicitudesData = [
   },
 ]
 
-const solicitudesEmpleado = [
-  {
-    id: "1",
-    tipo: "Vacaciones",
-    icon: Calendar,
-    empleado: "María Rodríguez",
-    codigoEmpleado: "001", // Agregar esta línea
-    departamento: "Recepción",
-    fecha: "15/03/2025",
-    periodo: "01/04/2025 - 15/04/2025",
-    sucursal: "Punta Cana",
-    estado: "Pendiente",
-  }
-]
-
-
 // Actualizar la interfaz para incluir paginación
 interface SolicitudesCardsProps {
   activeTab: string
@@ -307,13 +289,12 @@ export default function SolicitudesCards({
   const [comentario, setComentario] = useState("")
   const [isProcessing, setIsProcessing] = useState(false)
   const { toast } = useToast()
-  const { isAdmin } = useUserRole()
   const [currentPage, setCurrentPage] = useState(1)
   const [showRejectSuccessMessage, setShowRejectSuccessMessage] = useState(false)
   const [itemsPerPageState, setItemsPerPage] = useState(isMobile ? 3 : itemsPerPage)
 
   // Modificar la función de filtrado para incluir los nuevos filtros
-  const filteredSolicitudes = (isAdmin ? solicitudesData : solicitudesEmpleado).filter((solicitud) => {
+  const filteredSolicitudes = solicitudesData.filter((solicitud) => {
     // Asegurar que solo se muestren los estados permitidos
     if (!allowedStates.includes(solicitud.estado)) {
       return false
@@ -501,11 +482,9 @@ export default function SolicitudesCards({
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
                     <span className="text-gray-500">Empleado:</span>
-                    <span className="font-medium w-full sm:w-auto text-right sm:text-left block">
-                      <span className="block sm:inline">{solicitud.empleado}</span>
-                      <span className="block sm:inline text-gray-400 text-xs sm:ml-1">
-                        (Código {solicitud.codigoEmpleado || "N/A"})
-                      </span>
+                    <span className="font-medium">
+                      {solicitud.empleado}{" "}
+                      <span className="text-gray-400 text-xs ml-1">(Código {solicitud.codigoEmpleado || "N/A"})</span>
                     </span>
                   </div>
                   <div className="flex justify-between">
@@ -552,15 +531,11 @@ export default function SolicitudesCards({
                   <DropdownMenuContent align="end">
                     {solicitud.estado === "Pendiente" ? (
                       <>
-                        {
-                          isAdmin ?
-                          <></>: 
-                          <EditSolicitudAction
-                            solicitudId={solicitud.id}
-                            tipo={solicitud.tipo.toLowerCase()}
-                            status={solicitud.estado}
-                          />
-                        }
+                        <EditSolicitudAction
+                          solicitudId={solicitud.id}
+                          tipo={solicitud.tipo.toLowerCase()}
+                          status={solicitud.estado}
+                        />
                         <DropdownMenuItem
                           onClick={() => {
                             // Simulación de descarga
@@ -581,25 +556,20 @@ export default function SolicitudesCards({
                           Descargar PDF
                         </DropdownMenuItem>
                         <DropdownMenuSeparator />
-                        {
-                          isAdmin ? 
-                          <>
-                            <DropdownMenuItem
-                              onClick={() => handleAction("aprobar", solicitud)}
-                              className="text-green-600 flex items-center"
-                            >
-                              <CheckCircle size={16} className="mr-2" />
-                              Aprobar solicitud
-                            </DropdownMenuItem>
-                            <DropdownMenuItem
-                              onClick={() => handleAction("rechazar", solicitud)}
-                              className="text-red-600 flex items-center"
-                            >
-                              <XCircle size={16} className="mr-2" />
-                              Rechazar solicitud
-                            </DropdownMenuItem>
-                          </> : <></>
-                        }
+                        <DropdownMenuItem
+                          onClick={() => handleAction("aprobar", solicitud)}
+                          className="text-green-600 flex items-center"
+                        >
+                          <CheckCircle size={16} className="mr-2" />
+                          Aprobar solicitud
+                        </DropdownMenuItem>
+                        <DropdownMenuItem
+                          onClick={() => handleAction("rechazar", solicitud)}
+                          className="text-red-600 flex items-center"
+                        >
+                          <XCircle size={16} className="mr-2" />
+                          Rechazar solicitud
+                        </DropdownMenuItem>
                       </>
                     ) : (
                       <DropdownMenuItem

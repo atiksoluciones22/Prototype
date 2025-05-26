@@ -28,7 +28,6 @@ const statsData = [
   {
     title: "Aprobadas Hoy",
     value: 24,
-    yValue : 140,
     icon: CheckCircle,
     color: "text-green-500",
     bgColor: "bg-green-50",
@@ -38,7 +37,6 @@ const statsData = [
   {
     title: "Rechazadas Hoy",
     value: 9,
-    yValue:25,
     icon: AlertTriangle,
     color: "text-red-500",
     bgColor: "bg-red-50",
@@ -82,32 +80,26 @@ export default function ColaStats() {
 
   return (
     <>
-      <div className="overflow-x-auto lg:overflow-visible my-4">
-        <div className="flex gap-4 min-w-[600px] sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:min-w-0">
-          {stats.map((stat) => (
-            <Card
-              key={stat.title}
-              className="min-w-[250px] sm:min-w-0 overflow-hidden hover:shadow-md transition-shadow duration-200 bg-white border"
-            >
-              <CardContent className="p-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <p className="text-sm text-gray-500">{stat.title}</p>
-                    <p className="text-2xl font-semibold">
-                      {stat.value}{" "}
-                      <small>{stat.yValue ? `/ ${stat.yValue} en el año` : ""}</small>
-                    </p>
-                  </div>
-                  <div className={`p-3 rounded-full ${stat.bgColor}`}>
-                    <stat.icon size={24} className={stat.color} />
-                  </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 gap-y-6">
+        {stats.map((stat) => (
+          <Card
+            key={stat.title}
+            className="overflow-hidden hover:shadow-md transition-shadow duration-200 bg-white border"
+          >
+            <CardContent className="p-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm text-gray-500">{stat.title}</p>
+                  <p className="text-2xl font-semibold">{stat.value}</p>
                 </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+                <div className={`p-3 rounded-full ${stat.bgColor}`}>
+                  <stat.icon size={24} className={stat.color} />
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
       </div>
-
 
       <Dialog open={showStatsDetail} onOpenChange={setShowStatsDetail}>
         <DialogContent className="sm:max-w-[600px]">

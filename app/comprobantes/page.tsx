@@ -8,14 +8,13 @@ import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import ComprobantesTable from "@/components/comprobantes/comprobantes-table"
-import { useUserRole } from "@/components/sidebar"
 
 export default function ComprobantesPage() {
   const [periodo, setPeriodo] = useState("ultimo-año")
   const [year, setYear] = useState("2025")
   const [month, setMonth] = useState("")
   const [searchTerm, setSearchTerm] = useState("")
-  const { isAdmin } = useUserRole()
+
   // Cambiar la generación de años para ordenarlos de más reciente a más antiguo
   // Generar años para el selector (5 años atrás)
   const currentYear = new Date().getFullYear()
@@ -60,53 +59,47 @@ export default function ComprobantesPage() {
         </div>
       </div>
 
-      <div className="filters-container bg-white p-4 rounded-lg shadow-sm mb-4 border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div className="flex flex-col sm:flex-row flex-1 gap-2 flex-wrap">
-          {/* Search */}
-          <div className="relative w-full sm:flex-1">
+      <div className="filters-container bg-white p-4 rounded-lg shadow-sm mb-4 border flex items-center justify-between gap-4">
+        <div className="flex flex-1 gap-2 flex-wrap">
+          <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={18} />
             <Input
               placeholder="Buscar por empresa, sucursal, empleado, período..."
-              className="pl-10 bg-white w-full"
-              value={isAdmin ? searchTerm : "Carlos Rodríguez"}
+              className="pl-10 bg-white"
+              value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              disabled={!isAdmin}
             />
           </div>
 
-          {/* Periodo */}
-          <Select value={periodo} onValueChange={handlePeriodChange}>
-            <SelectTrigger className="w-full sm:w-[160px] bg-white">
-              <SelectValue placeholder="Periodo" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="ultimo-mes">Último mes</SelectItem>
-              <SelectItem value="ultimos-3-meses">Últimos 3 meses</SelectItem>
-              <SelectItem value="ultimos-6-meses">Últimos 6 meses</SelectItem>
-              <SelectItem value="ultimo-año">Último año</SelectItem>
-              <SelectItem value="personalizado">Personalizado</SelectItem>
-            </SelectContent>
-          </Select>
+          <div className="flex gap-2 flex-wrap">
+            <Select value={periodo} onValueChange={handlePeriodChange}>
+              <SelectTrigger className="w-[160px] bg-white">
+                <SelectValue placeholder="Periodo" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="ultimo-mes">Último mes</SelectItem>
+                <SelectItem value="ultimos-3-meses">Últimos 3 meses</SelectItem>
+                <SelectItem value="ultimos-6-meses">Últimos 6 meses</SelectItem>
+                <SelectItem value="ultimo-año">Último año</SelectItem>
+                <SelectItem value="personalizado">Personalizado</SelectItem>
+              </SelectContent>
+            </Select>
 
-          {/* Año */}
-          <Select value={year} onValueChange={setYear} disabled={periodo !== "personalizado"}>
-            <SelectTrigger className={`w-full sm:w-[120px] bg-white ${periodo !== "personalizado" ? "opacity-70" : ""}`}>
-              <SelectValue placeholder="Año" />
-            </SelectTrigger>
-            <SelectContent>
-              {years.map((y) => (
-                <SelectItem key={y} value={y}>
-                  {y}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+            <Select value={year} onValueChange={setYear} disabled={periodo !== "personalizado"}>
+              <SelectTrigger className={`w-[120px] bg-white ${periodo !== "personalizado" ? "opacity-70" : ""}`}>
+                <SelectValue placeholder="Año" />
+              </SelectTrigger>
+              <SelectContent>
+                {years.map((y) => (
+                  <SelectItem key={y} value={y}>
+                    {y}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
 
-          {/* Mes + botón */}
-          <div className="flex w-full sm:w-auto gap-2">
-            {/* Mes */}
             <Select value={month} onValueChange={setMonth} disabled={periodo !== "personalizado"}>
-              <SelectTrigger className={`w-full sm:w-[140px] bg-white ${periodo !== "personalizado" ? "opacity-70" : ""}`}>
+              <SelectTrigger className={`w-[140px] bg-white ${periodo !== "personalizado" ? "opacity-70" : ""}`}>
                 <SelectValue placeholder="Mes" />
               </SelectTrigger>
               <SelectContent>
@@ -117,67 +110,62 @@ export default function ComprobantesPage() {
                 ))}
               </SelectContent>
             </Select>
-
-            {/* Botón limpiar */}
-            <Button
-              variant="ghost"
-              size="icon"
-              className="h-10 w-10 text-gray-500 hover:text-gray-700 hover:bg-gray-100"
-              onClick={() => {
-                setSearchTerm("")
-                setPeriodo("ultimo-año")
-                setYear("2025")
-                setMonth("")
-              }}
-              title="Limpiar filtros"
-            >
-              <FilterX className="h-4 w-4" />
-            </Button>
           </div>
         </div>
+
+        <Button
+          variant="ghost"
+          size="icon"
+          className="h-10 w-10 text-gray-500 hover:text-gray-700 hover:bg-gray-100"
+          onClick={() => {
+            setSearchTerm("")
+            setPeriodo("ultimo-año")
+            setYear("2025")
+            setMonth("")
+          }}
+          title="Limpiar filtros"
+        >
+          <FilterX className="h-4 w-4" />
+        </Button>
       </div>
 
-
-      <div className="my-4 overflow-x-auto md:overflow-visible">
-        <div className="flex md:grid md:grid-cols-3 gap-4 min-w-[600px] md:min-w-0">
-          <Card className="p-6 min-w-[250px] flex-shrink-0">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm text-muted-foreground">Total Comprobantes</p>
-                <p className="text-lg font-semibold">60</p>
-              </div>
-              <div className="h-10 w-10 rounded-full bg-blue-50 flex items-center justify-center">
-                <FileText className="h-5 w-5 text-blue-600" />
-              </div>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-4">
+        <Card className="p-6 stat-card">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm text-muted-foreground">Total Comprobantes</p>
+              <p className="text-lg font-semibold">60</p>
             </div>
-          </Card>
-
-          <Card className="p-6 min-w-[250px] flex-shrink-0">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm text-muted-foreground">Último Período</p>
-                <p className="text-lg font-semibold">01 al 15 mes Marzo 2025</p>
-              </div>
-              <div className="h-10 w-10 rounded-full bg-blue-50 flex items-center justify-center">
-                <Calendar className="h-5 w-5 text-blue-600" />
-              </div>
+            <div className="h-10 w-10 rounded-full bg-blue-50 flex items-center justify-center">
+              <FileText className="h-5 w-5 text-blue-600" />
             </div>
-          </Card>
+          </div>
+        </Card>
 
-          <Card className="p-6 min-w-[250px] flex-shrink-0">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm text-muted-foreground">Último Monto Pagado</p>
-                <p className="text-lg font-semibold">RD$ 10,000</p>
-              </div>
-              <div className="h-10 w-10 rounded-full bg-blue-50 flex items-center justify-center">
-                <DollarSign className="h-5 w-5 text-blue-600" />
-              </div>
+        <Card className="p-6 stat-card">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm text-muted-foreground">Último Período</p>
+              <p className="text-lg font-semibold">01 al 15 mes Marzo 2025</p>
             </div>
-          </Card>
-        </div>
+            <div className="h-10 w-10 rounded-full bg-blue-50 flex items-center justify-center">
+              <Calendar className="h-5 w-5 text-blue-600" />
+            </div>
+          </div>
+        </Card>
+
+        <Card className="p-6 stat-card">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm text-muted-foreground">Último Monto Pagado</p>
+              <p className="text-lg font-semibold">RD$ 10,000</p>
+            </div>
+            <div className="h-10 w-10 rounded-full bg-blue-50 flex items-center justify-center">
+              <DollarSign className="h-5 w-5 text-blue-600" />
+            </div>
+          </div>
+        </Card>
       </div>
-
 
       <div className="overflow-container">
         <ComprobantesTable searchTerm={searchTerm} periodo={periodo} year={year} month={month} />

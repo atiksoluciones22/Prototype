@@ -55,15 +55,15 @@ export function Header() {
         <div className="flex items-center text-sm text-muted-foreground">
           {breadcrumbs.map((crumb, i) => (
             <React.Fragment key={i}>
-            {i > 0 && <ChevronRight className="mx-1 h-4 w-4" />}
-            {i < breadcrumbs.length - 1 ? (
-              <Link href={crumb.href} className="hover:text-foreground">
-                <span className="hidden sm:inline">{crumb.label}</span>
-              </Link>
-            ) : (
-              <span className="text-foreground hidden sm:inline">{crumb.label}</span>
-            )}
-          </React.Fragment>
+              {i > 0 && <ChevronRight className="mx-1 h-4 w-4" />}
+              {i < breadcrumbs.length - 1 ? (
+                <Link href={crumb.href} className="hover:text-foreground">
+                  {crumb.label}
+                </Link>
+              ) : (
+                <span className="text-foreground">{crumb.label}</span>
+              )}
+            </React.Fragment>
           ))}
         </div>
 

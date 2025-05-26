@@ -27,7 +27,6 @@ import {
 } from "lucide-react"
 import SolicitudFormModal from "@/components/solicitudes/solicitud-form-modal"
 import { useMobile } from "@/hooks/use-mobile"
-import { useUserRole } from "@/components/sidebar"
 
 // Definir los tipos de solicitudes disponibles
 const tiposSolicitud = [
@@ -117,86 +116,6 @@ const tiposSolicitud = [
   },
 ]
 
-const tiposSolicitudEmpleado = [
-  {
-    id: "vacaciones",
-    nombre: "Vacaciones",
-    icono: <Umbrella className="h-4 w-4 text-blue-600" />,
-    descripcion: "Solicitud de días libres remunerados",
-    categoria: "ausencias",
-  },
-  {
-    id: "permiso",
-    nombre: "Permiso",
-    icono: <Calendar className="h-4 w-4 text-blue-600" />,
-    descripcion: "Solicitud para ausentarse por tiempo limitado",
-    categoria: "ausencias",
-  },
-  {
-    id: "licencia",
-    nombre: "Licencia Médica",
-    icono: <Stethoscope className="h-4 w-4 text-blue-600" />,
-    descripcion: "Ausencia por motivos de salud",
-    categoria: "ausencias",
-  },
-  {
-    id: "cambio-horario",
-    nombre: "Cambio de Horario",
-    icono: <AlarmClock className="h-4 w-4 text-blue-600" />,
-    descripcion: "Modificación de horario laboral",
-    categoria: "cambios",
-  },
-  {
-    id: "cambio-posicion",
-    nombre: "Cambio de Posición",
-    icono: <ArrowRightLeft className="h-4 w-4 text-blue-600" />,
-    descripcion: "Solicitud de transferencia o cambio de puesto",
-    categoria: "cambios",
-  },
-  {
-    id: "cambio-propina",
-    nombre: "Cambio de Propina",
-    icono: <Coins className="h-4 w-4 text-blue-600" />,
-    descripcion: "Ajuste en la distribución de propinas",
-    categoria: "cambios",
-  },
-  {
-    id: "prestamo",
-    nombre: "Avances",
-    icono: <Banknote className="h-4 w-4 text-blue-600" />,
-    descripcion: "Solicitud de avance o adelanto de salario",
-    categoria: "cambios",
-  },
-  {
-    id: "cartas",
-    nombre: "Cartas",
-    icono: <Mail className="h-4 w-4 text-blue-600" />,
-    descripcion: "Solicitud de documentos oficiales",
-    categoria: "documentos",
-  },
-  {
-    id: "uniforme",
-    nombre: "Uniforme",
-    icono: <Tag className="h-4 w-4 text-blue-600" />,
-    descripcion: "Solicitud de uniforme de trabajo",
-    categoria: "otros",
-  },
-  {
-    id: "alojamiento",
-    nombre: "Cambio de Alojamiento",
-    icono: <Home className="h-4 w-4 text-blue-600" />,
-    descripcion: "Solicitud de cambio de alojamiento",
-    categoria: "otros",
-  },
-  {
-    id: "actualizacion",
-    nombre: "Salida",
-    icono: <User className="h-4 w-4 text-blue-600" />,
-    descripcion: "Solicitud de salida o terminación de contrato",
-    categoria: "otros",
-  },
-]
-
 export default function SolicitudesPage() {
   const isMobile = useMobile()
   const [viewMode, setViewMode] = useState<"list" | "grid">("list")
@@ -210,7 +129,7 @@ export default function SolicitudesPage() {
   const [showTiposModal, setShowTiposModal] = useState(false)
   const [showFormModal, setShowFormModal] = useState(false)
   const [selectedTipo, setSelectedTipo] = useState<string>("")
-  const { isAdmin } = useUserRole()
+
   // Establecer el modo de visualización predeterminado según el dispositivo
   useEffect(() => {
     setViewMode(isMobile ? "grid" : "list")
@@ -303,7 +222,7 @@ export default function SolicitudesPage() {
       <div className="mt-6">
         <SolicitudesStats />
       </div>
-      <div className="mt-6 bg-white rounded-lg rounded-sm shadow-sm border p-4 sm:p-6">
+      <div className="mt-6 bg-white rounded-lg shadow-sm border p-4 sm:p-6">
         <h2 className="text-xl font-semibold mb-4">Listado de Solicitudes</h2>
         <SolicitudesTabs
           onViewChange={handleViewChange}
@@ -334,11 +253,7 @@ export default function SolicitudesPage() {
 
       {/* Modal de Tipos de Solicitudes */}
       <Dialog open={showTiposModal} onOpenChange={setShowTiposModal}>
-        <DialogContent
-          className="sm:max-w-5xl w-[95vw] max-h-[90vh] overflow-y-auto"
-          onInteractOutside={(e) => e.preventDefault()}
-        >
-          
+        <DialogContent className="sm:max-w-5xl w-[95vw]">
           <DialogHeader>
             <DialogTitle>Selecciona el tipo de solicitud</DialogTitle>
             <DialogDescription>Elige el tipo de solicitud que deseas crear</DialogDescription>
@@ -346,7 +261,7 @@ export default function SolicitudesPage() {
 
           <div className="py-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 py-2">
-              {(isAdmin ? tiposSolicitud : tiposSolicitudEmpleado).map((tipo) => (
+              {tiposSolicitud.map((tipo) => (
                 <Button
                   key={tipo.id}
                   variant="outline"
@@ -370,7 +285,6 @@ export default function SolicitudesPage() {
           </div>
         </DialogContent>
       </Dialog>
-
 
       {/* Modal de Formulario de Solicitud */}
       {showFormModal && selectedTipo && (

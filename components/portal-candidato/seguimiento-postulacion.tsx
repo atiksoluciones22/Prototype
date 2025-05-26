@@ -14,6 +14,7 @@ import {
   CheckSquare,
   ClipboardList,
   Gift,
+  Share2,
   ExternalLink,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -202,8 +203,8 @@ export default function SeguimientoPostulacion({
       {detallesOferta && (
         <Card className="p-6">
           {/* Título con fondo y botón compartir en layout flexible */}
-          <div className="mb-4">
-            <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg w-full">
+          <div className="flex flex-col md:flex-row justify-between gap-6 mb-6">
+            <div className="bg-gray-50 p-4 rounded-lg flex-grow">
               <h2 className="text-2xl font-bold">{detallesOferta.vacante}</h2>
               <div className="flex flex-wrap gap-2 mt-2">
                 <Badge variant="outline" className="bg-blue-50 text-blue-700 border-blue-200">
@@ -219,62 +220,68 @@ export default function SeguimientoPostulacion({
                 )}
               </div>
             </div>
+
+            {/* Contenedor para el botón compartir */}
+            <div className="md:w-64 flex-shrink-0">
+              <Button variant="outline" className="w-full flex justify-center items-center gap-2">
+                <Share2 className="h-4 w-4" />
+                Compartir
+              </Button>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
             {/* Columna izquierda: Detalles de la empresa */}
-            <div className="md:col-span-2">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <h3 className="text-lg font-semibold mb-2 flex items-center">
-                    <Building2 className="h-5 w-5 mr-2 text-gray-500" />
-                    Detalles de la empresa
-                  </h3>
-                  <div className="space-y-1 ml-7">
-                    <p className="text-gray-700">
-                      <span className="font-medium">Empresa:</span> {detallesOferta.empresa}
-                    </p>
-                    <p className="text-gray-700">
-                      <span className="font-medium">Ubicación:</span> {detallesOferta.ubicacion}
-                    </p>
-                    <p className="text-gray-700">
-                      <span className="font-medium">Departamento:</span> {detallesOferta.departamento}
-                    </p>
-                  </div>
+            <div className="md:col-span-2 space-y-6">
+              <div>
+                <h3 className="text-lg font-semibold mb-3 flex items-center">
+                  <Building2 className="h-5 w-5 mr-2 text-gray-500" />
+                  Detalles de la empresa
+                </h3>
+                <div className="space-y-2 ml-7">
+                  <p className="text-gray-700">
+                    <span className="font-medium">Empresa:</span> {detallesOferta.empresa}
+                  </p>
+                  <p className="text-gray-700">
+                    <span className="font-medium">Ubicación:</span> {detallesOferta.ubicacion}
+                  </p>
+                  <p className="text-gray-700">
+                    <span className="font-medium">Departamento:</span> {detallesOferta.departamento}
+                  </p>
                 </div>
+              </div>
 
-                <div>
-                  <h3 className="text-lg font-semibold mb-2 flex items-center">
-                    <Calendar className="h-5 w-5 mr-2 text-gray-500" />
-                    Fechas importantes
-                  </h3>
-                  <div className="space-y-1 ml-7">
+              <div>
+                <h3 className="text-lg font-semibold mb-3 flex items-center">
+                  <Calendar className="h-5 w-5 mr-2 text-gray-500" />
+                  Fechas importantes
+                </h3>
+                <div className="space-y-2 ml-7">
+                  <p className="text-gray-700">
+                    <span className="font-medium">Publicación:</span> {detallesOferta.fechaPublicacion}
+                  </p>
+                  <p className="text-gray-700">
+                    <span className="font-medium">Cierre:</span> {detallesOferta.fechaCierre}
+                  </p>
+                  {detallesOferta.fechaPostulacion && (
                     <p className="text-gray-700">
-                      <span className="font-medium">Publicación:</span> {detallesOferta.fechaPublicacion}
+                      <span className="font-medium">Fecha Postulación:</span> {detallesOferta.fechaPostulacion}
                     </p>
-                    <p className="text-gray-700">
-                      <span className="font-medium">Cierre:</span> {detallesOferta.fechaCierre}
-                    </p>
-                    {detallesOferta.fechaPostulacion && (
-                      <p className="text-gray-700">
-                        <span className="font-medium">Fecha Postulación:</span> {detallesOferta.fechaPostulacion}
-                      </p>
-                    )}
-                  </div>
+                  )}
                 </div>
               </div>
             </div>
 
             {/* Columna derecha: Información de la empresa */}
             <div className="md:col-span-1">
-              <div className="bg-gray-50 dark:bg-gray-800/50 p-6 rounded-lg h-full">
+              <div className="bg-gray-50 p-6 rounded-lg h-full">
                 <h3 className="text-lg font-bold mb-2">Información de la empresa</h3>
                 <div className="flex flex-col items-center mb-4">
-                  <div className="bg-gray-200 dark:bg-gray-700 h-16 w-16 flex-shrink-0 rounded mb-2"></div>
+                  <div className="bg-gray-200 h-16 w-16 flex-shrink-0 rounded mb-2"></div>
                   <h4 className="font-bold">{detallesOferta.empresa}</h4>
-                  <p className="text-sm text-gray-600 dark:text-gray-400">Sector Turístico y Tecnológico</p>
+                  <p className="text-sm text-gray-600">Sector Turístico y Tecnológico</p>
                 </div>
-                <p className="text-sm text-gray-700 dark:text-gray-300 mb-4">
+                <p className="text-sm text-gray-700 mb-4">
                   {detallesOferta.empresa} es una cadena líder de hoteles y resorts de lujo en el Caribe, con más de 20
                   años de experiencia ofreciendo experiencias inolvidables a nuestros huéspedes.
                 </p>
@@ -288,9 +295,9 @@ export default function SeguimientoPostulacion({
             </div>
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-6">
             <div>
-              <h3 className="text-lg font-semibold mb-2 flex items-center">
+              <h3 className="text-lg font-semibold mb-3 flex items-center">
                 <FileText className="h-5 w-5 mr-2 text-gray-500" />
                 Descripción del puesto
               </h3>
@@ -299,7 +306,7 @@ export default function SeguimientoPostulacion({
 
             {detallesOferta.requisitos && (
               <div>
-                <h3 className="text-lg font-semibold mb-2 flex items-center">
+                <h3 className="text-lg font-semibold mb-3 flex items-center">
                   <CheckSquare className="h-5 w-5 mr-2 text-gray-500" />
                   Requisitos
                 </h3>
@@ -313,7 +320,7 @@ export default function SeguimientoPostulacion({
 
             {detallesOferta.responsabilidades && (
               <div>
-                <h3 className="text-lg font-semibold mb-2 flex items-center">
+                <h3 className="text-lg font-semibold mb-3 flex items-center">
                   <ClipboardList className="h-5 w-5 mr-2 text-gray-500" />
                   Responsabilidades
                 </h3>
@@ -327,7 +334,7 @@ export default function SeguimientoPostulacion({
 
             {detallesOferta.beneficios && (
               <div>
-                <h3 className="text-lg font-semibold mb-2 flex items-center">
+                <h3 className="text-lg font-semibold mb-3 flex items-center">
                   <Gift className="h-5 w-5 mr-2 text-gray-500" />
                   Beneficios
                 </h3>
