@@ -295,18 +295,21 @@ export function Sidebar() {
 
           {/* Avatar y datos del usuario */}
           <div className="px-4 py-3 flex items-center gap-3 mb-4">
-            <Avatar className={cn("h-8 w-8 bg-blue-700 border-2 border-white/20", collapsed && "mx-auto")}>
+            
+            {!collapsed && (
+              <>
+              <Avatar className={cn("h-8 w-8 bg-blue-700 border-2 border-white/20", collapsed && "mx-auto")}>
               <AvatarFallback className="flex h-full w-full items-center justify-center rounded-full bg-blue-600 text-white border-2 border-white/20">
                 JP
               </AvatarFallback>
             </Avatar>
-            {!collapsed && (
               <div className="text-white flex-1">
                 <div className="flex items-center justify-between">
                   <p className="font-medium text-sm">Juan Pérez</p>
                 </div>
                 <p className="text-xs text-blue-100 mt-1">{isAdmin ? "Administrador" : "Empleado"}</p>
               </div>
+              </>
             )}
           </div>
         </div>
