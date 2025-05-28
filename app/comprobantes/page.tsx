@@ -59,59 +59,65 @@ export default function ComprobantesPage() {
         </div>
       </div>
 
-      <div className="filters-container bg-white p-4 rounded-lg shadow-sm mb-4 border flex items-center justify-between gap-4">
-        <div className="flex flex-1 gap-2 flex-wrap">
-          <div className="relative flex-1">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={18} />
-            <Input
-              placeholder="Buscar por empresa, sucursal, empleado, período..."
-              className="pl-10 bg-white"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-            />
-          </div>
+      <div className="filters-container bg-white p-4 rounded-lg shadow-sm mb-4 border flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+  <div className="flex flex-col gap-3 sm:flex-1 sm:flex-row sm:items-center sm:gap-2">
+    {/* Buscador */}
+    <div className="relative w-full sm:flex-1">
+      <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" size={18} />
+      <Input
+        placeholder="Buscar por empresa, sucursal, empleado, período..."
+        className="pl-10 bg-white w-full"
+        value={searchTerm}
+        onChange={(e) => setSearchTerm(e.target.value)}
+      />
+    </div>
 
-          <div className="flex gap-2 flex-wrap">
-            <Select value={periodo} onValueChange={handlePeriodChange}>
-              <SelectTrigger className="w-[160px] bg-white">
-                <SelectValue placeholder="Periodo" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="ultimo-mes">Último mes</SelectItem>
-                <SelectItem value="ultimos-3-meses">Últimos 3 meses</SelectItem>
-                <SelectItem value="ultimos-6-meses">Últimos 6 meses</SelectItem>
-                <SelectItem value="ultimo-año">Último año</SelectItem>
-                <SelectItem value="personalizado">Personalizado</SelectItem>
-              </SelectContent>
-            </Select>
+    {/* Filtros */}
+    <div className="flex flex-col gap-3 sm:flex-row sm:gap-2 w-full sm:w-auto items-stretch sm:items-center">
+      {/* Periodo */}
+      <Select value={periodo} onValueChange={handlePeriodChange}>
+        <SelectTrigger className="w-full sm:w-[160px] bg-white">
+          <SelectValue placeholder="Periodo" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="ultimo-mes">Último mes</SelectItem>
+          <SelectItem value="ultimos-3-meses">Últimos 3 meses</SelectItem>
+          <SelectItem value="ultimos-6-meses">Últimos 6 meses</SelectItem>
+          <SelectItem value="ultimo-año">Último año</SelectItem>
+          <SelectItem value="personalizado">Personalizado</SelectItem>
+        </SelectContent>
+      </Select>
 
-            <Select value={year} onValueChange={setYear} disabled={periodo !== "personalizado"}>
-              <SelectTrigger className={`w-[120px] bg-white ${periodo !== "personalizado" ? "opacity-70" : ""}`}>
-                <SelectValue placeholder="Año" />
-              </SelectTrigger>
-              <SelectContent>
-                {years.map((y) => (
-                  <SelectItem key={y} value={y}>
-                    {y}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+      {/* Año */}
+      <Select value={year} onValueChange={setYear} disabled={periodo !== "personalizado"}>
+        <SelectTrigger className={`w-full sm:w-[120px] bg-white ${periodo !== "personalizado" ? "opacity-70" : ""}`}>
+          <SelectValue placeholder="Año" />
+        </SelectTrigger>
+        <SelectContent>
+          {years.map((y) => (
+            <SelectItem key={y} value={y}>
+              {y}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
 
-            <Select value={month} onValueChange={setMonth} disabled={periodo !== "personalizado"}>
-              <SelectTrigger className={`w-[140px] bg-white ${periodo !== "personalizado" ? "opacity-70" : ""}`}>
-                <SelectValue placeholder="Mes" />
-              </SelectTrigger>
-              <SelectContent>
-                {months.map((m) => (
-                  <SelectItem key={m.value} value={m.value}>
-                    {m.label}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-        </div>
+      {/* Mes + Icono */}
+      <div className="flex w-full sm:w-[240px] items-center gap-2">
+        <Select value={month} onValueChange={setMonth} disabled={periodo !== "personalizado"}>
+          <SelectTrigger
+            className={`flex-1 bg-white ${periodo !== "personalizado" ? "opacity-70" : ""}`}
+          >
+            <SelectValue placeholder="Mes" />
+          </SelectTrigger>
+          <SelectContent>
+            {months.map((m) => (
+              <SelectItem key={m.value} value={m.value}>
+                {m.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
 
         <Button
           variant="ghost"
@@ -128,6 +134,11 @@ export default function ComprobantesPage() {
           <FilterX className="h-4 w-4" />
         </Button>
       </div>
+    </div>
+  </div>
+</div>
+
+
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-4">
         <Card className="p-6 stat-card">

@@ -18,7 +18,7 @@ export default function CursosCapacitacionPage() {
       <CursosHeader />
 
       {/* Filtros y selector de vista */}
-      <div className="flex justify-between items-center bg-white p-4 rounded-md border mt-4 mb-6">
+      <div className="md:flex justify-between items-center sm:grid-cols-1 bg-white p-4 rounded-md border mt-4 mb-6">
         <CursosFilters
           searchTerm={searchTerm}
           setSearchTerm={setSearchTerm}
@@ -27,7 +27,7 @@ export default function CursosCapacitacionPage() {
           statusFilter={statusFilter}
           setStatusFilter={setStatusFilter}
         />
-        <div className="flex gap-2 border-0 border-none ml-8">
+        <div className="flex gap-2 border-0 border-none ml-8 justify-end md:mt-0">
           <CustomButton active={viewMode === "list"} onClick={() => setViewMode("list")}>
             <List size={16} />
             <span className="sr-only">Vista de lista</span>
