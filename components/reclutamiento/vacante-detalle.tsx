@@ -304,7 +304,7 @@ export default function VacanteDetalle({ id }: VacanteDetalleProps) {
       id: "6",
       nombre: "María Pérez",
       experiencia: 9,
-      ultimoEmpleo: "Chef Ejecutiva en Barceló Bávaro Palace",
+      ultimoEmpleo: "Chef Ejecutiva en Barcel�� Bávaro Palace",
       estado: "Prueba enviada",
       match: 80,
       tipoPostulante: "Externo",
