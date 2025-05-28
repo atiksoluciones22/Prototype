@@ -3,6 +3,10 @@
 import { useState, useEffect, useRef } from "react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
+
+
+import { Badge } from "@/components/ui/badge";
+
 import {
   ChevronLeft,
   ChevronRight,
@@ -441,6 +445,9 @@ export default function CrearVacantePage() {
     prioridad: "normal",
   })
 
+  const [newHabilidad, setNewHabilidad] = useState("");
+  
+
   // Función para confirmar eliminación de idioma
   const confirmarEliminarIdioma = (index: number) => {
     setIdiomaAEliminar(index)
@@ -604,7 +611,7 @@ export default function CrearVacantePage() {
   ]
   const modalidades = ["Presencial", "Remoto", "Híbrido"]
   const tiposContrato = ["Tiempo completo", "Medio tiempo", "Temporal", "Por proyecto", "Prácticas", "Freelance"]
-  const nivelesExperiencia = ["Sin experiencia", "1-2 años", "3-5 años", "5-10 años", "Más de 10 años"]
+  const nivelesExperiencia = ["Sin experiencia", "1-2 años", "3-5 años", "6-10 años", "Más de 10 años"]
   const nivelesEducacion = [
     "Educación Básica",
     "Bachillerato",
@@ -902,6 +909,48 @@ export default function CrearVacantePage() {
 
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-2">
+                        <Label htmlFor="departamento" className="flex items-center">
+                          Sección<span className="text-red-500 ml-1">*</span>
+                        </Label>
+                        <Select
+                          value={formData.departamento}
+                          onValueChange={(value) => handleChange("departamento", value)}
+                        >
+                          <SelectTrigger
+                            id="seccion"
+                            className={cn(
+                              (touchedFields.departamento || formSubmitted) &&
+                                !formData.departamento &&
+                                "border-red-300",
+                            )}
+                            onBlur={() => handleBlur("seccion")}
+                          >
+                            <SelectValue placeholder="Seleccionar sección" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            
+                          </SelectContent>
+                        </Select>
+                        {(touchedFields.departamento || formSubmitted) && !formData.departamento && (
+                          <p className="text-xs text-red-500 mt-1">Este campo es obligatorio</p>
+                        )}
+                      </div>
+
+                      <div className="space-y-2">
+                        <Label htmlFor="pais">Unidad</Label>
+                        <Select value={formData.pais} onValueChange={(value) => handleChange("unidad", value)}>
+                          <SelectTrigger id="unidad">
+                            <SelectValue placeholder="Seleccionar unidad" />
+                          </SelectTrigger>
+                          <SelectContent>
+                           
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="space-y-2">
                         <Label htmlFor="fechaPublicacion">Fecha de Publicación</Label>
                         <Input
                           id="fechaPublicacion"
@@ -935,6 +984,27 @@ export default function CrearVacantePage() {
                           <Users className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                           <Input
                             id="vacantesDisponibles"
+                            type="number"
+                            min="1"
+                            value={formData.vacantesDisponibles}
+                            onChange={(e) => {
+                              const value = e.target.value === "" ? "" : Number.parseInt(e.target.value)
+                              handleChange("vacantesDisponibles", value === "" ? "" : value || 1)
+                            }}
+                            onBlur={(e) => {
+                              const value = e.target.value === "" ? 1 : Number.parseInt(e.target.value)
+                              handleChange("vacantesDisponibles", value < 1 ? 1 : value)
+                            }}
+                            className="pl-10"
+                          />
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="vacantesDisponibles">Número máximo de postulantes</Label>
+                        <div className="relative">
+                          <Users className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                          <Input
+                            id="maximoPostulantes"
                             type="number"
                             min="1"
                             value={formData.vacantesDisponibles}
@@ -1397,23 +1467,47 @@ Bonos por cumplimiento de objetivos"
                       </div>
 
                       <div className="space-y-2">
-                        <Label htmlFor="habilidades">Habilidades Requeridas</Label>
-                        <Textarea
-                          id="habilidades"
-                          placeholder="Ingrese las habilidades requeridas separadas por comas"
-                          value={formData.habilidades.join(", ")}
-                          onChange={(e) =>
-                            handleChange(
-                              "habilidades",
-                              e.target.value
-                                .split(",")
-                                .map((item) => item.trim())
-                                .filter(Boolean),
-                            )
-                          }
-                          rows={2}
-                        />
+                      <Label htmlFor="habilidades">Habilidades Requeridas</Label>
+
+                      <div className="flex flex-wrap gap-2">
+                        {formData.habilidades.map((habilidad, index) => (
+                          <Badge
+                            key={index}
+                            className="bg-blue-100 hover:bg-blue-200 text-blue-700 border-0 py-1.5 px-3 flex items-center gap-1"
+                          >
+                            {habilidad}
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handleChange(
+                                  "habilidades",
+                                  formData.habilidades.filter((_, i) => i !== index)
+                                )
+                              }
+                            >
+                              <X className="w-3 h-3 hover:text-blue-900" />
+                            </button>
+                          </Badge>
+                        ))}
                       </div>
+
+                      <Input
+                        id="habilidades"
+                        placeholder="Escriba una habilidad y presione Enter"
+                        value={newHabilidad}
+                        onChange={(e) => setNewHabilidad(e.target.value)}
+                        onKeyDown={(e) => {
+                          if ((e.key === "Enter" || e.key === ",") && newHabilidad.trim() !== "") {
+                            e.preventDefault();
+                            const nueva = newHabilidad.trim();
+                            if (!formData.habilidades.includes(nueva)) {
+                              handleChange("habilidades", [...formData.habilidades, nueva]);
+                            }
+                            setNewHabilidad("");
+                          }
+                        }}
+                      />
+                    </div>
                     </div>
                   </div>
                 )}
@@ -1458,7 +1552,7 @@ Bonos por cumplimiento de objetivos"
                             <div>
                               <Select
                                 value={pregunta.tipo}
-                                onChange={(value) => handlePreguntaChange(index, "tipo", value as "texto" | "numero")}
+                                onValueChange={(value) => handlePreguntaChange(index, "tipo", value as "texto" | "numero")}
                               >
                                 <SelectTrigger className="bg-white">
                                   <SelectValue placeholder="Tipo" />
@@ -1550,26 +1644,35 @@ Bonos por cumplimiento de objetivos"
                         </div>
 
                         {formData.pruebaPsicometrica && (
-                          <div className="space-y-1">
-                            <Label htmlFor="pruebaPsicometricaSeleccionada">Elegir prueba psicométrica</Label>
-                            <Select
-                              value={formData.pruebaPsicometricaSeleccionada}
-                              onChange={(value) => handleChange("pruebaPsicometricaSeleccionada", value)}
-                            >
-                              <SelectTrigger id="pruebaPsicometricaSeleccionada">
-                                <SelectValue placeholder="Seleccionar prueba psicométrica" />
-                              </SelectTrigger>
-                              <SelectContent>
-                                <SelectItem value="test-personalidad">Test de Personalidad</SelectItem>
-                                <SelectItem value="test-aptitudes">Test de Aptitudes</SelectItem>
-                                <SelectItem value="test-competencias">Test de Competencias</SelectItem>
-                                <SelectItem value="test-liderazgo">Test de Liderazgo</SelectItem>
-                                <SelectItem value="test-inteligencia-emocional">
-                                  Test de Inteligencia Emocional
-                                </SelectItem>
-                              </SelectContent>
-                            </Select>
-                          </div>
+                          <div className="space-y-2">
+  <Label>Elegir prueba psicométrica</Label>
+  {[
+    { value: "test-wonderlinc", label: "Test Wonderlic" },
+    { value: "test-16px", label: "Test 16PF" },
+    { value: "test-iteligenciaEmocional", label: "Test Inteligencia Emocional" },
+  ].map(({ value, label }) => (
+    <div key={value} className="flex items-center space-x-2">
+      <input
+        type="checkbox"
+        id={value}
+        value={value}
+        checked={formData.pruebaPsicometricaSeleccionada.includes(value)}
+        onChange={(e) => {
+          const checked = e.target.checked;
+          let newSelection = [...formData.pruebaPsicometricaSeleccionada];
+          if (checked) {
+            newSelection.push(value);
+          } else {
+            newSelection = newSelection.filter((v) => v !== value);
+          }
+          handleChange("pruebaPsicometricaSeleccionada", newSelection);
+        }}
+      />
+      <label htmlFor={value} className="cursor-pointer select-none">{label}</label>
+    </div>
+  ))}
+</div>
+
                         )}
                       </div>
                     </div>

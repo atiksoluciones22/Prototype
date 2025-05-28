@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
+import * as XLSX from "xlsx";
 import {
   Plus,
   Search,
@@ -155,8 +156,8 @@ const vacantes = [
     departamento: "Recepción",
     ubicacion: "Punta Cana",
     modalidad: "Presencial",
-    fechaPublicacion: "15/02/2025",
-    fechaCierre: "15/03/2025",
+    fechaPublicacion: "15/05/2025",
+    fechaCierre: "15/06/2025",
     estado: "Finalizada",
     candidatos: 25,
     progreso: 100,
@@ -173,8 +174,8 @@ const vacantes = [
     departamento: "Mantenimiento",
     ubicacion: "La Romana",
     modalidad: "Presencial",
-    fechaPublicacion: "20/02/2025",
-    fechaCierre: "20/03/2025",
+    fechaPublicacion: "20/05/2025",
+    fechaCierre: "20/06/2025",
     estado: "Finalizada",
     candidatos: 15,
     progreso: 100,
@@ -191,8 +192,8 @@ const vacantes = [
     departamento: "Servicio",
     ubicacion: "Santo Domingo",
     modalidad: "Presencial",
-    fechaPublicacion: "25/02/2025",
-    fechaCierre: "25/03/2025",
+    fechaPublicacion: "25/05/2025",
+    fechaCierre: "25/06/2025",
     estado: "Activa",
     candidatos: 30,
     progreso: 60,
@@ -209,8 +210,8 @@ const vacantes = [
     departamento: "Eventos",
     ubicacion: "Punta Cana",
     modalidad: "Presencial",
-    fechaPublicacion: "01/03/2025",
-    fechaCierre: "01/04/2025",
+    fechaPublicacion: "01/05/2025",
+    fechaCierre: "01/06/2025",
     estado: "Activa",
     candidatos: 22,
     progreso: 44,
@@ -227,8 +228,8 @@ const vacantes = [
     departamento: "Spa & Wellness",
     ubicacion: "Bávaro",
     modalidad: "Presencial",
-    fechaPublicacion: "03/03/2025",
-    fechaCierre: "03/04/2025",
+    fechaPublicacion: "03/05/2025",
+    fechaCierre: "03/06/2025",
     estado: "Activa",
     candidatos: 14,
     progreso: 28,
@@ -245,8 +246,8 @@ const vacantes = [
     departamento: "Finanzas",
     ubicacion: "Santo Domingo",
     modalidad: "Híbrido",
-    fechaPublicacion: "05/03/2025",
-    fechaCierre: "05/04/2025",
+    fechaPublicacion: "05/05/2025",
+    fechaCierre: "05/06/2025",
     estado: "Activa",
     candidatos: 10,
     progreso: 20,
@@ -262,8 +263,8 @@ const vacantes = [
     departamento: "Seguridad",
     ubicacion: "Cap Cana",
     modalidad: "Presencial",
-    fechaPublicacion: "08/03/2025",
-    fechaCierre: "08/04/2025",
+    fechaPublicacion: "08/05/2025",
+    fechaCierre: "08/06/2025",
     estado: "Activa",
     candidatos: 8,
     progreso: 16,
@@ -280,8 +281,8 @@ const vacantes = [
     departamento: "Tecnología",
     ubicacion: "Juan Dolio",
     modalidad: "Presencial",
-    fechaPublicacion: "10/02/2025",
-    fechaCierre: "10/03/2025",
+    fechaPublicacion: "10/05/2025",
+    fechaCierre: "10/06/2025",
     estado: "Finalizada",
     candidatos: 12,
     progreso: 100,
@@ -298,8 +299,8 @@ const vacantes = [
     departamento: "Recursos Humanos",
     ubicacion: "Santo Domingo",
     modalidad: "Híbrido",
-    fechaPublicacion: "15/02/2025",
-    fechaCierre: "15/03/2025",
+    fechaPublicacion: "15/05/2025",
+    fechaCierre: "15/06/2025",
     estado: "Finalizada",
     candidatos: 20,
     progreso: 100,
@@ -442,6 +443,28 @@ export default function VacantesPage() {
     }
     return colors[departamento] || "bg-gray-100 text-gray-800 hover:bg-gray-100"
   }
+
+  const exportToXLSX = () => {
+  if (paginatedVacantes.length === 0) return;
+
+  const data = paginatedVacantes.map((vacante) => ({
+    Código: vacante.codigo.split("-").pop(),
+    "Oferta de trabajo": vacante.titulo,
+    "Departamento/Área": vacante.departamento,
+    "Empresa/Sucursal": `${vacante.empresa} / ${vacante.sucursal}`,
+    Modalidad: vacante.modalidad,
+    Fechas: `Publicada: ${vacante.fechaPublicacion}`,
+    Candidatos: `${vacante.candidatos}/50`,
+    Estado: vacante.estado,
+  }));
+
+  const worksheet = XLSX.utils.json_to_sheet(data);
+  const workbook = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(workbook, worksheet, "Vacantes");
+
+  XLSX.writeFile(workbook, "vacantes.xlsx");
+};
+
 
   return (
     <div className="p-6 bg-[#F9FAFB] dark:bg-gray-900 min-h-screen">
@@ -617,7 +640,7 @@ export default function VacantesPage() {
                     />
                   </PopoverContent>
                 </Popover>
-                <Button variant="outline" className="bg-white">
+                <Button variant="outline" className="bg-white" onClick={exportToXLSX}>
                   <Download className="h-4 w-4 mr-2" />
                   Descargar
                 </Button>
@@ -1259,9 +1282,19 @@ function VacanteCard({ vacante }: { vacante: any }) {
             {vacante.estado}
           </Badge>
           {vacante.estado !== "Finalizada" && (
-            <span className="text-sm text-muted-foreground">
-              {diasRestantes <= 1 ? "Finaliza mañana" : `Finaliza ${diasRestantes} días`}
-            </span>
+            <div className="text-sm text-muted-foreground text-right">
+              <div>
+                Creada el {" "}
+                {new Date(vacante.fechaPublicacion).toLocaleDateString("es-ES", {
+                  day: "2-digit",
+                  month: "2-digit",
+                  year: "numeric",
+                })}
+              </div>
+              <div>
+                {diasRestantes < 0 ? "Finalizada" : `Faltan ${diasRestantes} días`}
+              </div>
+            </div>
           )}
         </div>
         <CardTitle className="text-lg mt-2 min-h-[3rem] line-clamp-2 flex items-start">{vacante.titulo}</CardTitle>
