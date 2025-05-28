@@ -6,6 +6,9 @@ export function useMobile(breakpoint = 768) {
   const [isMobile, setIsMobile] = useState(false)
 
   useEffect(() => {
+    // Solo ejecutar en el cliente
+    if (typeof window === "undefined") return
+
     // Función para verificar si la pantalla es móvil
     const checkMobile = () => {
       setIsMobile(window.innerWidth < breakpoint)
@@ -29,6 +32,9 @@ export function useIsMobile() {
   const [isMobile, setIsMobile] = useState<boolean | undefined>(undefined)
 
   useEffect(() => {
+    // Solo ejecutar en el cliente
+    if (typeof window === "undefined") return
+
     const mql = window.matchMedia("(max-width: 767px)")
     const onChange = () => {
       setIsMobile(window.innerWidth < 768)
