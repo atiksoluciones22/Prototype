@@ -80,25 +80,30 @@ export default function SolicitudesStats() {
 
   return (
     <>
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
-        {stats.map((stat) => (
-          <Card key={stat.title} className="border shadow-sm hover:shadow-md transition-shadow duration-200 bg-white">
-            <CardContent className="p-4 sm:p-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm text-gray-500">{stat.title}</p>
-                  <p className="text-xl sm:text-2xl font-semibold">{stat.value}</p>
-                </div>
-                <div
-                  className={`h-10 w-10 sm:h-12 sm:w-12 rounded-full ${stat.bgColor} flex items-center justify-center ${stat.color}`}
-                >
-                  <stat.icon className="h-6 w-6 sm:h-7 sm:w-7" />
-                </div>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+      {stats.map((stat) => (
+        <Card
+          key={stat.title}
+          className="border shadow-sm hover:shadow-md transition-shadow duration-200 bg-white"
+          onClick={() => handleStatClick(stat.title)}
+        >
+          <CardContent className="p-4 sm:p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-gray-500">{stat.title}</p>
+                <p className="text-xl sm:text-2xl font-semibold">{stat.value}</p>
               </div>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
+              <div
+                className={`h-10 w-10 sm:h-12 sm:w-12 rounded-full ${stat.bgColor} flex items-center justify-center ${stat.color}`}
+              >
+                <stat.icon className="h-6 w-6 sm:h-7 sm:w-7" />
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      ))}
+    </div>
+
 
       <Dialog open={showStatsDetail} onOpenChange={setShowStatsDetail}>
         <DialogContent className="sm:max-w-[600px]">
