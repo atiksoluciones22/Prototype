@@ -1,21 +1,45 @@
 "use client"
 
-import * as React from "react"
+import { useState, useEffect } from "react"
 
-const MOBILE_BREAKPOINT = 768
+export function useMobile(breakpoint = 768) {
+  const [isMobile, setIsMobile] = useState(false)
 
+  useEffect(() => {
+    // Función para verificar si la pantalla es móvil
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < breakpoint)
+    }
+
+    // Verificar al cargar
+    checkMobile()
+
+    // Agregar listener para cambios de tamaño
+    window.addEventListener("resize", checkMobile)
+
+    // Limpiar listener
+    return () => window.removeEventListener("resize", checkMobile)
+  }, [breakpoint])
+
+  return isMobile
+}
+
+// También exportar useIsMobile para compatibilidad
 export function useIsMobile() {
-  const [isMobile, setIsMobile] = React.useState<boolean | undefined>(undefined)
+  const [isMobile, setIsMobile] = useState<boolean | undefined>(undefined)
 
-  React.useEffect(() => {
-    const mql = window.matchMedia(`(max-width: ${MOBILE_BREAKPOINT - 1}px)`)
+  useEffect(() => {
+    const mql = window.matchMedia("(max-width: 767px)")
     const onChange = () => {
-      setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)
+      setIsMobile(window.innerWidth < 768)
     }
     mql.addEventListener("change", onChange)
-    setIsMobile(window.innerWidth < MOBILE_BREAKPOINT)
+    setIsMobile(window.innerWidth < 768)
     return () => mql.removeEventListener("change", onChange)
   }, [])
 
   return !!isMobile
 }
+
+// Exportación por defecto
+export default useMobile
