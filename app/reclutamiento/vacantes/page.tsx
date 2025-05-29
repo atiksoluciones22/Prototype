@@ -467,11 +467,11 @@ export default function VacantesPage() {
 
 
   return (
-    <div className="p-6 bg-[#F9FAFB] dark:bg-gray-900 min-h-screen">
+    <div className="w-full max-w-full overflow-hidden">
       <div className="flex flex-col gap-6">
         {/* Encabezado y botón de nueva oferta */}
-        <div className="flex justify-between items-center w-full">
-          <div className="flex items-center gap-4">
+        <div className="flex flex-col sm:flex-row justify-between w-full mb-2 gap-4">
+          <div className="flex items-center gap-3 sm:gap-6">
             <Button variant="outline" asChild className="gap-2 px-3">
               <Link href="/reclutamiento">
                 <ChevronLeft className="h-5 w-5" />
@@ -485,12 +485,11 @@ export default function VacantesPage() {
               </p>
             </div>
           </div>
-          <div className="flex gap-2">
+          <div className="w-full sm:w-auto">
             {/* Modificar el botón "Nueva Oferta" para que redirija a la nueva ruta */}
-            <Button className="bg-blue-600 hover:bg-blue-700 transition-colors" asChild>
+            <Button className="bg-blue-600 hover:bg-blue-700 w-full sm:w-auto" asChild>
               <Link href="/reclutamiento/vacantes/nueva" prefetch={false}>
-                <Plus className="mr-2 h-4 w-4" />
-                Nueva Oferta
+                <Plus className="mr-2 h-4 w-4" />Nueva Oferta
               </Link>
             </Button>
 
@@ -499,8 +498,9 @@ export default function VacantesPage() {
         </div>
 
         {/* Filtros y controles - MOVIDO AQUÍ PARA ESTANDARIZAR */}
-        <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
-          <div className="relative flex-grow">
+        <div className="flex flex-col gap-4 bg-white p-6 rounded-lg border shadow-sm sm:flex-row sm:items-center sm:justify-between">
+          {/* Input de búsqueda */}
+          <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
               placeholder="Buscar por nombre de oferta de trabajo, código..."
@@ -509,9 +509,11 @@ export default function VacantesPage() {
               className="pl-9 bg-white"
             />
           </div>
-          <div className="flex gap-2">
+
+          {/* Filtros y botón */}
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-2">
             <Select value={departmentFilter} onValueChange={setDepartmentFilter}>
-              <SelectTrigger className="w-[180px] bg-white">
+              <SelectTrigger className="w-full sm:w-[180px] bg-white">
                 <SelectValue placeholder="Filtrar por departamento" />
               </SelectTrigger>
               <SelectContent>
@@ -530,8 +532,9 @@ export default function VacantesPage() {
                 <SelectItem value="recursos humanos">Recursos Humanos</SelectItem>
               </SelectContent>
             </Select>
+          <div className="flex w-full sm:w-auto gap-2">
             <Select value={locationFilter} onValueChange={setLocationFilter}>
-              <SelectTrigger className="w-[180px] bg-white">
+              <SelectTrigger className="w-full sm:w-[180px] bg-white">
                 <SelectValue placeholder="Filtrar por ubicación" />
               </SelectTrigger>
               <SelectContent>
@@ -544,7 +547,7 @@ export default function VacantesPage() {
                 <SelectItem value="juan dolio">Juan Dolio</SelectItem>
               </SelectContent>
             </Select>
-            {/* Filtro por fecha eliminado para evitar duplicidad */}
+
             <Button
               variant="outline"
               size="icon"
@@ -555,11 +558,13 @@ export default function VacantesPage() {
             >
               <FilterX className="h-4 w-4" />
             </Button>
+            </div>
           </div>
         </div>
 
+
         {/* KPIs */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <KpiCard
             title="Ofertas Activas"
             value={stats.ofertasActivas}
@@ -590,80 +595,94 @@ export default function VacantesPage() {
           />
         </div>
 
+
         {/* Tabs */}
         <Tabs defaultValue="activas" onValueChange={setActiveTab} className="w-full text-sm">
           <div className="mb-4">
             <h2 className="text-lg font-semibold mb-3">Listado Ofertas de Trabajo</h2>
-            <div className="flex justify-between items-center">
-              <TabsList className="grid w-1/3 grid-cols-2 bg-gray-100 rounded-md overflow-hidden p-0.5 text-sm">
-                <TabsTrigger
-                  value="activas"
-                  className="data-[state=active]:bg-white data-[state=active]:shadow-sm rounded-sm py-1.5 text-sm"
-                >
-                  Ofertas Activas
-                </TabsTrigger>
-                <TabsTrigger
-                  value="finalizadas"
-                  className="data-[state=active]:bg-white data-[state=active]:shadow-sm rounded-sm py-1.5 text-sm"
-                >
-                  Ofertas Finalizadas
-                </TabsTrigger>
-              </TabsList>
+            <div className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center">
+            {/* Tabs */}
+            <TabsList className="grid grid-cols-2 w-full sm:w-1/3 bg-gray-100 rounded-md overflow-hidden p-0.5 text-sm">
+              <TabsTrigger
+                value="activas"
+                className="data-[state=active]:bg-white data-[state=active]:shadow-sm rounded-sm py-1.5 text-sm"
+              >
+                Ofertas Activas
+              </TabsTrigger>
+              <TabsTrigger
+                value="finalizadas"
+                className="data-[state=active]:bg-white data-[state=active]:shadow-sm rounded-sm py-1.5 text-sm"
+              >
+                Ofertas Finalizadas
+              </TabsTrigger>
+            </TabsList>
 
-              <div className="flex gap-2 items-center">
-                <Popover>
-                  <PopoverTrigger asChild>
-                    <Button variant="outline" className="bg-white flex gap-2 justify-start">
-                      <CalendarIcon className="h-4 w-4" />
-                      <span className="truncate">{formatDateRange()}</span>
-                      {dateRange?.from && (
-                        <X
-                          className="h-4 w-4 ml-auto text-gray-500 hover:text-gray-700"
-                          onClick={(e) => {
-                            e.stopPropagation()
-                            clearDateFilter()
-                          }}
-                        />
-                      )}
-                    </Button>
-                  </PopoverTrigger>
-                  <PopoverContent className="w-auto p-0" align="end">
-                    <Calendar
-                      initialFocus
-                      mode="range"
-                      defaultMonth={dateRange?.from}
-                      selected={dateRange}
-                      onSelect={setDateRange}
-                      numberOfMonths={2}
-                      locale={es}
-                      onClear={clearDateFilter}
-                    />
-                  </PopoverContent>
-                </Popover>
-                <Button variant="outline" className="bg-white" onClick={exportToXLSX}>
-                  <Download className="h-4 w-4 mr-2" />
-                  Descargar
+            {/* Acciones */}
+            <div className="flex flex-row flex-wrap gap-2 items-center justify-end sm:flex-grow">
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button
+                    variant="outline"
+                    className="bg-white flex gap-2 justify-start max-w-full sm:max-w-[220px] truncate"
+                  >
+                    <CalendarIcon className="h-4 w-4" />
+                    <span className="truncate">{formatDateRange()}</span>
+                    {dateRange?.from && (
+                      <X
+                        className="h-4 w-4 ml-auto text-gray-500 hover:text-gray-700"
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          clearDateFilter()
+                        }}
+                      />
+                    )}
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0" align="end">
+                  <Calendar
+                    initialFocus
+                    mode="range"
+                    defaultMonth={dateRange?.from}
+                    selected={dateRange}
+                    onSelect={setDateRange}
+                    numberOfMonths={2}
+                    locale={es}
+                    onClear={clearDateFilter}
+                  />
+                </PopoverContent>
+              </Popover>
+
+              <Button
+                variant="outline"
+                className="bg-white whitespace-nowrap"
+                onClick={exportToXLSX}
+              >
+                <Download className="h-4 w-4 mr-2" />
+                Descargar
+              </Button>
+
+              <div className="flex border rounded-md overflow-hidden">
+                <Button
+                  variant={viewMode === "grid" ? "default" : "outline"}
+                  size="icon"
+                  onClick={() => setViewMode("grid")}
+                  className="rounded-none"
+                >
+                  <LayoutGrid className="h-4 w-4" />
                 </Button>
-                <div className="flex border rounded-md overflow-hidden">
-                  <Button
-                    variant={viewMode === "grid" ? "default" : "outline"}
-                    size="icon"
-                    onClick={() => setViewMode("grid")}
-                    className="rounded-none"
-                  >
-                    <LayoutGrid className="h-4 w-4" />
-                  </Button>
-                  <Button
-                    variant={viewMode === "list" ? "default" : "outline"}
-                    size="icon"
-                    onClick={() => setViewMode("list")}
-                    className="rounded-none"
-                  >
-                    <List className="h-4 w-4" />
-                  </Button>
-                </div>
+                <Button
+                  variant={viewMode === "list" ? "default" : "outline"}
+                  size="icon"
+                  onClick={() => setViewMode("list")}
+                  className="rounded-none"
+                >
+                  <List className="h-4 w-4" />
+                </Button>
               </div>
             </div>
+          </div>
+
+
           </div>
 
           <TabsContent value="activas" className="mt-0">

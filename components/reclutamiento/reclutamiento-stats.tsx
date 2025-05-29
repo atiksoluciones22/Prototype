@@ -34,22 +34,23 @@ export default function ReclutamientoStats() {
   ]
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      {stats.map((stat, index) => (
-        <Card key={index} className="border shadow-sm hover:shadow-md transition-shadow duration-200">
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-medium text-muted-foreground">{stat.title}</p>
-                <p className="text-2xl font-bold">{stat.value}</p>
-              </div>
-              <div className={`p-3 rounded-full ${stat.bgColor}`}>
-                <stat.icon className={`h-6 w-6 ${stat.color}`} />
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      ))}
-    </div>
+    <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+  {stats.map((stat, index) => (
+    <Card key={index} className="border shadow-sm hover:shadow-md transition-shadow duration-200">
+      <CardContent className="p-6">
+        <div className="flex items-center justify-between">
+          <div>
+            <p className="text-sm font-medium text-muted-foreground">{stat.title}</p>
+            <p className="text-2xl font-bold">{stat.value}</p>
+          </div>
+          <div className={`p-3 rounded-full ${stat.bgColor}`}>
+            <stat.icon className={`h-6 w-6 ${stat.color}`} />
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  ))}
+</div>
+
   )
 }

@@ -68,68 +68,89 @@ export default function ReclutamientoTabs({
   }
 
   return (
-    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-      <Tabs value={activeTab} onValueChange={handleTabChange} className="w-full sm:w-auto">
-        <TabsList className="grid grid-cols-5 w-full sm:w-auto">
-          <TabsTrigger value="todos">Todos</TabsTrigger>
-          <TabsTrigger value="nuevos">Nuevos</TabsTrigger>
-          <TabsTrigger value="en-proceso">En Proceso</TabsTrigger>
-          <TabsTrigger value="entrevistados">Entrevistados</TabsTrigger>
-          <TabsTrigger value="seleccionados">Seleccionados</TabsTrigger>
-        </TabsList>
-      </Tabs>
-
-      <div className="flex items-center gap-2 ml-auto">
-        <Popover>
-          <PopoverTrigger asChild>
-            <Button
-              variant="outline"
-              size="sm"
-              className="flex gap-2 justify-start bg-white border-gray-200 hover:bg-gray-50"
-            >
-              <Calendar size={16} />
-              <span className="truncate">{formatDateRange()}</span>
-            </Button>
-          </PopoverTrigger>
-          <PopoverContent className="w-auto p-0" align="end">
-            <CalendarComponent
-              mode="range"
-              selected={dateRange}
-              onSelect={setDateRange}
-              locale={es}
-              numberOfMonths={2}
-            />
-          </PopoverContent>
-        </Popover>
-        <Button
-          className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border hover:text-accent-foreground h-10 px-4 py-2 bg-white border-gray-200 hover:bg-gray-50 text-black"
-          onClick={() => {
-            /* No hacer nada */
-          }}
-        >
-          <Download className="h-4 w-4 mr-2" />
-          Descargar
-        </Button>
-
-        <div className="flex gap-2">
-          <Button
-            className={`inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border h-10 w-10 ${viewMode === "list" ? "bg-blue-600 text-white hover:bg-blue-700 hover:text-white border-blue-600" : "border-input bg-white text-gray-800 hover:bg-blue-600 hover:text-white"}`}
-            onClick={() => handleViewChange("list")}
-            aria-label="Ver como lista"
-            title="Ver como lista"
-          >
-            <List className="h-4 w-4" />
-          </Button>
-          <Button
-            className={`inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border h-10 w-10 ${viewMode === "grid" ? "bg-blue-600 text-white hover:bg-blue-700 hover:text-white border-blue-600" : "border-input bg-white text-gray-800 hover:bg-blue-600 hover:text-white"}`}
-            onClick={() => handleViewChange("grid")}
-            aria-label="Ver como tarjetas"
-            title="Ver como tarjetas"
-          >
-            <LayoutGrid className="h-4 w-4" />
-          </Button>
-        </div>
+    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+      <div className="w-full overflow-x-auto pb-2 sm:pb-0">
+            <Tabs value={activeTab} onValueChange={handleTabChange} className="w-full sm:w-auto">
+            <TabsList className="inline-flex w-auto max-w-full overflow-x-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent">
+              <TabsTrigger className="min-w-max px-4 whitespace-nowrap" value="todos">Todos</TabsTrigger>
+              <TabsTrigger className="min-w-max px-4 whitespace-nowrap" value="nuevos">Nuevos</TabsTrigger>
+              <TabsTrigger className="min-w-max px-4 whitespace-nowrap" value="en-proceso">En Proceso</TabsTrigger>
+              <TabsTrigger className="min-w-max px-4 whitespace-nowrap" value="entrevistados">Entrevistados</TabsTrigger>
+              <TabsTrigger className="min-w-max px-4 whitespace-nowrap" value="seleccionados">Seleccionados</TabsTrigger>
+            </TabsList>
+          </Tabs>
       </div>
+
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-end w-full gap-2">
+  {/* Fila 1: Filtro de fechas */}
+  <div className="w-full sm:w-auto">
+    <Popover>
+      <PopoverTrigger asChild>
+        <Button
+          variant="outline"
+          size="sm"
+          className="flex gap-2 justify-start bg-white border-gray-200 hover:bg-gray-50 truncate w-full sm:w-auto"
+        >
+          <Calendar size={16} />
+          <span>{formatDateRange()}</span>
+        </Button>
+      </PopoverTrigger>
+      <PopoverContent className="w-auto p-0" align="end">
+        <CalendarComponent
+          mode="range"
+          selected={dateRange}
+          onSelect={setDateRange}
+          locale={es}
+          numberOfMonths={2}
+        />
+      </PopoverContent>
+    </Popover>
+  </div>
+
+  {/* Fila 2: Botón Descargar */}
+  <div className="w-full sm:w-auto">
+    <Button
+      className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border hover:text-accent-foreground h-10 px-4 py-2 bg-white border-gray-200 hover:bg-gray-50 text-black w-full sm:w-auto"
+      onClick={() => {
+        /* No hacer nada */
+      }}
+    >
+      <Download className="h-4 w-4 mr-2" />
+      Descargar
+    </Button>
+  </div>
+
+  {/* Fila 3: Botones de vista alineados a la derecha */}
+  <div className="flex justify-end gap-2 w-full sm:w-auto">
+    <Button
+      className={`inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border h-10 w-10 ${
+        viewMode === "list"
+          ? "bg-blue-600 text-white hover:bg-blue-700 hover:text-white border-blue-600"
+          : "border-input bg-white text-gray-800 hover:bg-blue-600 hover:text-white"
+      }`}
+      onClick={() => handleViewChange("list")}
+      aria-label="Ver como lista"
+      title="Ver como lista"
+    >
+      <List className="h-4 w-4" />
+    </Button>
+
+    <Button
+      className={`inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border h-10 w-10 ${
+        viewMode === "grid"
+          ? "bg-blue-600 text-white hover:bg-blue-700 hover:text-white border-blue-600"
+          : "border-input bg-white text-gray-800 hover:bg-blue-600 hover:text-white"
+      }`}
+      onClick={() => handleViewChange("grid")}
+      aria-label="Ver como tarjetas"
+      title="Ver como tarjetas"
+    >
+      <LayoutGrid className="h-4 w-4" />
+    </Button>
+  </div>
+</div>
+
+
 
       <Dialog open={showExportDialog} onOpenChange={setShowExportDialog}>
         <DialogContent className="sm:max-w-[425px]">
