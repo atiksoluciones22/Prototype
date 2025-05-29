@@ -83,7 +83,7 @@ const DialogFooter = ({
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
-      "flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2",
+      "sm:flex-row sm:justify-end sm:space-x-2 mt-4 flex w-full flex-row gap-2",
       className
     )}
     {...props}

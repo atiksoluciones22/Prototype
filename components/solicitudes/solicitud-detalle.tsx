@@ -230,18 +230,21 @@ export default function SolicitudDetalle({ id }: SolicitudDetalleProps) {
           <Card className="border-0 shadow-sm">
             <CardContent className="p-6">
               {/* Request Header */}
-              <div className="flex items-start mb-6">
-                <div className="bg-blue-50 p-3 rounded-lg mr-4">
-                  <Calendar className="h-6 w-6 text-blue-600" />
+              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
+                <div className="flex items-start">
+                  <div className="bg-blue-50 p-3 rounded-lg mr-4">
+                    <Calendar className="h-6 w-6 text-blue-600" />
+                  </div>
+                  <div>
+                    <h2 className="text-lg font-semibold">Solicitud de {solicitud.tipo}</h2>
+                    <p className="text-sm text-gray-500">
+                      Código {solicitud.codigo} • {solicitud.empleado} • {solicitud.departamento}
+                    </p>
+                  </div>
                 </div>
-                <div className="flex-1">
-                  <h2 className="text-lg font-semibold">Solicitud de {solicitud.tipo}</h2>
-                  <p className="text-sm text-gray-500">
-                    Código {solicitud.codigo} • {solicitud.empleado} • {solicitud.departamento}
-                  </p>
-                </div>
-                <div className="flex flex-col items-end">
-                  <div className="flex items-center gap-2 mb-2">
+
+                <div className="flex flex-row sm:flex-col items-start sm:items-end gap-2">
+                  <div className="flex items-center gap-2">
                     <Button
                       variant="outline"
                       size="sm"
@@ -260,9 +263,9 @@ export default function SolicitudDetalle({ id }: SolicitudDetalleProps) {
                         strokeLinejoin="round"
                         className="lucide lucide-download"
                       >
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                        <polyline points="7 10 12 15 17 10"></polyline>
-                        <line x1="12" x2="12" y1="15" y2="3"></line>
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                        <polyline points="7 10 12 15 17 10" />
+                        <line x1="12" x2="12" y1="15" y2="3" />
                       </svg>
                       Descargar
                     </Button>
@@ -270,9 +273,10 @@ export default function SolicitudDetalle({ id }: SolicitudDetalleProps) {
                       {solicitud.estado}
                     </span>
                   </div>
-                  <span className="text-xs text-gray-500">Nivel {solicitud.nivel}</span>
+                  <span className="text-xs text-gray-500 mt-2">Nivel {solicitud.nivel}</span>
                 </div>
               </div>
+
 
               {/* Request Details */}
               <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
@@ -307,12 +311,12 @@ export default function SolicitudDetalle({ id }: SolicitudDetalleProps) {
               {/* Attached Document */}
               <div>
                 <h3 className="text-sm font-medium text-gray-500 mb-2">Documento adjunto</h3>
-                <div className="flex items-center justify-between p-3 border rounded-md">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between p-3 border rounded-md gap-2 sm:gap-0">
                   <div className="flex items-center">
                     <FileText className="h-5 w-5 text-blue-600 mr-2" />
                     <span className="text-sm">{solicitud.documento.nombre}</span>
                   </div>
-                  <div className="flex items-center text-sm text-gray-500">
+                  <div className="flex items-center text-sm text-gray-500 justify-between sm:justify-end">
                     <span className="mr-3">
                       {solicitud.documento.tamaño} • {solicitud.documento.fecha}
                     </span>
@@ -368,7 +372,7 @@ export default function SolicitudDetalle({ id }: SolicitudDetalleProps) {
                   ></div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div className="flex gap-3">
                     <div className="relative z-10 w-8 h-8 rounded-full flex items-center justify-center bg-green-100 text-green-600">
                       <svg
@@ -752,10 +756,10 @@ export default function SolicitudDetalle({ id }: SolicitudDetalleProps) {
             </DialogHeader>
 
             <DialogFooter className="mt-4">
-              <Button variant="outline" onClick={handleDeleteCancel} disabled={isDeleting}>
+              <Button className="flex-1" variant="outline" onClick={handleDeleteCancel} disabled={isDeleting}>
                 Cancelar
               </Button>
-              <Button onClick={executeDelete} variant="destructive" disabled={isDeleting}>
+              <Button className="flex-1" onClick={executeDelete} variant="destructive" disabled={isDeleting}>
                 {isDeleting ? (
                   <>
                     <Clock className="mr-2 h-4 w-4 animate-spin" />
