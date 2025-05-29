@@ -47,7 +47,9 @@ export default function ConfiguracionPage() {
       </div>
 
       <Tabs defaultValue="apariencia">
-        <TabsList className="grid max-w-md gap-2 px-2" style={{ gridTemplateColumns: "1fr 1.2fr 1.5fr" }}>
+        <TabsList className="flex w-full overflow-x-auto overflow-y-hidden whitespace-nowrap
+  sm:grid sm:grid-cols-5 sm:overflow-visible sm:whitespace-normal
+  scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent" style={{ gridTemplateColumns: "1fr 1.2fr 1.5fr" }}>
           <TabsTrigger value="apariencia">Apariencia</TabsTrigger>
           <TabsTrigger value="correos">Plantillas de Correo</TabsTrigger>
           <TabsTrigger value="evaluacion" className="px-4">
@@ -168,7 +170,9 @@ Dirección: Av. Principal #123, Punta Cana, República Dominicana"
             </CardHeader>
             <CardContent className="space-y-6">
               <Tabs defaultValue="solicitud">
-                <TabsList className="grid w-full grid-cols-5">
+                <TabsList className="flex w-full overflow-x-auto overflow-y-hidden whitespace-nowrap
+  sm:grid sm:grid-cols-5 sm:overflow-visible sm:whitespace-normal
+  scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent">
                   <TabsTrigger value="solicitud">Postulación Recibida</TabsTrigger>
                   <TabsTrigger value="entrevista">Entrevista</TabsTrigger>
                   <TabsTrigger value="prueba">Prueba</TabsTrigger>
