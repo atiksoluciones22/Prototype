@@ -63,9 +63,14 @@ export default function ReclutamientoCards({ activeTab, filters, itemsPerPage }:
       empresa: "Grupo Puntacana",
       sucursal: "Puntacana Resort & Club",
       fecha: "18/03/2025",
-      estado: "Nuevo",
+      fechaCierre: "30/04/2025",
+      estado: "Pendiente",
       email: "maria.rodriguez@example.com",
       telefono: "+1234567890",
+      matchPercentage: Math.floor(Math.random() * 100) + 1, // Valor aleatorio entre 1 y 100
+      vacante: "Recepcionista Hotel Punta Cana",
+      pruebaPsicometrica: "Completada",
+      entrevista: "Pendiente",
     },
     {
       id: "2",
@@ -76,9 +81,14 @@ export default function ReclutamientoCards({ activeTab, filters, itemsPerPage }:
       empresa: "Grupo Puntacana",
       sucursal: "Tortuga Bay Hotel",
       fecha: "17/03/2025",
+      fechaCierre: "15/04/2025",
       estado: "En Proceso",
       email: "luis.morales@example.com",
       telefono: "+1234567891",
+      matchPercentage: Math.floor(Math.random() * 100) + 1, // Valor aleatorio entre 1 y 100
+      vacante: "Chef Ejecutivo Restaurante Principal",
+      pruebaPsicometrica: "Pendiente",
+      entrevista: "Completada",
     },
     {
       id: "3",
@@ -87,11 +97,16 @@ export default function ReclutamientoCards({ activeTab, filters, itemsPerPage }:
       puesto: "Camarero",
       departamento: "Servicio",
       empresa: "Grupo Puntacana",
-      sucursal: "Four Points by Sheraton",
+      sucursal: "The Westin Puntacana",
       fecha: "16/03/2025",
+      fechaCierre: "10/04/2025",
       estado: "Entrevistado",
       email: "pedro.almonte@example.com",
       telefono: "+1234567892",
+      matchPercentage: Math.floor(Math.random() * 100) + 1, // Valor aleatorio entre 1 y 100
+      vacante: "Camarero Restaurante Italiano",
+      pruebaPsicometrica: "Completada",
+      entrevista: "Completada",
     },
     {
       id: "4",
@@ -100,11 +115,16 @@ export default function ReclutamientoCards({ activeTab, filters, itemsPerPage }:
       puesto: "Gerente",
       departamento: "Administración",
       empresa: "Grupo Puntacana",
-      sucursal: "Westin Puntacana",
+      sucursal: "Four Points by Sheraton",
       fecha: "15/03/2025",
+      fechaCierre: "05/04/2025",
       estado: "Seleccionado",
       email: "julia.hernandez@example.com",
       telefono: "+1234567893",
+      matchPercentage: Math.floor(Math.random() * 100) + 1, // Valor aleatorio entre 1 y 100
+      vacante: "Gerente de Operaciones",
+      pruebaPsicometrica: "Completada",
+      entrevista: "Completada",
     },
     {
       id: "5",
@@ -113,11 +133,16 @@ export default function ReclutamientoCards({ activeTab, filters, itemsPerPage }:
       puesto: "Técnico de Mantenimiento",
       departamento: "Mantenimiento",
       empresa: "Grupo Puntacana",
-      sucursal: "Oficinas Corporativas",
+      sucursal: "Puntacana Resort & Club",
       fecha: "14/03/2025",
+      fechaCierre: "20/04/2025",
       estado: "Rechazado",
       email: "roberto.sanchez@example.com",
       telefono: "+1234567894",
+      matchPercentage: Math.floor(Math.random() * 100) + 1, // Valor aleatorio entre 1 y 100
+      vacante: "Técnico de Mantenimiento Senior",
+      pruebaPsicometrica: "No realizada",
+      entrevista: "Pendiente",
     },
     {
       id: "6",
@@ -126,11 +151,88 @@ export default function ReclutamientoCards({ activeTab, filters, itemsPerPage }:
       puesto: "Recepcionista",
       departamento: "Recepción",
       empresa: "Grupo Puntacana",
-      sucursal: "Puntacana Resort & Club",
+      sucursal: "Tortuga Bay Hotel",
       fecha: "13/03/2025",
-      estado: "Nuevo",
+      fechaCierre: "25/04/2025",
+      estado: "Pendiente",
       email: "ana.martinez@example.com",
       telefono: "+1234567895",
+      matchPercentage: Math.floor(Math.random() * 100) + 1, // Valor aleatorio entre 1 y 100
+      vacante: "Recepcionista Hotel Santo Domingo",
+      pruebaPsicometrica: "Pendiente",
+      entrevista: "Pendiente",
+    },
+    {
+      id: "7",
+      nombre: "Carlos Jiménez",
+      iniciales: "CJ",
+      puesto: "Chef",
+      departamento: "Cocina",
+      empresa: "Grupo Puntacana",
+      sucursal: "The Westin Puntacana",
+      fecha: "12/03/2025",
+      fechaCierre: "18/04/2025",
+      estado: "En Proceso",
+      email: "carlos.jimenez@example.com",
+      telefono: "+1234567896",
+      matchPercentage: Math.floor(Math.random() * 100) + 1, // Valor aleatorio entre 1 y 100
+      vacante: "Chef de Partida",
+      pruebaPsicometrica: "Completada",
+      entrevista: "Pendiente",
+    },
+    {
+      id: "8",
+      nombre: "Laura Gómez",
+      iniciales: "LG",
+      puesto: "Camarera",
+      departamento: "Servicio",
+      empresa: "Grupo Puntacana",
+      sucursal: "Four Points by Sheraton",
+      fecha: "11/03/2025",
+      fechaCierre: "22/04/2025",
+      estado: "Entrevistado",
+      email: "laura.gomez@example.com",
+      telefono: "+1234567897",
+      matchPercentage: Math.floor(Math.random() * 100) + 1, // Valor aleatorio entre 1 y 100
+      vacante: "Camarera Restaurante Principal",
+      pruebaPsicometrica: "Completada",
+      entrevista: "Pendiente",
+    },
+    {
+      id: "9",
+      nombre: "Miguel Torres",
+      iniciales: "MT",
+      puesto: "Gerente",
+      departamento: "Administración",
+      empresa: "Grupo Puntacana",
+      sucursal: "Puntacana Resort & Club",
+      fecha: "10/03/2025",
+      fechaCierre: "15/04/2025",
+      estado: "En Proceso", // Cambiado de "Rechazado" a "En Proceso"
+      email: "miguel.torres@example.com",
+      telefono: "+1234567898",
+      matchPercentage: Math.floor(Math.random() * 100) + 1,
+      vacante: "Gerente de Recursos Humanos",
+      pruebaPsicometrica: "Completada",
+      entrevista: "Pendiente",
+    },
+    {
+      id: "10",
+      nombre: "Carmen López",
+      iniciales: "CL",
+      puesto: "Técnico de Mantenimiento",
+      departamento: "Mantenimiento",
+      empresa: "Grupo Puntacana",
+      sucursal: "Tortuga Bay Hotel",
+      fecha: "09/03/2025",
+      fechaCierre: "12/04/2025",
+      estado: "Rechazado",
+      email: "carmen.lopez@example.com",
+      telefono: "+1234567899",
+      matchPercentage: Math.floor(Math.random() * 100) + 1, // Valor aleatorio entre 1 y 100
+      vacante: "Técnico de Mantenimiento Junior",
+      pruebaPsicometrica: "No realizada",
+      entrevista: "Completada",
     },
   ]
 
@@ -142,7 +244,7 @@ export default function ReclutamientoCards({ activeTab, filters, itemsPerPage }:
       // Filtro por tab
       if (activeTab !== "todos") {
         const tabMapping: Record<string, string> = {
-          nuevos: "Nuevo",
+          nuevos: "Pendiente",
           "en-proceso": "En Proceso",
           entrevistados: "Entrevistado",
           seleccionados: "Seleccionado",
@@ -261,7 +363,6 @@ export default function ReclutamientoCards({ activeTab, filters, itemsPerPage }:
                 <div className="p-4">
                   <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center gap-3">
-                      {/* Checkbox oculto pero manteniendo la funcionalidad */}
                       <div className="hidden">
                         <Checkbox
                           checked={selectedCandidates.includes(candidato.id)}
@@ -279,10 +380,30 @@ export default function ReclutamientoCards({ activeTab, filters, itemsPerPage }:
                         <div className="text-sm text-muted-foreground">{candidato.puesto}</div>
                       </div>
                     </div>
-                    <Badge variant="outline" className={getBadgeStyles(candidato.estado)}>
-                      {candidato.estado}
-                    </Badge>
+                    <div className="flex flex-col items-end gap-2">
+                      <Badge variant="outline" className={getBadgeStyles(candidato.estado)}>
+                        {candidato.estado}
+                      </Badge>
+
+                      <div className="flex flex-col items-center w-24">
+                        <span className="text-sm font-medium">Match: {candidato.matchPercentage}%</span>
+                        <div className="w-full h-2 bg-gray-200 rounded-full mt-1">
+                          <div
+                            className={`h-full rounded-full ${
+                              candidato.matchPercentage < 34
+                                ? "bg-red-500"
+                                : candidato.matchPercentage < 67
+                                  ? "bg-amber-500"
+                                  : "bg-green-500"
+                            }`}
+                            style={{ width: `${candidato.matchPercentage}%` }}
+                          ></div>
+                        </div>
+                      </div>
+                    </div>
+
                   </div>
+
                   <div className="space-y-2 text-sm">
                     <div className="flex items-center gap-2">
                       <Mail className="h-4 w-4 text-muted-foreground" />
@@ -300,12 +421,23 @@ export default function ReclutamientoCards({ activeTab, filters, itemsPerPage }:
                       </div>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-muted-foreground">Fecha:</span>
-                      <span>{candidato.fecha}</span>
+                      <span className="text-muted-foreground">Cod. Empleado:</span>
+                      <span>{candidato.id.padStart(4, "0")}</span>
                     </div>
+                  
+                    <div className="flex items-center justify-between">
+                      <span className="text-muted-foreground">Fecha de postulación:</span>
+                      <span>{candidato.fecha || "-"}</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-muted-foreground">Fecha de cierre:</span>
+                      <span>{candidato.fechaCierre || "-"}</span>
+                    </div>
+                   
                   </div>
                 </div>
               </CardContent>
+
               <CardFooter className="flex justify-between p-4 bg-gray-50 border-t">
                 <div className="flex w-full gap-2">
                   <Link
@@ -323,12 +455,13 @@ export default function ReclutamientoCards({ activeTab, filters, itemsPerPage }:
                       </Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                      <DropdownMenuItem asChild>
+                      {/*<DropdownMenuItem asChild>
                         <Link href={`/reclutamiento/candidatos/editar/${candidato.id}`}>
                           <Edit className="mr-2 h-4 w-4" />
                           Editar candidato
                         </Link>
                       </DropdownMenuItem>
+                      */}
                       <DropdownMenuItem>
                         <Calendar className="mr-2 h-4 w-4" />
                         Programar entrevista
