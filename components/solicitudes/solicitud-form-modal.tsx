@@ -689,8 +689,8 @@ export default function SolicitudFormModal({ open, onClose, tipo }: SolicitudFor
             {/* Campos de fechas en una sola fila */}
             {requiereFechas && (
               <div className="space-y-2">
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-end">
-                  <div className="w-full sm:flex-[1.5]">
+                <div className="flex flex-row items-end gap-4">
+                  <div className="flex-[1.5]">
                     <Label htmlFor="startDate" className="flex items-center mb-2 text-[14px]">
                       {tiposSoloFechaInicio.includes(tipo.toLowerCase()) || tipo.toLowerCase() === "actualizacion"
                         ? "Fecha de efectividad"
@@ -747,61 +747,59 @@ export default function SolicitudFormModal({ open, onClose, tipo }: SolicitudFor
                     {errors.startDate && <p className="text-red-500 text-sm mt-1">{errors.startDate}</p>}
                   </div>
 
-                  <div className="flex flex-col gap-4 sm:flex-row sm:flex-[2]">
-                    <div className="w-full sm:flex-[0.8]">
-                      <Label htmlFor="cantidadDias" className="flex items-center mb-2 text-[14px]">
-                        Cant. días <span className="text-red-500 ml-1">*</span>
-                      </Label>
-                      <Select
-                        value={cantidadDias}
-                        onValueChange={(value) => {
-                          setCantidadDias(value)
-                          // Recalcular fecha de fin si cambia la cantidad de días
-                          if (startDate && value && Number.parseInt(value) > 0) {
-                            const dias = Number.parseInt(value)
-                            // Usar directamente la fecha de inicio sin verificar si es anterior a la fecha actual
-                            const nuevaFechaFin = new Date(startDate)
-                            nuevaFechaFin.setDate(nuevaFechaFin.getDate() + dias - 1)
-                            setEndDate(nuevaFechaFin)
-                            // Validar este campo específico
-                            setErrors((prev) => {
-                              const newErrors = { ...prev }
-                              delete newErrors.cantidadDias
-                              return newErrors
-                            })
-                          } else {
-                            setEndDate(undefined)
-                          }
-                        }}
-                      >
-                        <SelectTrigger className={cn("bg-white h-10", errors.cantidadDias ? "border-red-500" : "")}>
-                          <SelectValue placeholder="Seleccione" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {Array.from({ length: 30 }, (_, i) => i + 1).map((num) => (
-                            <SelectItem key={num} value={num.toString()}>
-                              {num} {num === 1 ? "día" : "días"}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                      {errors.cantidadDias && <p className="text-red-500 text-sm mt-1">{errors.cantidadDias}</p>}
-                    </div>
+                  <div className="flex-[0.8]">
+                    <Label htmlFor="cantidadDias" className="flex items-center mb-2 text-[14px]">
+                      Cant. días <span className="text-red-500 ml-1">*</span>
+                    </Label>
+                    <Select
+                      value={cantidadDias}
+                      onValueChange={(value) => {
+                        setCantidadDias(value)
+                        // Recalcular fecha de fin si cambia la cantidad de días
+                        if (startDate && value && Number.parseInt(value) > 0) {
+                          const dias = Number.parseInt(value)
+                          // Usar directamente la fecha de inicio sin verificar si es anterior a la fecha actual
+                          const nuevaFechaFin = new Date(startDate)
+                          nuevaFechaFin.setDate(nuevaFechaFin.getDate() + dias - 1)
+                          setEndDate(nuevaFechaFin)
+                          // Validar este campo específico
+                          setErrors((prev) => {
+                            const newErrors = { ...prev }
+                            delete newErrors.cantidadDias
+                            return newErrors
+                          })
+                        } else {
+                          setEndDate(undefined)
+                        }
+                      }}
+                    >
+                      <SelectTrigger className={cn("bg-white h-10", errors.cantidadDias ? "border-red-500" : "")}>
+                        <SelectValue placeholder="Seleccione" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {Array.from({ length: 30 }, (_, i) => i + 1).map((num) => (
+                          <SelectItem key={num} value={num.toString()}>
+                            {num} {num === 1 ? "día" : "días"}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    {errors.cantidadDias && <p className="text-red-500 text-sm mt-1">{errors.cantidadDias}</p>}
+                  </div>
 
-                    <div className="w-full sm:flex-[1.2]">
-                      <Label className="flex items-center mb-2 text-[14px]">Fecha de fin calculada</Label>
-                      <div className="px-3 py-2 border rounded-md bg-white text-[14px] h-10 flex items-center">
-                        {startDate && cantidadDias && Number.parseInt(cantidadDias) > 0 ? (
-                          <>
-                            {format(calcularFechaFin() as Date, "PPP", {
-                              locale: es,
-                            })}
-                            {/* Se ha ocultado el texto de ajuste de fecha */}
-                          </>
-                        ) : (
-                          "Pendiente de cálculo"
-                        )}
-                      </div>
+                  <div className="flex-[1.5]">
+                    <Label className="flex items-center mb-2 text-[14px]">Fecha de fin calculada</Label>
+                    <div className="px-3 py-2 border rounded-md bg-white text-[14px] h-10 flex items-center">
+                      {startDate && cantidadDias && Number.parseInt(cantidadDias) > 0 ? (
+                        <>
+                          {format(calcularFechaFin() as Date, "PPP", {
+                            locale: es,
+                          })}
+                          {/* Se ha ocultado el texto de ajuste de fecha */}
+                        </>
+                      ) : (
+                        "Pendiente de cálculo"
+                      )}
                     </div>
                   </div>
                 </div>
@@ -1130,21 +1128,15 @@ export default function SolicitudFormModal({ open, onClose, tipo }: SolicitudFor
               ¿Está seguro que desea enviar esta solicitud? Una vez enviada, no podrá modificarla.
             </DialogDescription>
           </DialogHeader>
-          <DialogFooter className="mt-4 flex w-full flex-row gap-2">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => setShowConfirmModal(false)}
-              disabled={isSubmitting}
-              className="flex-1"
-            >
+          <DialogFooter className="mt-4">
+            <Button type="button" variant="outline" onClick={() => setShowConfirmModal(false)} disabled={isSubmitting}>
               Cancelar
             </Button>
             <Button
               type="button"
               onClick={submitForm}
               disabled={isSubmitting}
-              className="flex-1 bg-blue-600 hover:bg-blue-700"
+              className="bg-blue-600 hover:bg-blue-700"
             >
               {isSubmitting ? (
                 <>
@@ -1201,12 +1193,11 @@ export default function SolicitudFormModal({ open, onClose, tipo }: SolicitudFor
               Tiene cambios sin guardar. Si cierra el formulario, perderá todos los datos ingresados.
             </DialogDescription>
           </DialogHeader>
-          <DialogFooter className="mt-4 flex w-full flex-row gap-2">
+          <DialogFooter className="mt-4">
             <Button
               type="button"
               className="bg-blue-600 text-white hover:bg-blue-700"
               onClick={() => setShowCloseConfirmModal(false)}
-              className="flex-1"
             >
               Continuar editando
             </Button>

@@ -13,7 +13,7 @@ export default function PruebasPsicometricasStats() {
   }
 
   return (
-    <div className="grid grid-cols-2 gap-4 md:grid-cols-2 lg:grid-cols-4 mb-6">
+    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 mb-6">
       <Card className="border shadow-sm">
         <CardContent className="p-6">
           <div className="flex justify-between items-start">

@@ -65,16 +65,16 @@ export default function ReclutamientoPage() {
 
   return (
     <main className="p-6 bg-[#F8F9FC] dark:bg-gray-900 min-h-screen">
-      <div className="flex flex-col sm:flex-row justify-between w-full mb-2 gap-4">
-        <div className="flex items-center gap-3 sm:gap-6">
-          <Button variant="outline" asChild className="gap-1 sm:gap-2 px-2 sm:px-3 h-9 sm:h-10">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+        <div className="flex items-center gap-6">
+          <Button variant="outline" asChild className="gap-2 px-3">
             <Link href="/">
               <ChevronLeft className="h-5 w-5" />
-              <span className="text-sm sm:text-base">Volver</span>
+              Volver
             </Link>
           </Button>
           <div>
-            <h1 className="text-xl font-semibold">Gestións de Candidatos y Postulaciones</h1>
+            <h1 className="text-xl font-semibold">Gestión de Candidatos y Postulaciones</h1>
             <p className="text-subtitle mt-1">
               Administra y da seguimiento a los candidatos y postulaciones de tus vacantes
             </p>
@@ -85,7 +85,7 @@ export default function ReclutamientoPage() {
             <FileDown className="h-4 w-4" />
             Exportar
           </Button>
-          <Button className="bg-blue-600 hover:bg-blue-700 w-full sm:w-auto">
+          <Button className="bg-blue-600 hover:bg-blue-700">
             <Plus className="mr-2 h-4 w-4" />
             Nuevo Candidato
           </Button>

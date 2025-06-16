@@ -28,7 +28,7 @@ export default function ImagesPage() {
                   <div className="space-y-4">
                     <ul className="ml-6 list-disc space-y-1 text-sm">
                       <li>Resolución mínima de 1920x1080 para imágenes de banner.</li>
-                      <li>Formato preferido: JPG para fotograf��as, PNG para imágenes con transparencia.</li>
+                      <li>Formato preferido: JPG para fotografías, PNG para imágenes con transparencia.</li>
                       <li>Optimiza las imágenes para web sin comprometer la calidad.</li>
                       <li>Utiliza fotografías con buena iluminación y composición.</li>
                     </ul>

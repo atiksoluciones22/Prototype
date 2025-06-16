@@ -43,6 +43,7 @@ export default function ReclutamientoFilters({ onFiltersChange }: ReclutamientoF
 
   // Opciones para los filtros
   const estados = ["Nuevo", "En Proceso", "Entrevistado", "Seleccionado", "Rechazado"]
+  const tipoCandidato = ["Interno", "Externo"]
   const departamentos = ["Recepción", "Cocina", "Servicio", "Administración", "Mantenimiento"]
   const tipos = ["Tiempo completo", "Medio tiempo", "Temporal", "Por proyecto", "Prácticas"]
 
@@ -155,8 +156,8 @@ export default function ReclutamientoFilters({ onFiltersChange }: ReclutamientoF
   return (
     <div className="space-y-4">
       <div className="bg-white dark:bg-gray-800 rounded-lg border shadow-sm p-4">
-        <div className="flex flex-col sm:flex-row sm:flex-nowrap sm:overflow-x-auto gap-4 pb-2">
-          <div className="relative flex-1">
+        <div className="flex flex-nowrap overflow-x-auto gap-4 pb-2">
+          <div className="relative w-full min-w-[200px]">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
               placeholder="Buscar por nombre, vacante, sucursal o código..."
@@ -166,28 +167,15 @@ export default function ReclutamientoFilters({ onFiltersChange }: ReclutamientoF
             />
           </div>
 
-          <div className="sm:w-full md:max-w-[200px]">
-            <Select onValueChange={handleTipoChange}>
-              <SelectTrigger className="bg-white border-gray-200 w-full">
-                <SelectValue placeholder="Todos los tipos" />
-              </SelectTrigger>
-              <SelectContent>
-                {tipos.map((tipo) => (
-                  <SelectItem key={tipo} value={tipo}>
-                    {tipo}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
+          
 
-          <div className="sm:w-full md:max-w-[200px]">
+          <div className="min-w-[150px] w-full max-w-[200px]">
             <Select onValueChange={handleEstadoChange}>
               <SelectTrigger className="bg-white border-gray-200 w-full">
-                <SelectValue placeholder="Todos los estados" />
+                <SelectValue placeholder="Filtro avanzado" />
               </SelectTrigger>
               <SelectContent>
-                {estados.map((estado) => (
+                {tipoCandidato.map((estado) => (
                   <SelectItem key={estado} value={estado}>
                     {estado}
                   </SelectItem>
@@ -196,19 +184,8 @@ export default function ReclutamientoFilters({ onFiltersChange }: ReclutamientoF
             </Select>
           </div>
 
-          <div className="flex gap-2 sm:w-full md:max-w-[200px]">
-            <Select onValueChange={handleDepartamentoChange} className="flex-1">
-              <SelectTrigger className="bg-white border-gray-200">
-                <SelectValue placeholder="Todos los departamentos" />
-              </SelectTrigger>
-              <SelectContent>
-                {departamentos.map((departamento) => (
-                  <SelectItem key={departamento} value={departamento}>
-                    {departamento}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+          <div className="flex gap-2">
+            
 
             {/* Filtro por fecha eliminado para evitar duplicidad */}
 

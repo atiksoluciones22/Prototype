@@ -231,8 +231,8 @@ export default function SolicitudDetalle({ id }: SolicitudDetalleProps) {
       <div className="lg:col-span-2 space-y-6">
         {/* Información Principal */}
         <Card className="p-6 [&_p]:text-[14px]">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
-            <div className="flex items-start gap-4">
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-lg bg-blue-50 flex items-center justify-center">
                 <Calendar className="h-6 w-6 text-blue-600" />
               </div>
@@ -243,15 +243,13 @@ export default function SolicitudDetalle({ id }: SolicitudDetalleProps) {
                 </p>
               </div>
             </div>
-
-            <div className="flex flex-row sm:flex-col items-start sm:items-end gap-1 sm:gap-2">
+            <div className="flex flex-col items-end gap-1">
               <Badge className="rounded-full text-xs font-semibold px-2.5 py-0.5 border border-gray-200 transition-colors bg-amber-50 text-amber-700">
                 {solicitud.estado}
               </Badge>
               <span className="text-sm text-gray-500">Nivel {solicitud.historial.length}</span>
             </div>
           </div>
-
 
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
             <div>
@@ -313,17 +311,17 @@ export default function SolicitudDetalle({ id }: SolicitudDetalleProps) {
             {solicitud.documentos.map((doc) => (
               <div
                 key={doc.nombre}
-                className="flex flex-col sm:flex-row sm:items-center justify-between p-3 border rounded-md gap-2 sm:gap-0"
+                className="flex items-center justify-between p-3 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors"
               >
-                <div className="flex items-center ">
+                <div className="flex items-center gap-3">
                   <FileText className="h-5 w-5 text-blue-600" />
                   <span className="text-sm font-medium">{doc.nombre}</span>
                 </div>
-                <div className="flex items-center text-sm text-gray-500 justify-between sm:justify-end">
-                  <span className="mr-3">
+                <div className="flex items-center gap-4">
+                  <span className="text-xs text-gray-500">
                     {doc.tamaño} • {doc.fecha}
                   </span>
-                  <Button variant="ghost" size="sm" className="h-8 px-3 py-1 text-sm">
+                  <Button variant="ghost" size="sm">
                     Descargar
                   </Button>
                 </div>
@@ -348,7 +346,7 @@ export default function SolicitudDetalle({ id }: SolicitudDetalleProps) {
           </div>
 
           {/* Timeline de aprobación en dos columnas */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="grid grid-cols-2 gap-6">
             {/* Columna izquierda */}
             <div className="space-y-6">
               {/* Solicitud Creada */}
@@ -664,14 +662,13 @@ export default function SolicitudDetalle({ id }: SolicitudDetalleProps) {
           </div>
 
           <DialogFooter>
-            <Button className="flex-1" variant="outline" onClick={() => setShowCancelDialog(false)}>
+            <Button variant="outline" onClick={() => setShowCancelDialog(false)}>
               Cancelar
             </Button>
             <Button
               onClick={() => setShowConfirmationRejectModal(true)}
               variant="destructive"
               disabled={!comentario.trim()}
-              className="flex-1"
             >
               Rechazar
             </Button>
@@ -702,7 +699,7 @@ export default function SolicitudDetalle({ id }: SolicitudDetalleProps) {
             />
           </div>
           <DialogFooter>
-            <Button className="flex-1" variant="outline" onClick={() => setShowApproveDialog(false)}>
+            <Button variant="outline" onClick={() => setShowApproveDialog(false)}>
               Cancelar
             </Button>
             <Button
@@ -710,7 +707,7 @@ export default function SolicitudDetalle({ id }: SolicitudDetalleProps) {
                 setShowConfirmationModal(true)
                 setShowApproveDialog(false)
               }}
-              className="flex-1 bg-green-600 hover:bg-green-700"
+              className="bg-green-600 hover:bg-green-700"
             >
               Aprobar
             </Button>

@@ -62,10 +62,10 @@ export function AprobacionModal({ open, onOpenChange, onConfirm, tipoSolicitud, 
         </div>
 
         <DialogFooter>
-          <Button className="flex-1" variant="outline" onClick={() => onOpenChange(false)}>
+          <Button variant="outline" onClick={() => onOpenChange(false)}>
             Cancelar
           </Button>
-          <Button onClick={() => onConfirm(comentario)} className="flex-1 bg-green-600 hover:bg-green-700">
+          <Button onClick={() => onConfirm(comentario)} className="bg-green-600 hover:bg-green-700">
             Aprobar
           </Button>
         </DialogFooter>

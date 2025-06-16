@@ -5,7 +5,7 @@ import SolicitudDetalle from "@/components/cola-aprobacion/solicitud-detalle"
 
 export default function DetalleSolicitudPage({ params }: { params: { id: string } }) {
   return (
-    <main className="space-y-6">
+    <main className="p-6">
       <div className="mb-6">
         <div className="flex items-center gap-6">
           <Button variant="outline" size="sm" asChild className="gap-2 px-3 bg-white">

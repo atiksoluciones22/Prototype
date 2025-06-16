@@ -1,5 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  reactStrictMode: true,
+  experimental: {
+    serverActions: {
+      allowedOrigins: ["localhost:3000"]
+    }
+  },
   eslint: {
     ignoreDuringBuilds: true,
   },
@@ -8,17 +14,7 @@ const nextConfig = {
   },
   images: {
     unoptimized: true,
-    domains: ['blob.v0.dev', 'hebbkx1anhila5yf.public.blob.vercel-storage.com'],
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: '**',
-      },
-    ],
   },
-  experimental: {
-    optimizePackageImports: ['lucide-react'],
-  },
-}
+};
 
-export default nextConfig
+export default nextConfig;

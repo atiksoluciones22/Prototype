@@ -168,7 +168,7 @@ export function CursosTabs({ defaultValue, viewMode, searchTerm, dateFilter, sta
 
   return (
     <Tabs defaultValue={defaultValue} className="w-full">
-      <TabsList className="grid w-full grid-cols-2 mb-8 sm:w-1/2 md:w-1/3">
+      <TabsList className="grid w-1/3 grid-cols-2 mb-8">
         <TabsTrigger value="cursos" className="data-[state=active]:bg-white">
           Mis Cursos
         </TabsTrigger>
