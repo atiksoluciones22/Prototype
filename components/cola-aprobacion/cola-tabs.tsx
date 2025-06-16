@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Calendar } from "lucide-react"
+import { Calendar, Download } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Calendar as CalendarComponent } from "@/components/ui/calendar"
@@ -69,28 +69,29 @@ export default function ColaTabs({
   }
 
   return (
-    <div className="flex flex-wrap justify-between items-center gap-3">
-      <Tabs defaultValue="todos" value={activeTab} onValueChange={handleTabChange}>
-        <TabsList className="bg-gray-100">
-          <TabsTrigger value="todos" className="data-[state=active]:bg-white">
-            Todos
-          </TabsTrigger>
-          <TabsTrigger value="pendientes" className="data-[state=active]:bg-white">
-            Pendientes
-          </TabsTrigger>
-          <TabsTrigger value="recientes" className="data-[state=active]:bg-white">
-            Recientes
-          </TabsTrigger>
-          <TabsTrigger value="mis-aprobaciones" className="data-[state=active]:bg-white">
-            Mis Aprobaciones
-          </TabsTrigger>
-        </TabsList>
-      </Tabs>
-
-      <div className="flex items-center gap-2">
+    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+      <div className="w-full overflow-x-auto pb-2 sm:pb-0">
+        <Tabs defaultValue="todos" value={activeTab} onValueChange={handleTabChange}>
+          <TabsList className="bg-gray-100">
+            <TabsTrigger value="todos" className="data-[state=active]:bg-white">
+              Todos
+            </TabsTrigger>
+            <TabsTrigger value="pendientes" className="data-[state=active]:bg-white">
+              Pendientes
+            </TabsTrigger>
+            <TabsTrigger value="recientes" className="data-[state=active]:bg-white">
+              Recientes
+            </TabsTrigger>
+            <TabsTrigger value="mis-aprobaciones" className="data-[state=active]:bg-white">
+              Mis Aprobaciones
+            </TabsTrigger>
+          </TabsList>
+        </Tabs>
+      </div>
+      <div className="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
         <Popover>
           <PopoverTrigger asChild>
-            <Button variant="outline" className="flex gap-2 justify-start">
+            <Button variant="outline" className="flex gap-2 justify-start bg-white border-gray-200 hover:bg-gray-50 h-9 px-3 text-xs sm:text-sm flex-1 sm:flex-auto">
               <Calendar size={16} />
               <span className="truncate">{formatDateRange()}</span>
             </Button>
@@ -115,30 +116,16 @@ export default function ColaTabs({
           </PopoverContent>
         </Popover>
 
-        <button
-          className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border hover:text-accent-foreground h-10 px-4 py-2 bg-white border-gray-200 hover:bg-gray-50"
+        <Button
+          variant="outline"
+          className="bg-white border-gray-200 hover:bg-gray-50 h-9 px-3 text-xs sm:text-sm flex-1 sm:flex-auto"
           onClick={() => setShowExportDialog(true)}
         >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="lucide lucide-download h-4 w-4 mr-2"
-          >
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" x2="12" y1="15" y2="3"></line>
-          </svg>
-          Descargar
-        </button>
+          <Download className="h-4 w-4 mr-2" />
+          <span className="truncate">Descargar</span>
+        </Button>
 
-        <div className="flex gap-2">
+        <div className="flex gap-1 sm:gap-2 ml-1">
           <Button
             className={`inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 border h-10 w-10 ${viewMode === "list" ? "bg-blue-600 text-white hover:bg-blue-700 hover:text-white border-blue-600" : "border-input bg-white text-gray-800 hover:bg-blue-600 hover:text-white"}`}
             onClick={() => handleViewChange("list")}

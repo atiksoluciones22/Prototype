@@ -63,10 +63,10 @@ export function RechazoModal({ open, onOpenChange, onConfirm, tipoSolicitud, emp
         </div>
 
         <DialogFooter>
-          <Button variant="outline" onClick={() => onOpenChange(false)}>
+          <Button className="flex-1" variant="outline" onClick={() => onOpenChange(false)}>
             Cancelar
           </Button>
-          <Button onClick={() => onConfirm(comentario)} variant="destructive" disabled={!comentario.trim()}>
+          <Button className="flex-1" onClick={() => onConfirm(comentario)} variant="destructive" disabled={!comentario.trim()}>
             Rechazar
           </Button>
         </DialogFooter>

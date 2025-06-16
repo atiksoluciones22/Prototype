@@ -72,7 +72,7 @@ export default function ReclutamientoTabs({
       <Tabs value={activeTab} onValueChange={handleTabChange} className="w-full sm:w-auto">
         <TabsList className="grid grid-cols-5 w-full sm:w-auto">
           <TabsTrigger value="todos">Todos</TabsTrigger>
-          <TabsTrigger value="nuevos">Nuevos</TabsTrigger>
+          <TabsTrigger value="nuevos">Pendientes</TabsTrigger>
           <TabsTrigger value="en-proceso">En Proceso</TabsTrigger>
           <TabsTrigger value="entrevistados">Entrevistados</TabsTrigger>
           <TabsTrigger value="seleccionados">Seleccionados</TabsTrigger>

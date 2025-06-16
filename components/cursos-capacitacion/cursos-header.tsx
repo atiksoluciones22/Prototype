@@ -11,9 +11,10 @@ export function CursosHeader() {
 
   return (
     <div className="flex flex-col space-y-4">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-4">
-          <Button variant="outline" size="sm" className="gap-1 bg-white" asChild>
+      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+        {/* Volver + Título + Descripción (misma fila en todas las resoluciones) */}
+        <div className="flex flex-1 items-start gap-4">
+          <Button variant="outline" size="sm" className="gap-1 bg-white shrink-0" asChild>
             <Link href="/cursos-capacitacion">
               <ArrowLeft size={16} />
               <span>Volver</span>
@@ -21,14 +22,17 @@ export function CursosHeader() {
           </Button>
 
           <div>
-            <h1 className="text-xl font-semibold tracking-tight">Informe de Cursos de Capacitación - Avisos</h1>
+            <h1 className="text-xl font-semibold tracking-tight">
+              Informe de Cursos de Capacitación - Avisos
+            </h1>
             <p className="text-sm text-muted-foreground">
               Gestiona tus cursos de capacitación y mantente al día con los avisos importantes
             </p>
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        {/* Botón Descargar: debajo en móvil, a la derecha en desktop */}
+        <div className="sm:mt-0 mt-2 sm:self-start self-end">
           <Button
             variant="outline"
             className="flex items-center gap-2 bg-white"
@@ -39,6 +43,9 @@ export function CursosHeader() {
           </Button>
         </div>
       </div>
+
+
+
 
       <DescargarInformeModal open={showDescargarModal} onOpenChange={setShowDescargarModal} />
     </div>

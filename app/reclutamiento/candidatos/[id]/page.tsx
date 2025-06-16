@@ -88,7 +88,6 @@ export default function CandidatoDetallePage() {
   const candidato = {
     id: candidatoId,
     nombre: "María Rodríguez",
-    apellidos: "Rodríguez",
     iniciales: "MR",
     puesto: "Chef Ejecutivo",
     departamento: "Cocina",
@@ -102,96 +101,6 @@ export default function CandidatoDetallePage() {
     habilidades: ["Cocina internacional", "Gestión de equipos", "Planificación de menús", "Control de costos"],
     puntuacion: 85,
     notas: "Candidata con excelente actitud y experiencia relevante en el sector hotelero.",
-    datosPersonales:
-      {fechaNacimiento: "1990-05-15",
-        sexo: "Masculino",
-        estadoCivil: "Soltero",
-        nacionalidad: "Dominicana",
-        tipoDocumento: "Cédula",
-        numeroDocumento: "00112233445",
-        cantidadHijos: "0",
-        telefono: "",
-        celular: "+1 809-555-1234",
-        email: "juan.perez@example.com",
-        profesion: "Profesional de Hotelería y Turismo",
-      }
-    ,
-    direccion:{
-       provincia: "Santo Domingo",
-      municipio: "Distrito Nacional",
-      distrito: "Zona Colonial",
-      seccion: "Centro de la ciudad",
-      sector: "Ciudad Colonial",
-      domicilio: "Calle Las Mercedes #25, Apto 3B",
-    },
-    experiencias:[
-       {
-      id: 1,
-      empresa: "Hotel Playa Dorada Resort & Spa",
-      puesto: "Supervisor de Recepción",
-      fechaInicio: "2022-01-15",
-      fechaFin: "2023-12-31",
-      salario: "65000",
-      responsabilidades:
-        "Supervisión del personal de recepción. Gestión de reservas y check-in/check-out de huéspedes. Resolución de incidencias y atención personalizada a clientes VIP.",
-      pais: "República Dominicana",
-      ciudad: "Puerto Plata",
-      direccionWeb: "https://playadoradaresort.com",
-      razonSalida: "Búsqueda de nuevos desafíos profesionales",
-    },
-    {
-      id: 2,
-      empresa: "Caribbean Luxury Hotels",
-      puesto: "Recepcionista",
-      fechaInicio: "2019-03-10",
-      fechaFin: "2021-12-15",
-      salario: "45000",
-      responsabilidades:
-        "Atención al cliente y gestión de reservas. Manejo de sistema de gestión hotelera. Coordinación con departamentos de limpieza y restauración para garantizar la satisfacción del huésped.",
-      pais: "República Dominicana",
-      ciudad: "Punta Cana",
-      direccionWeb: "https://caribbeanluxuryhotels.com",
-      razonSalida: "Crecimiento profesional",
-    },
-    ],
-    educations:[
-    {
-      id: 1,
-      titulo: "Licenciatura en Gestión Hotelera",
-      institucion: "Universidad Autónoma de Santo Domingo",
-      fechaInicio: "2014-09-01",
-      fechaFin: "2018-06-30",
-      pais: "República Dominicana",
-      ciudad: "Santo Domingo",
-    },
-    {
-      id: 2,
-      titulo: "Diplomado en Administración de Empresas Turísticas",
-      institucion: "Instituto de Turismo y Hotelería",
-      fechaInicio: "2019-01-15",
-      fechaFin: "2020-12-20",
-      pais: "República Dominicana",
-      ciudad: "Santo Domingo",
-    },
-  ],
-  referencias:[
-    {
-      id: 1,
-      nombre: "María Rodríguez",
-      telefono: "+1 809-555-6789",
-      email: "maria.rodriguez@hotelplaya.com",
-      tipoReferencia: "Profesional",
-      profesion: "Gerente de Operaciones Hoteleras",
-    },
-    {
-      id: 2,
-      nombre: "Carlos Méndez",
-      telefono: "+1 809-555-4321",
-      email: "carlos.mendez@caribbeanhotels.com",
-      tipoReferencia: "Profesional",
-      profesion: "Director de Alimentos y Bebidas",
-    },
-  ],
     historial: [
       {
         fecha: "15/03/2025",
@@ -586,9 +495,8 @@ export default function CandidatoDetallePage() {
 
         <div className="lg:col-span-2 space-y-6">
           <Tabs value={activeTab} onValueChange={setActiveTab}>
-            <TabsList className="grid grid-cols-5 gap-2 mb-4">
+            <TabsList className="grid grid-cols-4 mb-4">
               <TabsTrigger value="perfil">Perfil</TabsTrigger>
-              <TabsTrigger value="perfilExtendido">Perfil Extendido</TabsTrigger>
               <TabsTrigger value="postulacion">Postulación</TabsTrigger>
               <TabsTrigger value="entrevistas">Entrevista</TabsTrigger>
               <TabsTrigger value="pruebaPsicometrica">Prueba Psicométrica</TabsTrigger>
@@ -598,7 +506,7 @@ export default function CandidatoDetallePage() {
                 <CardHeader className="flex flex-row justify-between items-start">
                   <div>
                     <CardTitle>Información del Candidato</CardTitle>
-                    
+                    <CardDescription>Detalles completos del perfil del candidato</CardDescription>
                   </div>
                   <div className="flex flex-col items-end">
                     <p className="text-sm font-medium">
@@ -665,6 +573,7 @@ export default function CandidatoDetallePage() {
                   </div>
 
                   <Separator />
+
                   <div>
                     <h3 className="text-lg font-medium mb-3">Experiencia Laboral</h3>
                     <div className="space-y-4">
@@ -703,257 +612,6 @@ export default function CandidatoDetallePage() {
                   </div>
 
                   <Separator />
-                </CardContent>
-              </Card>
-            </TabsContent>
-            <TabsContent value="perfilExtendido">
-              <Card>
-                <CardHeader className="flex flex-row justify-between items-start">
-                  <div>
-                    <CardTitle>Información extendida del Candidato</CardTitle>
-                    <CardDescription>Detalles completos del perfil del candidato</CardDescription>
-                  </div>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="space-y-1">
-                    <p className="text-sm text-muted-foreground">Nombre</p>
-                    <p className="font-medium">{candidato.nombre}</p>
-                  </div>
-
-                  <div className="space-y-1">
-                    <p className="text-sm text-muted-foreground">Apellidos</p>
-                    <p className="font-medium">{candidato.apellidos}</p>
-                  </div>
-
-                  <div className="space-y-1">
-                    <p className="text-sm text-muted-foreground">Fecha de Nacimiento</p>
-                    <p className="font-medium">{candidato.datosPersonales.fechaNacimiento}</p>
-                  </div>
-
-                  <div className="space-y-1">
-                    <p className="text-sm text-muted-foreground">Sexo</p>
-                    <p className="font-medium">{candidato.datosPersonales.sexo}</p>
-                  </div>
-
-                  <div className="space-y-1">
-                    <p className="text-sm text-muted-foreground">Estado Civil</p>
-                    <p className="font-medium">{candidato.datosPersonales.estadoCivil}</p>
-                  </div>
-
-                  <div className="space-y-1">
-                    <p className="text-sm text-muted-foreground">Nacionalidad</p>
-                    <p className="font-medium">{candidato.datosPersonales.nacionalidad}</p>
-                  </div>
-
-                  <div className="space-y-1">
-                    <p className="text-sm text-muted-foreground">Tipo de Documento</p>
-                    <p className="font-medium">{candidato.datosPersonales.tipoDocumento}</p>
-                  </div>
-
-                  <div className="space-y-1">
-                    <p className="text-sm text-muted-foreground">Número de Documento</p>
-                    <p className="font-medium">{candidato.datosPersonales.numeroDocumento}</p>
-                  </div>
-
-                  <div className="space-y-1">
-                    <p className="text-sm text-muted-foreground">Cantidad de Hijos</p>
-                    <p className="font-medium">{candidato.datosPersonales.cantidadHijos}</p>
-                  </div>
-
-                  <div className="space-y-1">
-                    <p className="text-sm text-muted-foreground">Teléfono</p>
-                    <p className="font-medium">{candidato.datosPersonales.telefono}</p>
-                  </div>
-
-                  <div className="space-y-1">
-                    <p className="text-sm text-muted-foreground">Celular</p>
-                    <p className="font-medium">{candidato.datosPersonales.celular}</p>
-                  </div>
-
-                  <div className="space-y-1">
-                    <p className="text-sm text-muted-foreground">Correo Electrónico</p>
-                    <p className="font-medium">{candidato.datosPersonales.email}</p>
-                  </div>
-
-                  <div className="space-y-1">
-                    <p className="text-sm text-muted-foreground">Profesión</p>
-                    <p className="font-medium">{candidato.datosPersonales.profesion}</p>
-                  </div>
-                </div>
-
-                  <Separator />
-                  <h3 className="text-lg font-medium mb-3">Dirección de Residencia</h3> 
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    
-                    <div className="space-y-1">
-                      <p className="text-sm text-muted-foreground">Provincia</p>
-                      <p className="font-medium">{candidato.direccion.provincia}</p>
-                    </div>
-
-                    <div className="space-y-1">
-                      <p className="text-sm text-muted-foreground">Municipio</p>
-                      <p className="font-medium">{candidato.direccion.municipio}</p>
-                    </div>
-
-                    <div className="space-y-1">
-                      <p className="text-sm text-muted-foreground">Distrito</p>
-                      <p className="font-medium">{candidato.direccion.distrito}</p>
-                    </div>
-
-                    <div className="space-y-1">
-                      <p className="text-sm text-muted-foreground">Sección</p>
-                      <p className="font-medium">{candidato.direccion.seccion}</p>
-                    </div>
-
-                    <div className="space-y-1">
-                      <p className="text-sm text-muted-foreground">Sector</p>
-                      <p className="font-medium">{candidato.direccion.sector}</p>
-                    </div>
-
-                    <div className="space-y-1 md:col-span-3">
-                      <p className="text-sm text-muted-foreground">Domicilio</p>
-                      <p className="font-medium">{candidato.direccion.domicilio}</p>
-                    </div>
-                  </div>
-
-
-                  <Separator />
-
-                 
-                  <h3 className="text-lg font-medium mb-3">Experiencia Laboral</h3> 
-                  <div className="grid gap-2">
-                    {candidato.experiencias.map((exp) => (
-                      <div key={exp.id} className="border rounded-md p-4">
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                          <div className="space-y-1">
-                            <p className="text-sm text-muted-foreground">Empresa</p>
-                            <p className="font-medium">{exp.empresa}</p>
-                          </div>
-
-                          <div className="space-y-1">
-                            <p className="text-sm text-muted-foreground">Fecha de inicio</p>
-                            <p className="font-medium">{exp.fechaInicio}</p>
-                          </div>
-
-                          <div className="space-y-1">
-                            <p className="text-sm text-muted-foreground">Fecha de salida</p>
-                            <p className="font-medium">{exp.fechaFin}</p>
-                          </div>
-
-                          <div className="space-y-1">
-                            <p className="text-sm text-muted-foreground">Puesto</p>
-                            <p className="font-medium">{exp.puesto}</p>
-                          </div>
-
-                          <div className="space-y-1">
-                            <p className="text-sm text-muted-foreground">Salario</p>
-                            <p className="font-medium">{exp.salario}</p>
-                          </div>
-
-                          <div className="space-y-1">
-                            <p className="text-sm text-muted-foreground">País</p>
-                            <p className="font-medium">{exp.pais}</p>
-                          </div>
-
-                          <div className="space-y-1">
-                            <p className="text-sm text-muted-foreground">Ciudad</p>
-                            <p className="font-medium">{exp.ciudad}</p>
-                          </div>
-
-                          <div className="space-y-1">
-                            <p className="text-sm text-muted-foreground">Dirección web</p>
-                            <p className="font-medium">{exp.direccionWeb}</p>
-                          </div>
-
-                          <div className="space-y-1 md:col-span-3">
-                            <p className="text-sm text-muted-foreground">Responsabilidades</p>
-                            <p className="font-medium whitespace-pre-line">{exp.responsabilidades}</p>
-                          </div>
-
-                          <div className="space-y-1 md:col-span-3">
-                            <p className="text-sm text-muted-foreground">Razón de salida</p>
-                            <p className="font-medium whitespace-pre-line">{exp.razonSalida}</p>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                  <Separator />
-
-                    <h3 className="text-lg font-medium mb-3">Educación</h3>
-                  <div className="grid gap-2">
-                    {candidato.educations.map((edu) => (
-                      <div key={edu.id} className="border rounded-md p-4">
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                          <div className="space-y-1">
-                            <p className="text-sm text-muted-foreground">Título</p>
-                            <p className="font-medium">{edu.titulo}</p>
-                          </div>
-
-                          <div className="space-y-1">
-                            <p className="text-sm text-muted-foreground">Institución</p>
-                            <p className="font-medium">{edu.institucion}</p>
-                          </div>
-
-                          <div className="space-y-1">
-                            <p className="text-sm text-muted-foreground">Fecha de inicio</p>
-                            <p className="font-medium">{edu.fechaInicio}</p>
-                          </div>
-
-                          <div className="space-y-1">
-                            <p className="text-sm text-muted-foreground">Fecha de finalización</p>
-                            <p className="font-medium">{edu.fechaFin}</p>
-                          </div>
-
-                          <div className="space-y-1">
-                            <p className="text-sm text-muted-foreground">País</p>
-                            <p className="font-medium">{edu.pais}</p>
-                          </div>
-
-                          <div className="space-y-1">
-                            <p className="text-sm text-muted-foreground">Ciudad</p>
-                            <p className="font-medium">{edu.ciudad}</p>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  <Separator />
-                  <h3 className="text-lg font-medium mb-3">Habilidades</h3>
-                  <div className="grid gap-2">
-                    {candidato.referencias.map((ref) => (
-                      <div key={ref.id} className="border rounded-md p-4">
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                          <div className="space-y-1">
-                            <p className="text-sm text-muted-foreground">Nombre</p>
-                            <p className="font-medium">{ref.nombre}</p>
-                          </div>
-
-                          <div className="space-y-1">
-                            <p className="text-sm text-muted-foreground">Teléfono</p>
-                            <p className="font-medium">{ref.telefono}</p>
-                          </div>
-
-                          <div className="space-y-1">
-                            <p className="text-sm text-muted-foreground">Correo electrónico</p>
-                            <p className="font-medium">{ref.email}</p>
-                          </div>
-
-                          <div className="space-y-1">
-                            <p className="text-sm text-muted-foreground">Tipo de referencia</p>
-                            <p className="font-medium">{ref.tipoReferencia}</p>
-                          </div>
-
-                          <div className="space-y-1">
-                            <p className="text-sm text-muted-foreground">Profesión</p>
-                            <p className="font-medium">{ref.profesion}</p>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
                 </CardContent>
               </Card>
             </TabsContent>
@@ -1114,18 +772,10 @@ export default function CandidatoDetallePage() {
                     </div>
                   </div>
 
-                  <div className="flex justify-end gap-2">
+                  <div className="flex justify-end">
                     <Button variant="outline">
                       <Download className="mr-2 h-4 w-4" />
-                      Resultado Wonderlic
-                    </Button>
-                    <Button variant="outline">
-                      <Download className="mr-2 h-4 w-4" />
-                      Resultado 16PF
-                    </Button>
-                    <Button variant="outline">
-                      <Download className="mr-2 h-4 w-4" />
-                      Resultado Int. Emocional
+                      Descargar Resultado
                     </Button>
                   </div>
                 </CardContent>

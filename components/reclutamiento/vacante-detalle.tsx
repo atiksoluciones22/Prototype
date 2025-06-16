@@ -549,7 +549,7 @@ export default function VacanteDetalle({ id }: VacanteDetalleProps) {
     salario: "RD$ 20,000 - 25,000",
     tipoContrato: "Tiempo completo",
     estado: vacanteEstado, // Usar el estado del componente
-    habilidades: ["Inglés Avanzado", "Atención al Cliente", "Microsoft Office"],
+    habilidades: ["Inglés Avanzado","Portugués Intermedio","Chino Mandarín Básico", "Atención al Cliente",  "Trabajo en Equipo", "Adaptabilidad", "Resolución de Problemas", "Microsoft Office",],
     candidatos: 12,
     descripcion:
       "Buscamos un recepcionista profesional para nuestro hotel de lujo en Punta Cana. El candidato ideal debe tener excelentes habilidades de comunicación, dominio del inglés y experiencia previa en hoteles.",
@@ -853,7 +853,7 @@ export default function VacanteDetalle({ id }: VacanteDetalleProps) {
   }
 
   // Replace the dropdown menu in the card view with a function that shows only allowed actions
-  const renderCandidatoActions = (candidato) => {
+  const renderCandidatoActions = (candidato:any) => {
     const estado = candidato.estado
 
     return (
@@ -1180,8 +1180,8 @@ export default function VacanteDetalle({ id }: VacanteDetalleProps) {
                 <span className="font-medium">Carlos Méndez</span>
               </div>
               <div className="flex justify-between items-center py-1.5">
-                <span className="text-gray-600">Cierre de postulaciones</span>
-                <span className="font-medium">{vacante.fechaCierre}</span>
+                <span className="text-gray-600">Fecha de creación</span>
+                <span className="font-medium">{vacante.fechaPublicacion}</span>
               </div>
               <div className="flex justify-between items-center py-1.5">
                 <span className="text-gray-600">Cierre de postulaciones</span>
@@ -1202,6 +1202,10 @@ export default function VacanteDetalle({ id }: VacanteDetalleProps) {
               <div className="flex justify-between items-center py-1.5">
                 <span className="text-gray-600">Pruebas Psicométricas</span>
                 <span className="font-medium">1</span>
+              </div>
+               <div className="flex justify-between items-center py-1.5">
+                <span className="text-gray-600">Adjudicado</span>
+                <span className="font-medium">0</span>
               </div>
             </div>
           </Card>

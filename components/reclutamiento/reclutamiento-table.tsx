@@ -78,12 +78,14 @@ export default function ReclutamientoTable({
       sucursal: "Puntacana Resort & Club",
       fecha: "18/03/2025",
       fechaCierre: "30/04/2025",
-      estado: "Nuevo",
+      estado: "Pendiente",
       email: "maria.rodriguez@example.com",
       telefono: "+1234567890",
       matchPercentage: Math.floor(Math.random() * 100) + 1, // Valor aleatorio entre 1 y 100
       vacante: "Recepcionista Hotel Punta Cana",
       pruebaPsicometrica: "Completada",
+      entrevista: "Pendiente",
+      tipo: "Interno"
     },
     {
       id: "2",
@@ -101,6 +103,8 @@ export default function ReclutamientoTable({
       matchPercentage: Math.floor(Math.random() * 100) + 1, // Valor aleatorio entre 1 y 100
       vacante: "Chef Ejecutivo Restaurante Principal",
       pruebaPsicometrica: "Pendiente",
+      entrevista: "Completada",
+      tipo: "Interno"
     },
     {
       id: "3",
@@ -118,9 +122,11 @@ export default function ReclutamientoTable({
       matchPercentage: Math.floor(Math.random() * 100) + 1, // Valor aleatorio entre 1 y 100
       vacante: "Camarero Restaurante Italiano",
       pruebaPsicometrica: "Completada",
+      entrevista: "Completada",
+      tipo: "Interno"
     },
     {
-      id: "4",
+      id: "",
       nombre: "Julia Hernández",
       iniciales: "JH",
       puesto: "Gerente",
@@ -135,9 +141,11 @@ export default function ReclutamientoTable({
       matchPercentage: Math.floor(Math.random() * 100) + 1, // Valor aleatorio entre 1 y 100
       vacante: "Gerente de Operaciones",
       pruebaPsicometrica: "Completada",
+      entrevista: "Completada",
+      tipo: "Externo"
     },
     {
-      id: "5",
+      id: "",
       nombre: "Roberto Sánchez",
       iniciales: "RS",
       puesto: "Técnico de Mantenimiento",
@@ -152,6 +160,8 @@ export default function ReclutamientoTable({
       matchPercentage: Math.floor(Math.random() * 100) + 1, // Valor aleatorio entre 1 y 100
       vacante: "Técnico de Mantenimiento Senior",
       pruebaPsicometrica: "No realizada",
+      entrevista: "Pendiente",
+      tipo: "Externo"
     },
     {
       id: "6",
@@ -163,12 +173,14 @@ export default function ReclutamientoTable({
       sucursal: "Tortuga Bay Hotel",
       fecha: "13/03/2025",
       fechaCierre: "25/04/2025",
-      estado: "Nuevo",
+      estado: "Pendiente",
       email: "ana.martinez@example.com",
       telefono: "+1234567895",
       matchPercentage: Math.floor(Math.random() * 100) + 1, // Valor aleatorio entre 1 y 100
       vacante: "Recepcionista Hotel Santo Domingo",
       pruebaPsicometrica: "Pendiente",
+      entrevista: "Pendiente",
+      tipo: "Interno"
     },
     {
       id: "7",
@@ -186,6 +198,8 @@ export default function ReclutamientoTable({
       matchPercentage: Math.floor(Math.random() * 100) + 1, // Valor aleatorio entre 1 y 100
       vacante: "Chef de Partida",
       pruebaPsicometrica: "Completada",
+      entrevista: "Pendiente",
+      tipo: "Interno"
     },
     {
       id: "8",
@@ -203,9 +217,11 @@ export default function ReclutamientoTable({
       matchPercentage: Math.floor(Math.random() * 100) + 1, // Valor aleatorio entre 1 y 100
       vacante: "Camarera Restaurante Principal",
       pruebaPsicometrica: "Completada",
+      entrevista: "Pendiente",
+      tipo: "Interno"
     },
     {
-      id: "9",
+      id: "",
       nombre: "Miguel Torres",
       iniciales: "MT",
       puesto: "Gerente",
@@ -220,6 +236,8 @@ export default function ReclutamientoTable({
       matchPercentage: Math.floor(Math.random() * 100) + 1,
       vacante: "Gerente de Recursos Humanos",
       pruebaPsicometrica: "Completada",
+      entrevista: "Pendiente",
+      tipo: "Externo"
     },
     {
       id: "10",
@@ -237,6 +255,8 @@ export default function ReclutamientoTable({
       matchPercentage: Math.floor(Math.random() * 100) + 1, // Valor aleatorio entre 1 y 100
       vacante: "Técnico de Mantenimiento Junior",
       pruebaPsicometrica: "No realizada",
+      entrevista: "Completada",
+      tipo: "Interno"
     },
   ]
 
@@ -289,7 +309,7 @@ export default function ReclutamientoTable({
     // Filtro por tab
     if (activeTab !== "todos") {
       const tabMapping: Record<string, string> = {
-        nuevos: "Nuevo",
+        nuevos: "Pendiente",
         "en-proceso": "En Proceso",
         entrevistados: "Entrevistado",
         seleccionados: "Seleccionado",
@@ -400,6 +420,10 @@ export default function ReclutamientoTable({
         return "bg-green-50 text-green-700 border-green-200 dark:bg-green-900/20 dark:text-green-300 dark:border-green-800"
       case "Rechazado":
         return "bg-red-50 text-red-700 border-red-200 dark:bg-red-900/20 dark:text-red-300 dark:border-red-800"
+      case "Interno":
+        return "bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-900/20 dark:text-blue-300 dark:border-blue-800"
+      case "Externo":
+        return "bg-red-50 text-red-700 border-red-200 dark:bg-red-900/20 dark:text-red-300 dark:border-red-800"
       default:
         return "bg-gray-50 text-gray-700 border-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:border-gray-700"
     }
@@ -456,7 +480,7 @@ export default function ReclutamientoTable({
                   {renderSortIndicator("estado")}
                 </div>
               </TableHead>
-              <TableHead className="text-center">P. Psicométrica</TableHead>
+              <TableHead className="text-center">Entrevista y Prueba Psicométrica</TableHead>
               <TableHead className="cursor-pointer hover:bg-gray-50" onClick={() => handleSort("matchPercentage")}>
                 <div className="flex items-center">
                   % Match
@@ -492,6 +516,9 @@ export default function ReclutamientoTable({
                   <TableCell>
                     <div className="text-sm">{candidato.email}</div>
                     <div className="text-sm text-muted-foreground">{candidato.telefono}</div>
+                    <Badge variant="outline" className={getBadgeStyles(candidato.tipo)}>
+                      {candidato.tipo}
+                    </Badge>
                   </TableCell>
                   <TableCell className="w-[350px]" title={candidato.vacante}>
                     <div className="line-clamp-2">{candidato.vacante}</div>
@@ -506,16 +533,27 @@ export default function ReclutamientoTable({
                   <TableCell>{candidato.fecha}</TableCell>
                   <TableCell>{candidato.fechaCierre}</TableCell>
                   <TableCell>
-                    <Badge variant="outline" className={getBadgeStyles(candidato.estado)}>
-                      {candidato.estado}
+                    <Badge variant="outline" className={getBadgeStyles(candidato.tipo)}>
+                      {candidato.tipo}
                     </Badge>
                   </TableCell>
                   <TableCell className="text-center">
-                    {candidato.pruebaPsicometrica === "Completada" ? (
-                      <Check className="h-5 w-5 text-green-600 mx-auto" />
-                    ) : (
-                      <span className="text-gray-400">-</span>
-                    )}
+                    <p className="flex items-center gap-2">
+                      Prueba:
+                      {candidato.pruebaPsicometrica === "Completada" ? (
+                        <Check className="h-5 w-5 text-green-600" />
+                      ) : (
+                        <span className="text-gray-400">-</span>
+                      )}
+                    </p>
+                    <p className="flex items-center gap-2">
+                      Entrevista:
+                      {candidato.entrevista === "Completada" ? (
+                        <Check className="h-5 w-5 text-green-600" />
+                      ) : (
+                        <span className="text-gray-400">-</span>
+                      )}
+                    </p>
                   </TableCell>
                   <TableCell>
                     <div className="flex flex-col items-center">
