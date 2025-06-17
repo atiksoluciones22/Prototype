@@ -87,7 +87,7 @@ export default function CandidatoDetallePage() {
   // Datos de ejemplo del candidato
   const candidato = {
     id: candidatoId,
-    nombre: "María Rodríguez",
+    nombre: "María",
     apellidos: "Rodríguez",
     iniciales: "MR",
     puesto: "Chef Ejecutivo",
@@ -104,15 +104,15 @@ export default function CandidatoDetallePage() {
     notas: "Candidata con excelente actitud y experiencia relevante en el sector hotelero.",
     datosPersonales:
       {fechaNacimiento: "1990-05-15",
-        sexo: "Masculino",
-        estadoCivil: "Soltero",
+        sexo: "Femenino",
+        estadoCivil: "Soltera",
         nacionalidad: "Dominicana",
         tipoDocumento: "Cédula",
         numeroDocumento: "00112233445",
         cantidadHijos: "0",
         telefono: "",
         celular: "+1 809-555-1234",
-        email: "juan.perez@example.com",
+        email: "maria.rodriguez@example.com",
         profesion: "Profesional de Hotelería y Turismo",
       }
     ,
@@ -921,7 +921,7 @@ export default function CandidatoDetallePage() {
                   </div>
 
                   <Separator />
-                  <h3 className="text-lg font-medium mb-3">Habilidades</h3>
+                  <h3 className="text-lg font-medium mb-3">Referencias</h3>
                   <div className="grid gap-2">
                     {candidato.referencias.map((ref) => (
                       <div key={ref.id} className="border rounded-md p-4">
@@ -937,13 +937,13 @@ export default function CandidatoDetallePage() {
                           </div>
 
                           <div className="space-y-1">
-                            <p className="text-sm text-muted-foreground">Correo electrónico</p>
-                            <p className="font-medium">{ref.email}</p>
+                            <p className="text-sm text-muted-foreground">Tipo de referencia</p>
+                            <p className="font-medium">{ref.tipoReferencia}</p>
                           </div>
 
                           <div className="space-y-1">
-                            <p className="text-sm text-muted-foreground">Tipo de referencia</p>
-                            <p className="font-medium">{ref.tipoReferencia}</p>
+                            <p className="text-sm text-muted-foreground">Correo electrónico</p>
+                            <p className="font-medium">{ref.email}</p>
                           </div>
 
                           <div className="space-y-1">

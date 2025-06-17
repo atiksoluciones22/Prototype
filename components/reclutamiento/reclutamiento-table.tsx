@@ -330,6 +330,7 @@ export default function ReclutamientoTable({
         candidato.nombre.toLowerCase().includes(searchTermLower) ||
         candidato.vacante.toLowerCase().includes(searchTermLower) ||
         candidato.sucursal.toLowerCase().includes(searchTermLower) ||
+        candidato.tipo.toLowerCase().includes(searchTermLower) ||
         codigoVacante.includes(searchTermLower)
 
       if (!matchesSearch) {
@@ -351,6 +352,15 @@ export default function ReclutamientoTable({
       filters.estadoSeleccionado &&
       filters.estadoSeleccionado.length > 0 &&
       !filters.estadoSeleccionado.includes(candidato.estado)
+    ) {
+      return false
+    }
+
+    // Filtro por tipo candidato
+    if (
+      filters.tiposCandidato &&
+      filters.tiposCandidato.length > 0 &&
+      !filters.tiposCandidato.includes(candidato.estado)
     ) {
       return false
     }
@@ -533,8 +543,8 @@ export default function ReclutamientoTable({
                   <TableCell>{candidato.fecha}</TableCell>
                   <TableCell>{candidato.fechaCierre}</TableCell>
                   <TableCell>
-                    <Badge variant="outline" className={getBadgeStyles(candidato.tipo)}>
-                      {candidato.tipo}
+                    <Badge variant="outline" className={getBadgeStyles(candidato.estado)}>
+                      {candidato.estado}
                     </Badge>
                   </TableCell>
                   <TableCell className="text-center">
