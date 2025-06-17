@@ -169,7 +169,7 @@ importers:
         version: 0.18.5
       zod:
         specifier: latest
-        version: 3.25.65
+        version: 3.25.67
     devDependencies:
       '@types/node':
         specifier: ^22
@@ -2048,8 +2048,8 @@ packages:
     engines: {node: '>= 14.6'}
     hasBin: true
 
-  zod@3.25.65:
-    resolution: {integrity: sha512-kMyE2qsXK1p+TAvO7zsf5wMFiCejU3obrUDs9bR1q5CBKykfvp7QhhXrycUylMoOow0iEUSyjLlZZdCsHwSldQ==}
+  zod@3.25.67:
+    resolution: {integrity: sha512-idA2YXwpCdqUSKRCACDE6ItZD9TZzy3OZMtpfLoh6oPR47lipysRrJfjzMqFxQ3uJuUPyUeWe1r9vLH33xO/Qw==}
 
 snapshots:
 
@@ -3920,4 +3920,4 @@ snapshots:
 
   yaml@2.8.0: {}
 
-  zod@3.25.65: {}
+  zod@3.25.67: {}
