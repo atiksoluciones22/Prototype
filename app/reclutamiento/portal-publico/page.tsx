@@ -223,7 +223,7 @@ export default function PortalPublicoPage() {
         {/* Header */}
         <div className="absolute top-4 left-0 right-0 z-20 flex items-center justify-between px-6">
           <div className="backdrop-blur-sm bg-slate-800/30 rounded-xl p-3 shadow-lg border border-slate-700/20">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2  p-3 py-1">
               <div className=" text-white p-2 rounded-lg">
                 <Image
                   src="/images/marriot_logo.png"
