@@ -79,8 +79,11 @@ export default function ColaTabs({
             <TabsTrigger value="pendientes" className="data-[state=active]:bg-white">
               Pendientes
             </TabsTrigger>
-            <TabsTrigger value="recientes" className="data-[state=active]:bg-white">
-              Recientes
+            <TabsTrigger value="aprobadas" className="data-[state=active]:bg-white">
+              Aprobadas
+            </TabsTrigger>
+             <TabsTrigger value="rechazadas" className="data-[state=active]:bg-white">
+              Rechazadas
             </TabsTrigger>
             <TabsTrigger value="mis-aprobaciones" className="data-[state=active]:bg-white">
               Mis Aprobaciones

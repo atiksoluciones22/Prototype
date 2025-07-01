@@ -355,16 +355,19 @@ export default function ColaTable({ activeTab, filters, itemsPerPage, allowedSta
       if (!allowedStates.includes(solicitud.estado)) {
         return false
       }
+      console.log("Tab activo", activeTab)
 
       // Filtro por pestaña activa
       const tabMatch =
         activeTab === "pendientes"
           ? solicitud.estado === "Pendiente"
-          : activeTab === "recientes"
-            ? ["Aprobada", "Rechazada"].includes(solicitud.estado)
-            : activeTab === "mis-aprobaciones"
-              ? solicitud.estado === "Aprobada"
-              : true
+          : activeTab === "aprobadas"
+            ? solicitud.estado === "Aprobada"
+            : activeTab === "rechazadas"
+              ? solicitud.estado === "Rechazada"
+              : activeTab === "mis-aprobaciones"
+                ? solicitud.estado === "Aprobada"
+                : true
 
       // Filtro por término de búsqueda
       const searchMatch = !filters.searchTerm
