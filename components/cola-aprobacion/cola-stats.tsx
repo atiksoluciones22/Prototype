@@ -26,7 +26,7 @@ const statsData = [
     trend: "up",
   },
   {
-    title: "Aprobadas Hoy",
+    title: "Aprobadas",
     value: 24,
     icon: CheckCircle,
     color: "text-green-500",
@@ -35,7 +35,7 @@ const statsData = [
     trend: "up",
   },
   {
-    title: "Rechazadas Hoy",
+    title: "Rechazadas",
     value: 9,
     icon: AlertTriangle,
     color: "text-red-500",
