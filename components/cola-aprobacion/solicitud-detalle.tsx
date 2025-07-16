@@ -416,7 +416,7 @@ export default function SolicitudDetalle({ id }: SolicitudDetalleProps) {
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <h3 className="font-medium">Corregido</h3>
+                    <h3 className="font-medium">Firmado</h3>
                     <Badge variant="outline" className="text-xs py-0 h-5">
                       Nivel 1
                     </Badge>
