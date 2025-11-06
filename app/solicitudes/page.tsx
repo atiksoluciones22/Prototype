@@ -202,7 +202,7 @@ export default function SolicitudesPage() {
           <Button variant="outline" asChild className="gap-1 sm:gap-2 px-2 sm:px-3 h-9 sm:h-10">
             <Link href="/">
               <ChevronLeft className="h-4 w-4 sm:h-5 sm:w-5" />
-              <span className="text-sm sm:text-base">Volver</span>
+              <span className="text-sm sm:text-base"><<Volver</span>
             </Link>
           </Button>
           <div>
