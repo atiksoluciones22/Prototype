@@ -1,22 +1,36 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { NuevaEvaluacionModal } from "./modals/nueva-evaluacion-modal"
+import { ConfiguracionEvaluacionModal } from "./modals/configuracion-evaluacion-modal";
+import { AplicarNuevaEvaluacionModal } from "./modals/aplicar-nueva-evaluacion-modal";
 
-export function EvaluacionHeader() {
-  const [showModal, setShowModal] = useState(false)
+interface EvaluacionHeaderProps {
+  showConfigModal: boolean
+  setShowConfigModal: (show: boolean) => void
+  showNuevaEvaluacionModal: boolean
+  setShowNuevaEvaluacionModal: (show: boolean) => void
+}
 
+export function EvaluacionHeader({
+  showConfigModal,
+  setShowConfigModal,
+  showNuevaEvaluacionModal,
+  setShowNuevaEvaluacionModal
+}: EvaluacionHeaderProps) {
   return (
-    <div>
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">Evaluaciones</h1>
-          <p className="text-muted-foreground">Gestiona y programa las evaluaciones de desempeño de tus empleados</p>
-        </div>
-        <div className="mt-4 sm:mt-0 flex gap-2">{/* Botones eliminados según solicitud */}</div>
-      </div>
+    <>
+      {showNuevaEvaluacionModal && (
+        <AplicarNuevaEvaluacionModal
+          open={showNuevaEvaluacionModal}
+          onOpenChange={setShowNuevaEvaluacionModal}
+        />
+      )}
 
-      {showModal && <NuevaEvaluacionModal open={showModal} onOpenChange={setShowModal} />}
-    </div>
-  )
+      {showConfigModal && (
+        <ConfiguracionEvaluacionModal
+          open={showConfigModal}
+          onOpenChange={setShowConfigModal}
+        />
+      )}
+    </>
+  );
 }

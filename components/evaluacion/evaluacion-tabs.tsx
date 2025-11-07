@@ -9,8 +9,13 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { CalendarIcon, Download, LayoutGrid, List } from "lucide-react"
 import { addMonths } from "date-fns"
 import { es } from "date-fns/locale"
+import { ViewToggle } from "@/components/ui/view-toggle"
 
-export function EvaluacionTabs() {
+interface EvaluacionTabsProps {
+  searchTerm?: string
+}
+
+export function EvaluacionTabs({ searchTerm = "" }: EvaluacionTabsProps) {
   const [activeTab, setActiveTab] = useState("360")
   const [date, setDate] = useState<Date | undefined>(undefined)
   const [isFilterOpen, setIsFilterOpen] = useState(false)
@@ -37,7 +42,7 @@ export function EvaluacionTabs() {
           </TabsList>
         </div>
 
-        <div className="flex items-center gap-2 self-end sm:self-auto">
+        <div className="gap-2 grid grid-cols-2 items-center md:flex md:w-auto self-end sm:self-auto w-full">
           <Popover open={isFilterOpen} onOpenChange={setIsFilterOpen}>
             <PopoverTrigger asChild>
               <Button variant="outline" className="flex gap-2 justify-start bg-white border-gray-200 hover:bg-gray-50">
@@ -103,49 +108,22 @@ export function EvaluacionTabs() {
             Descargar
           </Button>
 
-          <div className="flex gap-2">
-            <Button
-              variant="outline"
-              className={`border h-10 w-10 ${
-                viewMode === "list"
-                  ? "bg-blue-600 text-white hover:bg-blue-700 hover:text-white border-blue-600"
-                  : "bg-white hover:bg-blue-600 hover:text-white"
-              }`}
-              aria-label="Ver como lista"
-              title="Ver como lista"
-              onClick={() => setViewMode("list")}
-            >
-              <List className="h-[18px] w-[18px]" />
-            </Button>
-            <Button
-              variant="outline"
-              className={`border border-input h-10 w-10 ${
-                viewMode === "grid"
-                  ? "bg-blue-600 text-white hover:bg-blue-700 hover:text-white border-blue-600"
-                  : "bg-white hover:bg-blue-600 hover:text-white"
-              }`}
-              aria-label="Ver como tarjetas"
-              title="Ver como tarjetas"
-              onClick={() => setViewMode("grid")}
-            >
-              <LayoutGrid className="h-[18px] w-[18px]" />
-            </Button>
-          </div>
+          <ViewToggle viewMode={viewMode} onViewChange={setViewMode} />
         </div>
       </div>
 
       {/* Indicador de filtro activo eliminado */}
 
       <TabsContent value="360">
-        <EvaluacionTable tipo="360" date={date} viewMode={viewMode} />
+        <EvaluacionTable tipo="360" date={date} viewMode={viewMode} searchTerm={searchTerm} />
       </TabsContent>
 
       <TabsContent value="competencias">
-        <EvaluacionTable tipo="competencias" date={date} viewMode={viewMode} />
+        <EvaluacionTable tipo="competencias" date={date} viewMode={viewMode} searchTerm={searchTerm} />
       </TabsContent>
 
       <TabsContent value="objetivos">
-        <EvaluacionTable tipo="objetivos" date={date} viewMode={viewMode} />
+        <EvaluacionTable tipo="objetivos" date={date} viewMode={viewMode} searchTerm={searchTerm} />
       </TabsContent>
     </Tabs>
   )

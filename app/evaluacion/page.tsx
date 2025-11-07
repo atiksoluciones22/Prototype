@@ -1,44 +1,106 @@
+"use client"
+
+import { useState } from "react"
 import { EvaluacionHeader } from "@/components/evaluacion/evaluacion-header"
 import { EvaluacionStats } from "@/components/evaluacion/evaluacion-stats"
-import { EvaluacionFilters } from "@/components/evaluacion/evaluacion-filters"
+import { EvaluacionFilters, type EvaluacionFilters as EvaluacionFiltersType } from "@/components/evaluacion/evaluacion-filters"
 import { EvaluacionTabs } from "@/components/evaluacion/evaluacion-tabs"
-import { Settings, ChevronLeft, Plus } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import Link from "next/link"
+import { PageHeader } from "@/components/ui/page-header"
+import { Settings, Plus } from "lucide-react"
 
-// Modificar el componente para agregar el botón de volver
 export default function EvaluacionPage() {
+  const [searchTerm, setSearchTerm] = useState("")
+  const [filters, setFilters] = useState<EvaluacionFiltersType>({
+    searchTerm: "",
+    tipoSeleccionado: [],
+    estadoSeleccionado: [],
+    empresaSeleccionada: [],
+    sucursalSeleccionada: [],
+    departamentoSeleccionado: [],
+    seccionSeleccionada: [],
+  })
+  const [showConfigModal, setShowConfigModal] = useState(false)
+  const [showNuevaEvaluacionModal, setShowNuevaEvaluacionModal] = useState(false)
+
+  // Datos mock para los filtros - En producción esto vendría de un servicio/API
+  const filtersData = {
+    estados: [
+      { label: "Pendiente", value: 1 },
+      { label: "En progreso", value: 2 },
+      { label: "Finalizada", value: 3 },
+    ],
+    tipos: [
+      { label: "Evaluación 360°", value: 1 },
+      { label: "Por Competencias", value: 2 },
+      { label: "Por Objetivos", value: 3 },
+    ],
+    companies: [
+      { label: "Empresa 1", value: 1 },
+      { label: "Empresa 2", value: 2 },
+    ],
+    subsidiaries: [
+      { label: "Sucursal 1", value: 1, companyId: 1 },
+      { label: "Sucursal 2", value: 2, companyId: 1 },
+    ],
+    departments: [
+      { label: "Departamento 1", value: 1, subsidiaryId: 1 },
+      { label: "Departamento 2", value: 2, subsidiaryId: 1 },
+    ],
+    sections: [
+      { label: "Sección 1", value: 1, departmentId: 1 },
+      { label: "Sección 2", value: 2, departmentId: 1 },
+    ],
+  }
+
+  const handleFiltersChange = (newFilters: EvaluacionFiltersType) => {
+    setFilters(newFilters)
+    setSearchTerm(newFilters.searchTerm)
+    // Aquí se podría hacer una llamada a la API para filtrar las evaluaciones
+    console.log("Filtros aplicados:", newFilters)
+  }
+
   return (
-    <div className="container mx-auto px-4 py-6">
-      <div className="flex items-center mb-2">
-        <div className="flex items-center gap-4">
-          <Button variant="outline" asChild className="gap-2 px-3">
-            <Link href="/">
-              <ChevronLeft className="h-5 w-5" />
-              Volver
-            </Link>
-          </Button>
-          <EvaluacionHeader />
-        </div>
-        <div className="flex items-center gap-3 ml-auto">
-          <Button variant="outline" size="sm" className="gap-2">
-            <Settings className="h-4 w-4" />
-            Configuración
-          </Button>
-          <Button variant="default" size="sm" className="gap-2">
-            <Plus className="h-4 w-4" />
-            Nueva Evaluación
-          </Button>
-        </div>
-      </div>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+    <div className="mx-auto px-4">
+      <PageHeader
+        title="Evaluaciones Desempeño"
+        description="Gestiona y programa las evaluaciones de desempeño de tus empleados"
+        backButton={{
+          href: "/",
+          label: "Volver"
+        }}
+        secondaryActions={[
+          {
+            label: "Configuración",
+            onClick: () => setShowConfigModal(true),
+            icon: Settings,
+            variant: "outline"
+          }
+        ]}
+        primaryAction={{
+          label: "Nueva Evaluación",
+          onClick: () => setShowNuevaEvaluacionModal(true),
+          icon: Plus
+        }}
+      />
+
+      <EvaluacionHeader 
+        showConfigModal={showConfigModal}
+        setShowConfigModal={setShowConfigModal}
+        showNuevaEvaluacionModal={showNuevaEvaluacionModal}
+        setShowNuevaEvaluacionModal={setShowNuevaEvaluacionModal}
+      />
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <EvaluacionStats />
       </div>
       <div className="mt-6">
-        <EvaluacionFilters />
+        <EvaluacionFilters 
+          onSearchChange={setSearchTerm}
+          onFiltersChange={handleFiltersChange}
+          filtersData={filtersData}
+        />
       </div>
       <div className="mt-6 bg-white rounded-lg shadow">
-        <EvaluacionTabs />
+        <EvaluacionTabs searchTerm={searchTerm} />
       </div>
     </div>
   )
